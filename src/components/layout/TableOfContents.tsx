@@ -97,17 +97,17 @@ export function TableOfContents({ headings, pageId }: TableOfContentsProps) {
   return (
     <aside className="hidden w-[232px] shrink-0 xl:block">
       <div className="sticky top-14 flex max-h-[calc(100vh-3.5rem)] flex-col overflow-y-auto px-4 py-8">
-        <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-fd-foreground">
-          <AlignLeft className="h-3.5 w-3.5 text-fd-muted-foreground" />
+        <div className="mb-3 flex items-center gap-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.09em] text-fd-muted-foreground">
+          <AlignLeft className="h-3.5 w-3.5 text-[#f97316]" />
           <span>On this page</span>
         </div>
 
         <nav aria-label="On this page" className="relative border-l border-fd-border">
-          {/* Smooth sliding active-heading indicator bar */}
+          {/* Smooth sliding warm rust active-heading indicator bar */}
           {bar.ready && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -left-px top-0 w-[2px] rounded-full bg-fd-primary transition-[transform,height,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="pointer-events-none absolute -left-px top-0 w-[2px] rounded-full bg-gradient-to-b from-[#f97316] to-[#fb923c] shadow-[0_0_10px_rgba(249,115,22,0.45)] transition-[transform,height,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{
                 transform: `translateY(${bar.top}px)`,
                 height: `${bar.height}px`,
@@ -135,7 +135,7 @@ export function TableOfContents({ headings, pageId }: TableOfContentsProps) {
                       h.depth === 3 ? 'pl-6' : 'pl-3.5'
                     } ${
                       isActive
-                        ? 'font-medium text-fd-primary'
+                        ? 'font-medium text-fd-accent-foreground'
                         : 'text-fd-muted-foreground hover:text-fd-foreground'
                     }`}
                   >
@@ -152,7 +152,7 @@ export function TableOfContents({ headings, pageId }: TableOfContentsProps) {
             href={`${REPO_URL}/blob/master/README.md`}
             target="_blank"
             rel="noreferrer"
-            className="group flex items-center justify-between transition-colors hover:text-fd-foreground"
+            className="group flex items-center justify-between transition-colors hover:text-[#fb923c]"
           >
             <span>Source README</span>
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -161,7 +161,7 @@ export function TableOfContents({ headings, pageId }: TableOfContentsProps) {
             href={`${REPO_URL}/issues`}
             target="_blank"
             rel="noreferrer"
-            className="group flex items-center justify-between transition-colors hover:text-fd-foreground"
+            className="group flex items-center justify-between transition-colors hover:text-[#fb923c]"
           >
             <span className="inline-flex items-center gap-1.5">
               <MessageSquare className="h-3 w-3" />

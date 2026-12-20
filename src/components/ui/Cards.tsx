@@ -8,10 +8,11 @@ interface CardsProps {
 }
 
 export function Cards({ cols = 2, stagger = false, children }: CardsProps) {
-  const colClass =
-    cols === 3 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2';
+  const colClass = cols === 3 ? 'oxide-feat-grid--3' : 'oxide-feat-grid--2';
   return (
-    <div className={`my-6 grid gap-3.5 ${colClass} ${stagger ? 'stagger-children' : ''}`}>
+    <div
+      className={`oxide-feat-grid ${colClass} my-6 ${stagger ? 'stagger-children' : ''}`}
+    >
       {children}
     </div>
   );
@@ -39,38 +40,41 @@ export function Card({
   const isExternal = href?.startsWith('http');
 
   const content = (
-    <div className="flex h-full flex-col gap-2">
-      <div className="flex items-start justify-between gap-2">
+    <div className="flex h-full w-full flex-col">
+      <div className="mb-3 flex w-full items-start justify-between gap-2">
         <div className="flex items-center gap-2.5">
           {icon && (
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-fd-border bg-fd-background text-fd-primary shadow-xs transition-all duration-200 group-hover:scale-105 group-hover:border-fd-primary/40 group-hover:shadow-[0_0_0_3px_color-mix(in_srgb,var(--fd-primary)_10%,transparent)]">
+            <span className="inline-flex shrink-0 items-center justify-center text-fd-muted-foreground transition-colors duration-200 group-hover:text-[#fb923c]">
               {icon}
             </span>
           )}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-fd-foreground transition-colors duration-150 group-hover:text-fd-primary">
+            <span className="oxide-feat-cell__title group-hover:text-fd-foreground">
               {title}
             </span>
             {badge && (
-              <span className="rounded-full border border-fd-primary/25 bg-fd-accent px-2 py-0.5 text-[11px] font-medium text-fd-accent-foreground transition-colors group-hover:border-fd-primary/45">
+              <span className="rounded-full border border-fd-primary/30 bg-fd-accent px-2 py-0.5 font-mono text-[10px] font-medium text-fd-accent-foreground">
                 {badge}
               </span>
             )}
           </div>
         </div>
         {href && (
-          <ArrowUpRight className="h-4 w-4 shrink-0 text-fd-muted-foreground/60 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fd-primary" />
+          <ArrowUpRight className="h-4 w-4 shrink-0 text-fd-muted-foreground/55 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#fb923c]" />
         )}
       </div>
       {description && (
-        <p className="!my-0 text-sm leading-relaxed text-fd-muted-foreground">{description}</p>
+        <p className="!my-0 text-sm leading-relaxed text-fd-muted-foreground transition-colors duration-200 group-hover:text-fd-foreground/80">
+          {description}
+        </p>
       )}
-      {children && <div className="mt-auto pt-1 text-xs text-fd-muted-foreground">{children}</div>}
+      {children && (
+        <div className="mt-auto pt-2 text-xs text-fd-muted-foreground">{children}</div>
+      )}
     </div>
   );
 
-  const baseClass =
-    'group block rounded-xl border border-fd-border bg-fd-card p-4 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fd-primary/45 hover:bg-fd-accent/35 hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.16)] dark:hover:shadow-[0_10px_28px_-14px_rgba(249,115,22,0.22)]';
+  const baseClass = 'oxide-feat-cell group block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#f97316]';
 
   if (href && isExternal) {
     return (

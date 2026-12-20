@@ -20,13 +20,13 @@ export function Pagination({ prev, next, onNavigate }: PaginationProps) {
             e.preventDefault();
             onNavigate(prev.path);
           }}
-          className="group flex flex-col gap-1 rounded-xl border border-fd-border bg-fd-card p-4 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fd-primary/45 hover:bg-fd-accent/35 hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.16)] dark:hover:shadow-[0_10px_28px_-14px_rgba(249,115,22,0.22)]"
+          className="group relative flex flex-col gap-1 overflow-hidden rounded-xl border border-fd-border bg-fd-card/85 p-4 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#f97316]/40 hover:bg-gradient-to-b hover:from-white/[0.03] hover:to-[#f97316]/[0.03]"
         >
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-fd-muted-foreground">
-            <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-fd-muted-foreground">
+            <ArrowLeft className="h-3 w-3 transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:text-[#fb923c]" />
             <span>Previous</span>
           </span>
-          <span className="font-semibold text-fd-foreground transition-colors group-hover:text-fd-primary">
+          <span className="font-semibold tracking-tight text-fd-foreground transition-colors group-hover:text-fd-accent-foreground">
             {prev.title}
           </span>
           <span className="line-clamp-1 text-xs text-fd-muted-foreground">
@@ -44,13 +44,13 @@ export function Pagination({ prev, next, onNavigate }: PaginationProps) {
             e.preventDefault();
             onNavigate(next.path);
           }}
-          className="group flex flex-col items-end gap-1 rounded-xl border border-fd-border bg-fd-card p-4 text-right transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fd-primary/45 hover:bg-fd-accent/35 hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.16)] dark:hover:shadow-[0_10px_28px_-14px_rgba(249,115,22,0.22)]"
+          className="group relative flex flex-col items-end gap-1 overflow-hidden rounded-xl border border-fd-border bg-fd-card/85 p-4 text-right transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#f97316]/40 hover:bg-gradient-to-b hover:from-white/[0.03] hover:to-[#f97316]/[0.03]"
         >
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-fd-muted-foreground">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-fd-muted-foreground">
             <span>Next</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#fb923c]" />
           </span>
-          <span className="font-semibold text-fd-foreground transition-colors group-hover:text-fd-primary">
+          <span className="font-semibold tracking-tight text-fd-foreground transition-colors group-hover:text-fd-accent-foreground">
             {next.title}
           </span>
           <span className="line-clamp-1 text-xs text-fd-muted-foreground">

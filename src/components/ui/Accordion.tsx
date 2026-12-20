@@ -7,7 +7,7 @@ interface AccordionsProps {
 
 export function Accordions({ children }: AccordionsProps) {
   return (
-    <div className="my-5 divide-y divide-fd-border overflow-hidden rounded-xl border border-fd-border bg-fd-card shadow-2xs">
+    <div className="my-5 grid gap-2.5">
       {children}
     </div>
   );
@@ -23,21 +23,39 @@ export function Accordion({ title, defaultOpen = false, children }: AccordionPro
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <div className={`transition-colors duration-200 ${open ? 'bg-fd-background/40' : ''}`}>
+    <div
+      className={`overflow-hidden rounded-xl border transition-all duration-300 ${
+        open
+          ? 'border-[#f97316]/45 bg-gradient-to-b from-[#f97316]/[0.05] via-fd-card to-fd-card shadow-[0_12px_32px_-20px_rgba(249,115,22,0.35)]'
+          : 'border-fd-border bg-fd-card hover:border-[#f97316]/35'
+      }`}
+    >
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="group flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-medium text-fd-foreground transition-colors duration-150 hover:bg-fd-muted/50"
+        className="group flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-medium text-fd-foreground transition-colors duration-150"
       >
-        <span className={`transition-colors duration-150 ${open ? 'text-fd-primary' : 'group-hover:text-fd-foreground'}`}>
+        <span
+          className={`transition-colors duration-150 ${
+            open ? 'text-fd-foreground' : 'group-hover:text-fd-foreground'
+          }`}
+        >
           {title}
         </span>
-        <ChevronRight
-          className={`h-4 w-4 shrink-0 text-fd-muted-foreground transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            open ? 'rotate-90 text-fd-primary' : 'group-hover:text-fd-foreground'
+        <span
+          className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            open
+              ? 'border-[#f97316]/60 bg-[#f97316]/15 text-[#fb923c]'
+              : 'border-fd-border text-fd-muted-foreground group-hover:border-[#f97316]/45 group-hover:text-[#fb923c]'
           }`}
-        />
+        >
+          <ChevronRight
+            className={`h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              open ? 'rotate-90' : ''
+            }`}
+          />
+        </span>
       </button>
       <div
         className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -46,7 +64,7 @@ export function Accordion({ title, defaultOpen = false, children }: AccordionPro
         aria-hidden={!open}
       >
         <div className="overflow-hidden">
-          <div className="border-t border-fd-border/60 bg-fd-background/60 px-4 py-3 text-sm leading-relaxed text-fd-muted-foreground [&_p]:!my-1.5">
+          <div className="border-t border-fd-border/70 px-4 py-3.5 text-sm leading-relaxed text-fd-muted-foreground [&_p]:!my-1.5">
             {children}
           </div>
         </div>

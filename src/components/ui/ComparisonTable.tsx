@@ -8,20 +8,20 @@ interface ComparisonTableProps {
 
 export function ComparisonTable({ headers, rows, caption }: ComparisonTableProps) {
   return (
-    <div className="my-5 overflow-hidden rounded-xl border border-fd-border bg-fd-card">
+    <div className="my-5 overflow-hidden rounded-xl border border-fd-border bg-fd-card/85">
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-sm">
           {caption && (
-            <caption className="border-b border-fd-border bg-fd-muted/40 px-4 py-2 text-left text-xs font-medium text-fd-muted-foreground">
+            <caption className="border-b border-fd-border bg-black/[0.02] px-4 py-2 text-left font-mono text-xs font-medium text-fd-muted-foreground dark:bg-white/[0.02]">
               {caption}
             </caption>
           )}
           <thead>
-            <tr className="border-b border-fd-border bg-fd-muted/60">
+            <tr className="border-b border-fd-border bg-black/[0.025] dark:bg-white/[0.025]">
               {headers.map((header) => (
                 <th
                   key={header}
-                  className="whitespace-nowrap px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-fd-muted-foreground"
+                  className="whitespace-nowrap px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-fd-muted-foreground"
                 >
                   {header}
                 </th>
@@ -32,7 +32,7 @@ export function ComparisonTable({ headers, rows, caption }: ComparisonTableProps
             {rows.map((row, rIdx) => (
               <tr
                 key={rIdx}
-                className="transition-colors hover:bg-fd-muted/35"
+                className="transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.025]"
               >
                 {row.map((cell, cIdx) => (
                   <td

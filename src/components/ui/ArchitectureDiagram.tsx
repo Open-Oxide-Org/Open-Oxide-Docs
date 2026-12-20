@@ -189,11 +189,11 @@ export function ArchitectureDiagram() {
   });
 
   return (
-    <div className="my-6 overflow-hidden rounded-2xl border border-fd-border bg-fd-card shadow-xs">
+    <div className="my-6 overflow-hidden rounded-2xl border border-fd-border bg-fd-card/85">
       {/* Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fd-border bg-fd-muted/50 px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fd-border bg-black/[0.02] px-4 py-2.5 dark:bg-white/[0.02]">
         <div className="flex items-center gap-2 text-xs font-semibold text-fd-foreground">
-          <Workflow className="h-3.5 w-3.5 text-fd-primary" />
+          <Workflow className="h-3.5 w-3.5 text-[#f97316]" />
           <span>OpenOxide Control Plane &amp; Agent Transport</span>
           <span className="hidden items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-700 sm:inline-flex dark:text-emerald-300">
             <span className="relative flex h-1.5 w-1.5">
@@ -206,7 +206,7 @@ export function ArchitectureDiagram() {
 
         {/* Transport Spotlight Filter */}
         <div
-          className="flex flex-wrap items-center gap-1 rounded-lg border border-fd-border bg-fd-background p-0.5"
+          className="flex flex-wrap items-center gap-1 rounded-lg border border-fd-border bg-fd-background/80 p-0.5"
           role="group"
           aria-label="Highlight transport path"
         >
@@ -243,13 +243,13 @@ export function ArchitectureDiagram() {
           {/* Browser Node */}
           <div
             {...nodeInteractiveProps('browser')}
-            className={`group flex cursor-pointer flex-col items-center justify-center rounded-xl border bg-fd-background p-4 text-center shadow-xs transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-fd-primary/50 ${
+            className={`group flex cursor-pointer flex-col items-center justify-center rounded-xl border bg-fd-background/90 p-4 text-center transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316]/50 ${
               activeNodeId === 'browser'
-                ? 'border-fd-primary/50 shadow-[0_6px_22px_-8px_rgba(249,115,22,0.28)]'
-                : 'border-fd-border hover:border-fd-primary/40 hover:shadow-md'
+                ? 'border-[#f97316]/55 shadow-[0_6px_22px_-8px_rgba(249,115,22,0.28)]'
+                : 'border-fd-border hover:border-[#f97316]/40 hover:shadow-md'
             }`}
           >
-            <div className="mb-2 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-fd-border bg-fd-muted text-fd-foreground transition-transform duration-200 group-hover:scale-105 group-hover:border-fd-primary/35 group-hover:text-fd-primary">
+            <div className="mb-2 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-fd-border bg-fd-card text-fd-foreground transition-transform duration-200 group-hover:scale-105 group-hover:border-[#f97316]/35 group-hover:text-[#fb923c]">
               <Globe className="h-5 w-5" />
             </div>
             <div className="text-sm font-semibold text-fd-foreground">Browser</div>
@@ -610,7 +610,7 @@ export function ArchitectureDiagram() {
       </div>
 
       {/* Interactive Detail Callout Footer */}
-      <div className={`border-t border-fd-border bg-fd-background/80 px-4 py-3 sm:px-5`}>
+      <div className="border-t border-fd-border bg-black/[0.02] px-4 py-3 dark:bg-white/[0.015] sm:px-5">
         <div
           key={activeDetail.id}
           className="animate-tab-panel flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"

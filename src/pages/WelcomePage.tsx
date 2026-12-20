@@ -8,7 +8,6 @@ import {
   Rocket,
   ShieldCheck,
   Terminal,
-  Zap,
 } from 'lucide-react';
 import { Callout } from '../components/ui/Callout';
 import { Card, Cards } from '../components/ui/Cards';
@@ -24,44 +23,52 @@ interface PageProps {
 export function WelcomePage({ onNavigate }: PageProps) {
   return (
     <div className="docs-prose">
-      {/* Crisp hero accent strip with ambient gradient/grid backdrop */}
-      <div className="relative mb-8 overflow-hidden rounded-2xl border border-fd-border bg-fd-card shadow-xs">
+      {/* Editorial hero matching Landing's obsidian + warm rust aesthetic */}
+      <div className="relative mb-9 overflow-hidden rounded-2xl border border-fd-border bg-fd-card/85">
         <div
           aria-hidden="true"
           className="hero-ambient animate-ambient pointer-events-none absolute inset-0"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-fd-primary/10 blur-3xl dark:bg-fd-primary/12"
+          className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#f97316]/10 blur-3xl dark:bg-[#f97316]/12"
         />
+
         <div className="hero-grid relative p-6 sm:p-8">
-          <div className="mb-3.5 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-fd-primary/35 bg-fd-accent/90 px-2.5 py-0.5 font-mono text-[11px] font-medium text-fd-accent-foreground shadow-2xs backdrop-blur-xs">
-              <Zap className="h-3 w-3" />
-              Rust 1.99 &middot; Edition 2024
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.11em] text-fd-accent-foreground">
+              <span
+                className="version-dot-pulse inline-block h-1.5 w-1.5 rounded-full bg-[#f97316]"
+                aria-hidden="true"
+              />
+              <span>Rust 1.99 &middot; Edition 2024 &middot; v-0.1.20</span>
             </span>
-            <span className="rounded-full border border-fd-border bg-fd-background/85 px-2.5 py-0.5 font-mono text-[11px] text-fd-muted-foreground backdrop-blur-xs">
+            <span className="rounded-full border border-fd-border bg-fd-background/80 px-2.5 py-0.5 font-mono text-[11px] text-fd-muted-foreground">
               Apache-2.0
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-fd-border bg-fd-background/85 px-2.5 py-0.5 font-mono text-[11px] text-fd-muted-foreground backdrop-blur-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-fd-border bg-fd-background/80 px-2.5 py-0.5 font-mono text-[11px] text-fd-muted-foreground">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
               SQLite WAL
             </span>
           </div>
-          <h2 className="!mt-0 !mb-2 !border-b-0 !pb-0 text-xl font-semibold tracking-tight text-fd-foreground sm:text-2xl">
-            Deploy apps, stacks, and databases to your own servers from one Rust panel.
+
+          <h2 className="!mt-0 !mb-3 !border-b-0 !pb-0 text-2xl font-semibold tracking-[-0.03em] text-fd-foreground sm:text-[1.85rem] sm:leading-[1.15]">
+            Deploy apps, stacks, and databases to your own servers from one{' '}
+            <span className="grad">Rust panel.</span>
           </h2>
-          <p className="!mb-5 max-w-2xl text-sm text-fd-muted-foreground sm:text-[15px]">
-            OpenOxide combines a single-container control plane with a static{' '}
+
+          <p className="!mb-6 max-w-2xl text-sm leading-relaxed text-fd-muted-foreground sm:text-[15px]">
+            OpenOxide combines a lightweight single-container control plane with a static{' '}
             <code>musl</code> host agent communicating over mTLS gRPC &mdash; complete with
             Traefik routing, DNS, TLS certificates, Vault secrets, S3 backups, live topology
             canvas, and Ed25519-signed self-updates.
           </p>
+
           <div className="flex flex-wrap gap-2.5">
             <button
               type="button"
               onClick={() => onNavigate('/installation')}
-              className="group inline-flex cursor-pointer items-center gap-2 rounded-lg bg-fd-primary px-4 py-2 text-sm font-medium text-fd-primary-foreground shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95 hover:shadow-[0_8px_20px_-8px_color-mix(in_srgb,var(--fd-primary)_65%,transparent)] active:translate-y-0 active:scale-[0.98]"
+              className="group inline-flex cursor-pointer items-center gap-2 rounded-[10px] bg-gradient-to-br from-[#f97316] to-[#fb923c] px-4 py-2.5 text-sm font-semibold text-[#1a0d03] shadow-[0_8px_28px_-8px_rgba(249,115,22,0.58)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-8px_rgba(249,115,22,0.75)] active:translate-y-0 active:scale-[0.98]"
             >
               <Rocket className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               <span>Quick Start</span>
@@ -69,11 +76,39 @@ export function WelcomePage({ onNavigate }: PageProps) {
             <button
               type="button"
               onClick={() => onNavigate('/architecture')}
-              className="group inline-flex cursor-pointer items-center gap-2 rounded-lg border border-fd-border bg-fd-background/90 px-4 py-2 text-sm font-medium text-fd-foreground backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-fd-primary/45 hover:bg-fd-background hover:shadow-sm active:translate-y-0 active:scale-[0.98]"
+              className="group inline-flex cursor-pointer items-center gap-2 rounded-[10px] border border-fd-border bg-fd-background/85 px-4 py-2.5 text-sm font-medium text-fd-foreground backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#f97316]/60 active:translate-y-0 active:scale-[0.98]"
             >
-              <Cpu className="h-4 w-4 text-fd-primary transition-transform duration-200 group-hover:scale-110" />
+              <Cpu className="h-4 w-4 text-[#fb923c] transition-transform duration-200 group-hover:scale-110" />
               <span>Explore Architecture</span>
             </button>
+          </div>
+        </div>
+
+        {/* Hairline metrics strip matching Landing's .stats */}
+        <div className="grid grid-cols-2 divide-y divide-fd-border border-t border-fd-border bg-fd-background/45 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          <div className="px-4 py-3.5 text-center">
+            <div className="font-mono text-lg font-medium tracking-[-0.03em] text-fd-foreground">
+              50 MB
+            </div>
+            <div className="mt-0.5 text-[11.5px] text-fd-muted-foreground">Idle control plane RAM</div>
+          </div>
+          <div className="border-l border-fd-border px-4 py-3.5 text-center sm:border-l-0">
+            <div className="font-mono text-lg font-medium tracking-[-0.03em] text-fd-foreground">
+              1 GB
+            </div>
+            <div className="mt-0.5 text-[11.5px] text-fd-muted-foreground">Min server RAM</div>
+          </div>
+          <div className="px-4 py-3.5 text-center">
+            <div className="font-mono text-lg font-medium tracking-[-0.03em] text-fd-foreground">
+              laravel-rust 0.4
+            </div>
+            <div className="mt-0.5 text-[11.5px] text-fd-muted-foreground">Axum + Tokio engine</div>
+          </div>
+          <div className="border-l border-fd-border px-4 py-3.5 text-center sm:border-l-0">
+            <div className="font-mono text-lg font-medium tracking-[-0.03em] text-fd-foreground">
+              5.8 MB
+            </div>
+            <div className="mt-0.5 text-[11.5px] text-fd-muted-foreground">Static musl host agent</div>
           </div>
         </div>
       </div>
@@ -88,9 +123,9 @@ export function WelcomePage({ onNavigate }: PageProps) {
           rel="noreferrer"
           className="doc-link"
         >
-          Laravel for Rust
+          laravel-rust 0.4
         </a>{' '}
-        0.4 and Axum, backed by SQLite in WAL mode, and paired with an Inertia + React 19 +
+        and Axum, backed by SQLite in WAL mode, and paired with an Inertia + React 19 +
         TypeScript + Tailwind frontend. On every managed server, OpenOxide runs a tiny static
         agent (<code>openoxide-host</code>) alongside Docker/Swarm and Traefik.
       </p>
@@ -108,48 +143,28 @@ export function WelcomePage({ onNavigate }: PageProps) {
       </Callout>
 
       <Heading id="key-pillars">Key Architectural Pillars</Heading>
-      <div className="stagger-children my-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-        <div className="group rounded-xl border border-fd-border bg-fd-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-fd-primary/40 hover:shadow-sm">
-          <div className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-fd-foreground">
-            <Radio className="h-4 w-4 text-fd-primary transition-transform duration-200 group-hover:scale-110" />
-            <span>Single panel process</span>
-          </div>
-          <p className="!my-0 text-sm text-fd-muted-foreground">
-            Web server, queue worker, scheduler, and Reverb (WebSocket) run together inside one{' '}
-            <code>serve:all</code> process in the production container.
-          </p>
-        </div>
-        <div className="group rounded-xl border border-fd-border bg-fd-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-fd-primary/40 hover:shadow-sm">
-          <div className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-fd-foreground">
-            <Cpu className="h-4 w-4 text-fd-primary transition-transform duration-200 group-hover:scale-110" />
-            <span>Static Rust agent</span>
-          </div>
-          <p className="!my-0 text-sm text-fd-muted-foreground">
-            <code>openoxide-host</code> is a static <code>musl</code> binary (5.8 MB for the
-            x86_64 <code>agent</code> profile build) managed by <code>systemd</code>.
-          </p>
-        </div>
-        <div className="group rounded-xl border border-fd-border bg-fd-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-fd-primary/40 hover:shadow-sm">
-          <div className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-fd-foreground">
-            <Lock className="h-4 w-4 text-fd-primary transition-transform duration-200 group-hover:scale-110" />
-            <span>NAT-friendly transports</span>
-          </div>
-          <p className="!my-0 text-sm text-fd-muted-foreground">
-            Hosts connect over mTLS gRPC &mdash; dialed directly or through an outbound tunnel
-            on <code>:7443</code>. SSH (<code>russh</code>) serves as bootstrap and fallback.
-          </p>
-        </div>
-        <div className="group rounded-xl border border-fd-border bg-fd-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-fd-primary/40 hover:shadow-sm">
-          <div className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-fd-foreground">
-            <ShieldCheck className="h-4 w-4 text-fd-primary transition-transform duration-200 group-hover:scale-110" />
-            <span>Typed, not stringly</span>
-          </div>
-          <p className="!my-0 text-sm text-fd-muted-foreground">
-            Remote operations use typed Rust builders (<code>crates/os</code>,{' '}
-            <code>crates/builder</code>) rather than interpolated shell strings.
-          </p>
-        </div>
-      </div>
+      <Cards cols={2} stagger>
+        <Card
+          title="Single panel process"
+          icon={<Radio className="h-4 w-4" />}
+          description="Web server, queue worker, scheduler, and Reverb (WebSocket) run together inside one serve:all process in the production container (~50 MB idle RAM)."
+        />
+        <Card
+          title="Static Rust agent"
+          icon={<Cpu className="h-4 w-4" />}
+          description="openoxide-host is a static musl binary (5.8 MB for the x86_64 agent profile build) managed by systemd, fitting comfortably on 1 GB RAM servers."
+        />
+        <Card
+          title="NAT-friendly transports"
+          icon={<Lock className="h-4 w-4" />}
+          description="Hosts connect over mTLS gRPC — dialed directly or through an outbound tunnel on :7443. SSH (russh) serves as bootstrap and fallback."
+        />
+        <Card
+          title="Typed, not stringly"
+          icon={<ShieldCheck className="h-4 w-4" />}
+          description="Remote operations use typed Rust builders (crates/os, crates/builder) rather than interpolated shell strings."
+        />
+      </Cards>
 
       <Heading id="technology-stack">Technology Stack</Heading>
       <ComparisonTable
@@ -158,7 +173,7 @@ export function WelcomePage({ onNavigate }: PageProps) {
           [
             'Backend & HTTP',
             <span>
-              Rust 1.99 (edition 2024), <code>laravel</code> 0.4, Axum
+              Rust 1.99 (edition 2024), <code>laravel-rust</code> 0.4, Axum
             </span>,
             'Panel API, Inertia routes, background queue worker, cron scheduler, Reverb WebSockets.',
           ],
@@ -258,12 +273,12 @@ export function WelcomePage({ onNavigate }: PageProps) {
         rows={[
           [
             'Control plane',
-            'Single Rust binary / container (serve:all) with SQLite WAL',
+            'Single Rust binary / container (serve:all, ~50 MB idle RAM) with SQLite WAL',
             'One volume (openoxide-storage / openoxide_storage) containing SQLite DB, storage/, and agent-ca/.',
           ],
           [
             'Remote execution',
-            'Static musl agent (openoxide-host) over mTLS gRPC + SSH fallback',
+            'Static musl agent (openoxide-host) over mTLS gRPC + SSH fallback (1 GB min server RAM)',
             'systemd-based Linux servers; outbound port 7443 if behind NAT.',
           ],
           [
@@ -296,7 +311,7 @@ export function WelcomePage({ onNavigate }: PageProps) {
       </Callout>
 
       <p className="mt-6 flex items-center gap-2 text-xs text-fd-muted-foreground">
-        <Network className="h-3.5 w-3.5" />
+        <Network className="h-3.5 w-3.5 text-[#fb923c]" />
         <span>
           Source repository:{' '}
           <a

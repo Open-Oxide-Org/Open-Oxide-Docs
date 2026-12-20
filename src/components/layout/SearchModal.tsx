@@ -95,14 +95,14 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
 
   return (
     <div
-      className="animate-modal-backdrop fixed inset-0 z-50 flex items-start justify-center bg-black/55 px-4 pt-[12vh] backdrop-blur-sm"
+      className="animate-modal-backdrop fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Search documentation"
     >
       <div
-        className="animate-modal-enter w-full max-w-xl overflow-hidden rounded-2xl border border-fd-border bg-fd-popover shadow-2xl"
+        className="animate-modal-enter w-full max-w-xl overflow-hidden rounded-2xl border border-fd-border bg-fd-popover/95 shadow-2xl backdrop-blur-md"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input */}
@@ -154,12 +154,12 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
                       className={`group relative flex w-full cursor-pointer items-start gap-3 overflow-hidden rounded-xl px-3 py-2.5 text-left transition-all duration-150 ${
                         isSelected
                           ? 'bg-fd-accent text-fd-accent-foreground'
-                          : 'text-fd-foreground hover:bg-fd-muted/60'
+                          : 'text-fd-foreground hover:bg-black/[0.03] dark:hover:bg-white/[0.03]'
                       }`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`absolute left-0 inset-y-2 w-[2.5px] rounded-r-full bg-fd-primary transition-opacity duration-150 ${
+                        className={`absolute inset-y-2 left-0 w-[2.5px] rounded-r-full bg-gradient-to-b from-[#f97316] to-[#fb923c] transition-opacity duration-150 ${
                           isSelected ? 'opacity-100' : 'opacity-0'
                         }`}
                       />
@@ -179,7 +179,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
                           <span className="truncate text-sm font-medium">{item.title}</span>
-                          <span className="shrink-0 rounded bg-fd-muted px-1.5 py-0.5 text-[10px] font-medium text-fd-muted-foreground">
+                          <span className="shrink-0 rounded border border-fd-border bg-fd-background/70 px-1.5 py-0.5 font-mono text-[10px] font-medium text-fd-muted-foreground">
                             {item.headingId ? item.pageTitle : item.category}
                           </span>
                         </div>
@@ -201,7 +201,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
         </div>
 
         {/* Footer hints */}
-        <div className="flex items-center justify-between border-t border-fd-border bg-fd-muted/40 px-4 py-2 text-[11px] text-fd-muted-foreground">
+        <div className="flex items-center justify-between border-t border-fd-border bg-fd-muted/50 px-4 py-2 text-[11px] text-fd-muted-foreground">
           <div className="flex items-center gap-3">
             <span>
               <kbd className="rounded border border-fd-border bg-fd-background px-1 font-mono">&#8593;&#8595;</kbd>{' '}
@@ -212,7 +212,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
               select
             </span>
           </div>
-          <span>{results.length} results</span>
+          <span className="font-mono">{results.length} results</span>
         </div>
       </div>
     </div>

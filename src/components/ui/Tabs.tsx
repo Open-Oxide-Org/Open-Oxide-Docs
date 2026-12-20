@@ -44,10 +44,10 @@ export function Tabs({ items, defaultIndex = 0, children }: TabsProps) {
   }, [updateIndicator, items.length]);
 
   return (
-    <div className="my-5 overflow-hidden rounded-xl border border-fd-border bg-fd-card shadow-2xs">
+    <div className="my-5 overflow-hidden rounded-xl border border-fd-border bg-fd-card/85">
       <div
         ref={listRef}
-        className="relative flex flex-wrap gap-1 border-b border-fd-border bg-fd-muted/60 px-2 pt-2"
+        className="relative flex flex-wrap gap-1 border-b border-fd-border bg-black/[0.02] px-2 pt-2 dark:bg-white/[0.02]"
         role="tablist"
       >
         {items.map((label, idx) => {
@@ -64,19 +64,19 @@ export function Tabs({ items, defaultIndex = 0, children }: TabsProps) {
               onClick={() => setActive(idx)}
               className={`relative z-10 cursor-pointer rounded-t-lg px-3.5 py-2 text-xs font-medium transition-all duration-150 ${
                 isActive
-                  ? 'bg-fd-background text-fd-foreground shadow-2xs'
-                  : 'text-fd-muted-foreground hover:bg-fd-background/40 hover:text-fd-foreground'
+                  ? 'bg-fd-background text-fd-foreground'
+                  : 'text-fd-muted-foreground hover:bg-black/[0.03] hover:text-fd-foreground dark:hover:bg-white/[0.03]'
               }`}
             >
               {label}
             </button>
           );
         })}
-        {/* Sliding active underline indicator */}
+        {/* Sliding active warm rust underline indicator */}
         {indicator.ready && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute left-0 top-0 z-20 h-[2px] rounded-full bg-fd-primary transition-[transform,width] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="pointer-events-none absolute left-0 top-0 z-20 h-[2px] rounded-full bg-gradient-to-r from-[#f97316] to-[#fb923c] transition-[transform,width] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{
               width: `${indicator.width}px`,
               transform: `translate(${indicator.left}px, ${indicator.top}px)`,

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Check, ChevronRight, Copy, ExternalLink } from 'lucide-react';
 import { Header } from './components/layout/Header';
+import { LiveBackground } from './components/layout/LiveBackground';
 import { Pagination } from './components/layout/Pagination';
 import { SearchModal } from './components/layout/SearchModal';
 import { Sidebar } from './components/layout/Sidebar';
@@ -193,8 +194,10 @@ export function App() {
   };
 
   return (
-    <div id="nd-docs-layout" className="min-h-screen bg-fd-background text-fd-foreground">
-      <Header
+    <div id="nd-docs-layout" className="relative min-h-screen bg-fd-background text-fd-foreground">
+      <LiveBackground dark={dark} />
+      <div className="relative z-10">
+        <Header
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
         onNavigate={handleNavigate}
@@ -238,7 +241,7 @@ export function App() {
 
             {/* Page Title & 1-Line Summary */}
             <header className="mb-8 border-b border-fd-border pb-6">
-              <h1 className="text-3xl font-bold tracking-tight text-fd-foreground sm:text-[2.1rem]">
+              <h1 className="text-3xl font-semibold tracking-[-0.03em] text-fd-foreground sm:text-[2.15rem]">
                 {activePage.title}
               </h1>
               <p className="mt-2.5 text-[15.5px] leading-relaxed text-fd-muted-foreground">
@@ -252,7 +255,7 @@ export function App() {
                   className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-all duration-200 active:scale-95 ${
                     copiedPage
                       ? 'animate-pop-in border-emerald-500/35 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                      : 'border-fd-border bg-fd-card text-fd-muted-foreground hover:border-fd-primary/40 hover:text-fd-foreground'
+                      : 'border-fd-border bg-black/[0.02] text-fd-muted-foreground hover:border-fd-primary/40 hover:text-fd-foreground dark:bg-white/[0.02]'
                   }`}
                 >
                   <span className="relative flex h-3.5 w-3.5 items-center justify-center">
@@ -273,7 +276,7 @@ export function App() {
                   href={REPO_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-fd-border bg-fd-card px-2.5 py-1 text-xs font-medium text-fd-muted-foreground transition-colors hover:border-fd-primary/40 hover:text-fd-foreground"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-fd-border bg-black/[0.02] px-2.5 py-1 text-xs font-medium text-fd-muted-foreground transition-colors hover:border-fd-primary/40 hover:text-fd-foreground dark:bg-white/[0.02]"
                 >
                   <span>OpenOxide on GitHub</span>
                   <ExternalLink className="h-3 w-3" />
@@ -301,6 +304,7 @@ export function App() {
         onClose={() => setSearchOpen(false)}
         onNavigate={handleNavigate}
       />
+      </div>
     </div>
   );
 }

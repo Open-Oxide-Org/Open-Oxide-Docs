@@ -12,6 +12,10 @@ export function InstallationPage() {
       <Heading id="prerequisites">Prerequisites</Heading>
       <ul>
         <li>
+          <strong>Minimum RAM:</strong> <code>1 GB</code> minimum server RAM (the panel idles at{' '}
+          <code>~50 MB</code> RAM).
+        </li>
+        <li>
           <strong>Linux host:</strong> Managed servers require <code>systemd</code> so{' '}
           <code>openoxide-host</code> can run and auto-restart as a service.
         </li>
