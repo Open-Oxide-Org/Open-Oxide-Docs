@@ -50,7 +50,7 @@ export function InstallationPage() {
             code={`curl -sSL https://raw.githubusercontent.com/Open-Oxide-Org/openoxide/master/install.sh | bash
 
 # Optional: custom port and pinned release version
-curl -sSL https://raw.githubusercontent.com/Open-Oxide-Org/openoxide/master/install.sh | PORT=9000 OPENOXIDE_VERSION=v0.1.0 bash`}
+curl -sSL https://raw.githubusercontent.com/Open-Oxide-Org/openoxide/master/install.sh | PORT=9000 OPENOXIDE_VERSION=v-0.1.20 bash`}
           />
           <Callout type="info" title="Migrating from Compose to Swarm">
             An existing Compose or systemd install is upgraded in place in its current mode. Pass{' '}
@@ -107,9 +107,9 @@ docker compose -f compose.dev.yml up   # panel on http://127.0.0.1:18000`}
           <CodeBlock
             lang="bash"
             title="Optional: publish a release tarball & Docker image locally (no CI/CD)"
-            code={`./scripts/release.sh v0.1.0              # GitHub Release (.tar.gz + .sha256) & Docker Hub
-./scripts/release.sh v0.1.0 --no-docker  # GitHub Release only
-./scripts/release.sh v0.1.0 --no-gh      # Docker Hub image only (built in dist/)`}
+            code={`./scripts/release.sh v-0.1.20              # GitHub Release (.tar.gz + .sha256) & Docker Hub
+./scripts/release.sh v-0.1.20 --no-docker  # GitHub Release only
+./scripts/release.sh v-0.1.20 --no-gh      # Docker Hub image only (built in dist/)`}
           />
         </Tab>
       </Tabs>

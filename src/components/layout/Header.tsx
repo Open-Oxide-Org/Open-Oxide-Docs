@@ -126,7 +126,7 @@ export function Header({
             <OpenOxideLogo />
             <span className="text-[15px] font-bold tracking-tight">OpenOxide</span>
             <span className="hidden rounded-md border border-fd-border bg-fd-muted px-1.5 py-0.5 font-mono text-[10px] font-medium text-fd-muted-foreground sm:inline-flex">
-              docs
+              v-0.1.20
             </span>
           </a>
 
