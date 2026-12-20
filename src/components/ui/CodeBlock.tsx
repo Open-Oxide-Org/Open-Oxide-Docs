@@ -217,8 +217,8 @@ export function CodeBlock({
   };
 
   return (
-    <div className="group/code my-4 overflow-hidden rounded-[12px] border border-fd-border bg-fd-code-bg transition-colors duration-200 hover:border-fd-border-2 dark:bg-[#101012]/90">
-      <div className="flex items-center justify-between gap-2 border-b border-fd-border bg-black/[0.02] px-3.5 py-2 dark:bg-white/[0.02]">
+    <div className="group/code my-4 min-w-0 max-w-full overflow-hidden rounded-[12px] border border-fd-border bg-fd-code-bg transition-colors duration-200 hover:border-fd-border-2 dark:bg-[#101012]/90">
+      <div className="flex items-center justify-between gap-2 border-b border-fd-border bg-black/[0.02] px-3 py-2 dark:bg-white/[0.02] sm:px-3.5">
         <div className="flex min-w-0 items-center gap-2 text-xs text-fd-muted-foreground">
           <Terminal className="h-3.5 w-3.5 shrink-0 text-[#fb923c]/75 transition-colors group-hover/code:text-[#fb923c]" />
           <span className="truncate font-mono text-[11.5px] font-medium text-fd-foreground/85">
@@ -255,8 +255,8 @@ export function CodeBlock({
           <span className="font-mono text-[11px]">{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
-      <div className="overflow-x-auto p-3.5">
-        <pre className="m-0 font-mono text-[13px] leading-[1.68] text-fd-foreground">
+      <div className="overflow-x-auto p-3 sm:p-3.5">
+        <pre className="m-0 font-mono text-[12px] leading-[1.68] text-fd-foreground sm:text-[13px]">
           <code>
             {lines.map((line, i) => {
               const trimmed = line.trimStart();

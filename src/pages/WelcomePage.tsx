@@ -28,10 +28,10 @@ export function WelcomePage({ onNavigate }: PageProps) {
   return (
     <div className="docs-prose">
       {/* Gallery-grade centered editorial hero directly over LiveBackground */}
-      <section className="pt-6 pb-12 text-center sm:pt-10 sm:pb-14">
-        <div className="mb-5 inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-fd-muted-foreground">
+      <section className="pt-4 pb-10 text-center sm:pt-10 sm:pb-14">
+        <div className="mb-5 inline-flex max-w-full flex-wrap items-center justify-center gap-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-fd-muted-foreground sm:text-[11px]">
           <span
-            className="version-dot-pulse inline-block h-1.5 w-1.5 rounded-full bg-[#f97316]"
+            className="version-dot-pulse inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#f97316]"
             aria-hidden="true"
           />
           <span>
@@ -39,17 +39,17 @@ export function WelcomePage({ onNavigate }: PageProps) {
           </span>
         </div>
 
-        <h1 className="mx-auto max-w-3xl text-4xl font-semibold tracking-[-0.04em] leading-[1.04] text-fd-foreground sm:text-5xl lg:text-[3.45rem]">
-          Deploy Fast. Run Lean.
+        <h1 className="mx-auto max-w-3xl text-[clamp(1.85rem,6vw,3.45rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-fd-foreground">
+          Deploy Fast. <span className="whitespace-nowrap">Run Lean.</span>
           <span className="grad block pt-1">OpenOxide Docs.</span>
         </h1>
 
-        <p className="mx-auto !mt-5 !mb-7 max-w-[54ch] text-[15.5px] leading-relaxed text-fd-muted-foreground sm:text-[16.5px]">
+        <p className="mx-auto !mt-5 !mb-7 max-w-[54ch] text-[15px] leading-relaxed text-fd-muted-foreground sm:text-[16.5px]">
           Self-hosted PaaS written in Rust with mTLS gRPC host agents, Traefik routing,
           live topology canvas, and Ed25519-signed self-updates.
         </p>
 
-        <div className="flex flex-col items-center gap-4">
+        <div className="flex w-full min-w-0 flex-col items-center gap-4">
           <CopyCommand
             command={INSTALL_CMD}
             displayText="curl -sSL …/openoxide/install.sh | bash"
@@ -78,34 +78,34 @@ export function WelcomePage({ onNavigate }: PageProps) {
       {/* Open borderless hairline stats strip */}
       <div className="oxide-stats mb-10">
         <div className="oxide-stat">
-          <span className="oxide-stat-num font-sans text-[1.95rem] font-medium sm:text-[2.25rem]">
+          <span className="oxide-stat-num whitespace-nowrap font-sans text-[clamp(1.45rem,4vw,2.2rem)] font-medium">
             50 MB
           </span>
-          <span className="mt-1.5 text-xs text-fd-muted-foreground">
+          <span className="mt-1.5 text-[11.5px] leading-snug text-fd-muted-foreground sm:text-xs">
             Idle control plane RAM
           </span>
         </div>
         <div className="oxide-stat">
-          <span className="oxide-stat-num font-sans text-[1.95rem] font-medium sm:text-[2.25rem]">
+          <span className="oxide-stat-num whitespace-nowrap font-sans text-[clamp(1.45rem,4vw,2.2rem)] font-medium">
             1 GB
           </span>
-          <span className="mt-1.5 text-xs text-fd-muted-foreground">
+          <span className="mt-1.5 text-[11.5px] leading-snug text-fd-muted-foreground sm:text-xs">
             Min server RAM
           </span>
         </div>
         <div className="oxide-stat">
-          <span className="oxide-stat-num font-sans text-[1.5rem] font-medium sm:text-[1.72rem]">
+          <span className="oxide-stat-num whitespace-nowrap font-sans text-[clamp(0.98rem,3.4vw,1.35rem)] font-medium leading-tight lg:text-[clamp(1.05rem,1.6vw,1.48rem)]">
             laravel-rust 0.4
           </span>
-          <span className="mt-1.5 text-xs text-fd-muted-foreground">
+          <span className="mt-1.5 text-[11.5px] leading-snug text-fd-muted-foreground sm:text-xs">
             Axum 0.8 + Tokio engine
           </span>
         </div>
         <div className="oxide-stat">
-          <span className="oxide-stat-num font-sans text-[1.95rem] font-medium sm:text-[2.25rem]">
+          <span className="oxide-stat-num whitespace-nowrap font-sans text-[clamp(1.45rem,4vw,2.2rem)] font-medium">
             5.8 MB
           </span>
-          <span className="mt-1.5 text-xs text-fd-muted-foreground">
+          <span className="mt-1.5 text-[11.5px] leading-snug text-fd-muted-foreground sm:text-xs">
             Static musl agent
           </span>
         </div>

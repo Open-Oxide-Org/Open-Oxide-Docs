@@ -311,10 +311,10 @@ export function Sidebar({
         className={`hidden shrink-0 border-r border-fd-border/70 bg-[var(--fd-sidebar-bg)] backdrop-blur-xs transition-[width,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] lg:sticky lg:top-16 lg:block lg:h-[calc(100vh-4rem)] ${
           collapsed
             ? 'lg:w-0 lg:overflow-hidden lg:border-r-0 lg:opacity-0'
-            : 'lg:w-[258px] lg:opacity-100'
+            : 'lg:w-[232px] xl:w-[250px] 2xl:w-[258px] lg:opacity-100'
         }`}
       >
-        <div className="h-full w-[258px]">{navContent}</div>
+        <div className="h-full w-[232px] xl:w-[250px] 2xl:w-[258px]">{navContent}</div>
       </aside>
 
       {/* Mobile Drawer */}

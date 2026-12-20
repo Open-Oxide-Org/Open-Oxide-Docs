@@ -53,8 +53,9 @@ export function ApiEndpoint({
   };
 
   return (
-    <div className="my-5 grid grid-cols-1 gap-5 rounded-xl border border-fd-border bg-fd-card/55 p-4 dark:bg-[#101012]/45 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-6 lg:p-5">
-      {/* Left: Method, Path, Description, Params */}
+    <div className="@container my-5 min-w-0">
+      <div className="grid grid-cols-1 gap-5 rounded-xl border border-fd-border bg-fd-card/55 p-3.5 dark:bg-[#101012]/45 sm:p-4 @[760px]:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] @[760px]:gap-6 @[760px]:p-5">
+        {/* Left: Method, Path, Description, Params */}
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <MethodBadge method={method} />
@@ -111,55 +112,56 @@ export function ApiEndpoint({
         )}
       </div>
 
-      {/* Right: Sticky Request / Response Window */}
-      <div className="min-w-0 lg:sticky lg:top-20 lg:self-start">
-        <div className="overflow-hidden rounded-[11px] border border-fd-border bg-fd-code-bg dark:bg-[#0c0c0e]">
-          <div className="flex items-center justify-between gap-2 border-b border-fd-border bg-black/[0.02] px-2.5 py-1.5 dark:bg-white/[0.02]">
-            <div className="flex items-center gap-1">
+        {/* Right: Sticky Request / Response Window */}
+        <div className="min-w-0 @[760px]:sticky @[760px]:top-20 @[760px]:self-start">
+          <div className="overflow-hidden rounded-[11px] border border-fd-border bg-fd-code-bg dark:bg-[#0c0c0e]">
+            <div className="flex items-center justify-between gap-2 border-b border-fd-border bg-black/[0.02] px-2.5 py-1.5 dark:bg-white/[0.02]">
+              <div className="flex min-w-0 items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setTab('request')}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
+                    tab === 'request'
+                      ? 'bg-fd-background text-fd-foreground shadow-2xs dark:bg-white/[0.07]'
+                      : 'text-fd-muted-foreground hover:text-fd-foreground'
+                  }`}
+                >
+                  Request
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTab('response')}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
+                    tab === 'response'
+                      ? 'bg-fd-background text-fd-foreground shadow-2xs dark:bg-white/[0.07]'
+                      : 'text-fd-muted-foreground hover:text-fd-foreground'
+                  }`}
+                >
+                  Response
+                  <span className="ml-1.5 text-[10px] text-emerald-600 dark:text-emerald-400">
+                    {status.split(' ')[0]}
+                  </span>
+                </button>
+              </div>
               <button
                 type="button"
-                onClick={() => setTab('request')}
-                className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
-                  tab === 'request'
-                    ? 'bg-fd-background text-fd-foreground shadow-2xs dark:bg-white/[0.07]'
+                onClick={handleCopy}
+                aria-label={`Copy ${tab}`}
+                className={`inline-flex shrink-0 cursor-pointer items-center gap-1 rounded px-1.5 py-1 font-mono text-[10.5px] transition-colors ${
+                  copied
+                    ? 'text-emerald-600 dark:text-[#86efac]'
                     : 'text-fd-muted-foreground hover:text-fd-foreground'
                 }`}
               >
-                Request
-              </button>
-              <button
-                type="button"
-                onClick={() => setTab('response')}
-                className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
-                  tab === 'response'
-                    ? 'bg-fd-background text-fd-foreground shadow-2xs dark:bg-white/[0.07]'
-                    : 'text-fd-muted-foreground hover:text-fd-foreground'
-                }`}
-              >
-                Response
-                <span className="ml-1.5 text-[10px] text-emerald-600 dark:text-emerald-400">
-                  {status.split(' ')[0]}
-                </span>
+                {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
             </div>
-            <button
-              type="button"
-              onClick={handleCopy}
-              aria-label={`Copy ${tab}`}
-              className={`inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-1 font-mono text-[10.5px] transition-colors ${
-                copied
-                  ? 'text-emerald-600 dark:text-[#86efac]'
-                  : 'text-fd-muted-foreground hover:text-fd-foreground'
-              }`}
-            >
-              {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-              <span>{copied ? 'Copied' : 'Copy'}</span>
-            </button>
-          </div>
-          <div key={tab} className="animate-tab-panel overflow-x-auto p-3.5">
-            <pre className="m-0 font-mono text-[12px] leading-[1.65] text-zinc-800 dark:text-zinc-200">
-              <code>{activeText}</code>
-            </pre>
+            <div key={tab} className="animate-tab-panel overflow-x-auto p-3 sm:p-3.5">
+              <pre className="m-0 font-mono text-[11.5px] leading-[1.65] text-zinc-800 dark:text-zinc-200 sm:text-[12px]">
+                <code>{activeText}</code>
+              </pre>
+            </div>
           </div>
         </div>
       </div>

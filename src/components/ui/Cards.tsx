@@ -41,14 +41,14 @@ export function Card({
 
   const content = (
     <div className="flex h-full w-full flex-col">
-      <div className="mb-2.5 flex w-full items-start justify-between gap-2">
-        <div className="flex items-center gap-2.5">
+      <div className="mb-2.5 flex w-full min-w-0 items-start justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2.5">
           {icon && (
             <span className="oxide-feat-cell__icon inline-flex shrink-0 items-center justify-center text-fd-muted-foreground/75 transition-colors duration-200 group-hover:text-fd-foreground">
               {icon}
             </span>
           )}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <span className="oxide-feat-cell__title">{title}</span>
             {badge && (
               <span className="font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#c2410c] dark:text-[#fb923c]">

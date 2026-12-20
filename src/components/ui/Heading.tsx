@@ -10,12 +10,12 @@ interface HeadingProps {
 export function Heading({ id, as = 'h2', children }: HeadingProps) {
   const Tag = as;
   return (
-    <Tag id={id} className="group flex items-center gap-1.5 text-fd-foreground">
-      <span>{children}</span>
+    <Tag id={id} className="group flex min-w-0 items-center gap-1.5 text-fd-foreground">
+      <span className="min-w-0">{children}</span>
       <a
         href={`#${id}`}
         aria-label={`Link to ${id}`}
-        className="heading-anchor inline-flex items-center"
+        className="heading-anchor inline-flex shrink-0 items-center"
       >
         <Hash className="h-4 w-4" />
       </a>

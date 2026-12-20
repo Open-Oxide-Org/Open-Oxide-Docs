@@ -83,6 +83,7 @@
     scroll-padding-top: 5.5rem;
     scrollbar-width: thin;
     scrollbar-color: rgba(9, 9, 11, 0.15) transparent;
+    overflow-x: clip;
   }
 
   html.dark {
@@ -95,7 +96,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   code,
@@ -268,17 +269,27 @@
 .oxide-cmd {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  width: fit-content;
   max-width: 100%;
-  padding: 8px 10px 8px 15px;
+  min-width: 0;
+  padding: 7px 8px 7px 12px;
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid var(--fd-border-2);
   border-radius: 10px;
   backdrop-filter: blur(10px);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   color: rgba(9, 9, 11, 0.78);
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .oxide-cmd {
+    gap: 10px;
+    padding: 8px 10px 8px 15px;
+    font-size: 0.8125rem;
+  }
 }
 
 .dark .oxide-cmd {
@@ -315,6 +326,11 @@
   white-space: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
 }
 
 .oxide-cmd code::-webkit-scrollbar {
@@ -369,7 +385,8 @@
 }
 
 .oxide-stat {
-  padding: 24px 16px;
+  min-width: 0;
+  padding: 20px 10px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -388,11 +405,17 @@
 }
 
 @media (min-width: 640px) {
+  .oxide-stat {
+    padding: 26px 16px;
+  }
+}
+
+@media (min-width: 1024px) {
   .oxide-stats {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .oxide-stat {
-    padding: 28px 18px;
+    padding: 28px 16px;
     border-bottom: 0;
     border-right: 1px solid var(--fd-border);
   }
@@ -422,15 +445,22 @@
 }
 
 .oxide-feat-cell {
-  --cell-px: 24px;
+  --cell-px: 18px;
   position: relative;
-  padding: 24px var(--cell-px);
+  padding: 20px var(--cell-px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
   border-bottom: 1px solid var(--fd-border);
   transition: background-color 0.22s ease;
+}
+
+@media (min-width: 640px) {
+  .oxide-feat-cell {
+    --cell-px: 24px;
+    padding: 24px var(--cell-px);
+  }
 }
 
 .oxide-feat-cell:last-child {
@@ -784,16 +814,104 @@
   opacity: 0.8;
 }
 
-@media (max-width: 639px) {
+.oxide-arch-wrap {
+  container-type: inline-size;
+}
+
+@container (max-width: 619px) {
   .oxide-arch {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 12px;
-    padding: 16px 0 6px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 8px 0 4px;
   }
   .oxide-arch__track,
   .oxide-arch__seg,
   .oxide-arch__mtls {
     display: none;
+  }
+  .oxide-arch__node {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 14px;
+    padding: 4px 2px;
+  }
+  .oxide-arch__node:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 23px;
+    top: 48px;
+    bottom: -18px;
+    width: 1px;
+    background: var(--fd-border-2);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .oxide-arch__node--2:not(:last-child)::after {
+    background: repeating-linear-gradient(180deg, rgba(249, 115, 22, 0.55) 0 4px, transparent 4px 9px);
+  }
+  .oxide-arch__icon {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+  .oxide-arch__body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .oxide-arch__mtls-mobile {
+    display: inline-flex;
+  }
+}
+
+.oxide-arch__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.oxide-arch__mtls-mobile {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .oxide-arch {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 8px 0 4px;
+  }
+  .oxide-arch__track,
+  .oxide-arch__seg,
+  .oxide-arch__mtls {
+    display: none;
+  }
+  .oxide-arch__node {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 14px;
+    padding: 4px 2px;
+  }
+  .oxide-arch__node:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 23px;
+    top: 48px;
+    bottom: -18px;
+    width: 1px;
+    background: var(--fd-border-2);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .oxide-arch__node--2:not(:last-child)::after {
+    background: repeating-linear-gradient(180deg, rgba(249, 115, 22, 0.55) 0 4px, transparent 4px 9px);
+  }
+  .oxide-arch__icon {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+  .oxide-arch__mtls-mobile {
+    display: inline-flex;
   }
 }
 
@@ -1063,8 +1181,16 @@
    ========================================================= */
 
 .docs-prose {
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   line-height: 1.72;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 640px) {
+  .docs-prose {
+    font-size: 0.96rem;
+  }
 }
 
 .docs-prose code:not(pre code) {
@@ -1075,6 +1201,7 @@
   background-color: var(--fd-muted);
   border: 1px solid var(--fd-border);
   color: var(--fd-foreground);
+  overflow-wrap: break-word;
   word-break: break-word;
 }
 
@@ -1178,6 +1305,14 @@ h3:hover .heading-anchor,
     linear-gradient(to right, color-mix(in srgb, var(--fd-border) 62%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in srgb, var(--fd-border) 62%, transparent) 1px, transparent 1px);
   background-size: 36px 36px;
+}
+
+/* Hide scrollbars cleanly where desired (e.g. horizontal scrolling tab bar) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Ultra-thin 4px theme-matched scrollbar */

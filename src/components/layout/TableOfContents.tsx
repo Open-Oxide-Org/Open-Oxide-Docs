@@ -119,8 +119,8 @@ export function TableOfContents({ headings, pageId }: TableOfContentsProps) {
   };
 
   return (
-    <aside className="hidden w-[236px] shrink-0 xl:block">
-      <div className="sticky top-16 flex max-h-[calc(100vh-4rem)] flex-col overflow-y-auto px-4 py-8">
+    <aside className="hidden w-[212px] shrink-0 xl:block 2xl:w-[236px]">
+      <div className="sticky top-16 flex max-h-[calc(100vh-4rem)] flex-col overflow-y-auto px-3 py-8 2xl:px-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.09em] text-fd-muted-foreground">
             <AlignLeft className="h-3.5 w-3.5 text-[#f97316]" />

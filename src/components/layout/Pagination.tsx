@@ -44,7 +44,7 @@ export function Pagination({ prev, next, onNavigate }: PaginationProps) {
             e.preventDefault();
             onNavigate(next.path);
           }}
-          className="group relative flex flex-col items-end gap-1 overflow-hidden rounded-xl border border-fd-border bg-fd-card/60 p-4 text-right transition-all duration-200 hover:border-[#f97316]/35 hover:bg-black/[0.02] dark:bg-[#101012]/55 dark:hover:bg-white/[0.025]"
+          className="group relative flex flex-col items-start gap-1 overflow-hidden rounded-xl border border-fd-border bg-fd-card/60 p-4 text-left transition-all duration-200 hover:border-[#f97316]/35 hover:bg-black/[0.02] dark:bg-[#101012]/55 dark:hover:bg-white/[0.025] sm:items-end sm:text-right"
         >
           <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-fd-muted-foreground">
             <span>Next</span>

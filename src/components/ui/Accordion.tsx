@@ -53,7 +53,7 @@ export function Accordion({ title, defaultOpen = false, children }: AccordionPro
         aria-hidden={!open}
       >
         <div className="overflow-hidden">
-          <div className="pb-4 pr-8 text-sm leading-relaxed text-fd-muted-foreground [&_p]:!my-1.5">
+          <div className="pb-4 pr-2 text-sm leading-relaxed text-fd-muted-foreground sm:pr-8 [&_p]:!my-1.5">
             {children}
           </div>
         </div>

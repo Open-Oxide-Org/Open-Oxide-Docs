@@ -241,18 +241,24 @@ export function App() {
             />
 
             {/* Center Content Area */}
-            <main className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-12 xl:px-14">
+            <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8 lg:px-10 xl:px-10 2xl:px-14">
               <article
                 key={activePage.path}
-                className={`animate-page-enter mx-auto w-full ${
-                  isWelcome ? 'max-w-[820px]' : activePage.id === 'reference' ? 'max-w-[920px]' : 'max-w-[780px]'
+                className={`animate-page-enter mx-auto w-full min-w-0 ${
+                  isWelcome
+                    ? 'max-w-[820px]'
+                    : activePage.id === 'reference'
+                      ? 'max-w-[980px]'
+                      : activePage.id === 'architecture'
+                        ? 'max-w-[960px]'
+                        : 'max-w-[780px]'
                 }`}
               >
                 {/* Per-page Action Bar & Header (hidden on Welcome hero) */}
                 {!isWelcome && (
                   <>
-                    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-xs text-fd-muted-foreground">
-                      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 font-medium">
+                    <div className="mb-5 flex flex-wrap items-center justify-between gap-2.5 text-xs text-fd-muted-foreground sm:gap-3">
+                      <nav aria-label="Breadcrumb" className="flex min-w-0 flex-wrap items-center gap-1 font-medium sm:gap-1.5">
                         <button
                           type="button"
                           onClick={() => handleSelectTab(activeTab)}
@@ -260,19 +266,19 @@ export function App() {
                         >
                           {activeTabMeta.label}
                         </button>
-                        <ChevronRight className="h-3.5 w-3.5 opacity-55" />
+                        <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-55" />
                         <span>{activePage.category}</span>
-                        <ChevronRight className="h-3.5 w-3.5 opacity-55" />
+                        <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-55" />
                         <span className="text-fd-foreground">{activePage.title}</span>
                       </nav>
 
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="inline-flex items-center gap-1 font-mono text-[11px] text-fd-muted-foreground/85">
-                          <Clock className="h-3 w-3" />
+                          <Clock className="h-3 w-3 shrink-0" />
                           <span>~{readingMinutes} min read</span>
                         </span>
 
-                        <span className="h-3 w-px bg-fd-border" aria-hidden="true" />
+                        <span className="hidden h-3 w-px bg-fd-border sm:inline-block" aria-hidden="true" />
 
                         <button
                           type="button"
@@ -304,10 +310,10 @@ export function App() {
                     </div>
 
                     <header className="mb-8 border-b border-fd-border pb-6">
-                      <h1 className="text-3xl font-semibold tracking-[-0.032em] text-fd-foreground sm:text-[2.2rem]">
+                      <h1 className="text-[clamp(1.65rem,4.5vw,2.2rem)] font-semibold leading-[1.12] tracking-[-0.032em] text-fd-foreground break-words">
                         {activePage.title}
                       </h1>
-                      <p className="mt-2.5 max-w-[66ch] text-[15.5px] leading-relaxed text-fd-muted-foreground">
+                      <p className="mt-2.5 max-w-[66ch] text-[14.5px] leading-relaxed text-fd-muted-foreground sm:text-[15.5px]">
                         {activePage.description}
                       </p>
                     </header>

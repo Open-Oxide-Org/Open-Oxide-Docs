@@ -239,12 +239,12 @@ export function ArchitectureDiagram() {
       </div>
 
       {/* Interactive Canvas */}
-      <div className="hero-grid relative p-4 sm:p-6">
-        <div className="relative grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[120px_28px_1fr_200px_1fr]">
+      <div className="@container hero-grid relative p-3.5 sm:p-5">
+        <div className="relative grid grid-cols-1 items-stretch gap-3 @[820px]:grid-cols-[96px_22px_minmax(0,1fr)_154px_minmax(0,1fr)] @[820px]:gap-2.5">
           {/* Browser Node */}
           <div
             {...nodeInteractiveProps('browser')}
-            className={`group flex cursor-pointer flex-col items-center justify-center rounded-xl border bg-fd-background/90 p-4 text-center transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316]/50 ${
+            className={`group flex min-w-0 cursor-pointer flex-col items-center justify-center rounded-xl border bg-fd-background/90 p-3.5 text-center transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316]/50 sm:p-4 ${
               activeNodeId === 'browser'
                 ? 'border-[#f97316]/55 shadow-[0_6px_22px_-8px_rgba(249,115,22,0.28)]'
                 : 'border-fd-border hover:border-[#f97316]/40 hover:shadow-md'
@@ -260,8 +260,8 @@ export function ArchitectureDiagram() {
           </div>
 
           {/* Animated Browser <-> Panel SVG Connector (Desktop) */}
-          <div className="hidden items-center justify-center lg:flex" aria-hidden="true">
-            <svg width="28" height="48" viewBox="0 0 28 48" className="overflow-visible">
+          <div className="hidden items-center justify-center @[820px]:flex" aria-hidden="true">
+            <svg width="24" height="48" viewBox="0 0 28 48" className="overflow-visible">
               <line
                 x1="0"
                 y1="19"
@@ -300,21 +300,21 @@ export function ArchitectureDiagram() {
           </div>
 
           {/* Mobile Vertical Connector */}
-          <div className="flex justify-center lg:hidden" aria-hidden="true">
+          <div className="flex justify-center @[820px]:hidden" aria-hidden="true">
             <ArrowDown className="h-4 w-4 text-fd-primary/70" />
           </div>
 
           {/* OpenOxide Panel Node */}
           <div
             {...nodeInteractiveProps('panel')}
-            className={`group flex cursor-pointer flex-col justify-between rounded-xl border bg-fd-background p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-fd-primary/50 ${
+            className={`group flex min-w-0 cursor-pointer flex-col justify-between rounded-xl border bg-fd-background p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-fd-primary/50 sm:p-4 ${
               activeNodeId === 'panel'
                 ? 'border-fd-primary/70 shadow-[0_8px_28px_-10px_rgba(249,115,22,0.32)]'
                 : 'border-fd-primary/40 hover:border-fd-primary/65 hover:shadow-md'
             }`}
           >
             <div>
-              <div className="mb-3 flex items-center justify-between gap-2">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-semibold uppercase tracking-wide text-fd-primary">
                   Panel Container
                 </span>
@@ -322,22 +322,22 @@ export function ArchitectureDiagram() {
                   serve:all
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-lg border border-fd-border bg-fd-card px-2.5 py-2 transition-colors group-hover:border-fd-border/90">
+              <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
+                <div className="min-w-0 rounded-lg border border-fd-border bg-fd-card px-2.5 py-2 transition-colors group-hover:border-fd-border/90">
                   <div className="text-xs font-medium text-fd-foreground">Web + Inertia</div>
                   <div className="font-mono text-[10px] text-fd-muted-foreground">Axum :8000</div>
                 </div>
-                <div className="rounded-lg border border-fd-border bg-fd-card px-2.5 py-2 transition-colors group-hover:border-fd-border/90">
+                <div className="min-w-0 rounded-lg border border-fd-border bg-fd-card px-2.5 py-2 transition-colors group-hover:border-fd-border/90">
                   <div className="text-xs font-medium text-fd-foreground">Queue Worker</div>
                   <div className="font-mono text-[10px] text-fd-muted-foreground">Deploys / Jobs</div>
                 </div>
-                <div className="rounded-lg border border-fd-border bg-fd-card px-2.5 py-2 transition-colors group-hover:border-fd-border/90">
+                <div className="min-w-0 rounded-lg border border-fd-border bg-fd-card px-2.5 py-2 transition-colors group-hover:border-fd-border/90">
                   <div className="text-xs font-medium text-fd-foreground">Scheduler</div>
                   <div className="font-mono text-[10px] text-fd-muted-foreground">Cron / Backups</div>
                 </div>
-                <div className="rounded-lg border border-fd-border bg-fd-card px-2.5 py-2 transition-colors group-hover:border-fd-border/90">
+                <div className="min-w-0 rounded-lg border border-fd-border bg-fd-card px-2.5 py-2 transition-colors group-hover:border-fd-border/90">
                   <div className="flex items-center gap-1 text-xs font-medium text-fd-foreground">
-                    <Radio className="h-3 w-3 text-fd-primary" />
+                    <Radio className="h-3 w-3 shrink-0 text-fd-primary" />
                     <span>Reverb</span>
                   </div>
                   <div className="font-mono text-[10px] text-fd-muted-foreground">WS :8080</div>
@@ -346,7 +346,7 @@ export function ArchitectureDiagram() {
             </div>
 
             <div>
-              <div className="mt-2.5 flex items-center justify-between rounded-lg border border-fd-primary/30 bg-fd-accent/70 px-3 py-2">
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 rounded-lg border border-fd-primary/30 bg-fd-accent/70 px-3 py-2">
                 <span className="font-mono text-[11px] font-semibold text-fd-foreground">
                   ServerExecutor
                 </span>
@@ -362,13 +362,13 @@ export function ArchitectureDiagram() {
           </div>
 
           {/* Animated Transport Lanes */}
-          <div className="relative flex flex-col justify-center gap-3 py-1">
+          <div className="relative grid grid-cols-1 gap-2.5 py-1 @[500px]:grid-cols-3 @[820px]:flex @[820px]:flex-col @[820px]:justify-center @[820px]:gap-3">
             {/* mTLS gRPC Direct */}
-            <div className="relative">
+            <div className="relative min-w-0">
               <svg
                 viewBox="0 0 200 12"
                 preserveAspectRatio="none"
-                className={`mb-1 hidden h-3 w-full transition-opacity duration-200 lg:block ${
+                className={`mb-1 hidden h-3 w-full transition-opacity duration-200 @[820px]:block ${
                   isLaneDimmed('mtls') ? 'opacity-25' : 'opacity-100'
                 }`}
                 aria-hidden="true"
@@ -415,11 +415,11 @@ export function ArchitectureDiagram() {
             </div>
 
             {/* :7443 Dial-out Tunnel (Reverse Direction: NAT host -> Panel) */}
-            <div className="relative">
+            <div className="relative min-w-0">
               <svg
                 viewBox="0 0 200 12"
                 preserveAspectRatio="none"
-                className={`mb-1 hidden h-3 w-full transition-opacity duration-200 lg:block ${
+                className={`mb-1 hidden h-3 w-full transition-opacity duration-200 @[820px]:block ${
                   isLaneDimmed('tunnel') ? 'opacity-25' : 'opacity-100'
                 }`}
                 aria-hidden="true"
@@ -466,11 +466,11 @@ export function ArchitectureDiagram() {
             </div>
 
             {/* SSH Fallback */}
-            <div className="relative">
+            <div className="relative min-w-0">
               <svg
                 viewBox="0 0 200 12"
                 preserveAspectRatio="none"
-                className={`mb-1 hidden h-3 w-full transition-opacity duration-200 lg:block ${
+                className={`mb-1 hidden h-3 w-full transition-opacity duration-200 @[820px]:block ${
                   isLaneDimmed('ssh') ? 'opacity-25' : 'opacity-100'
                 }`}
                 aria-hidden="true"
@@ -519,8 +519,8 @@ export function ArchitectureDiagram() {
           </div>
 
           {/* Managed Server */}
-          <div className="flex flex-col justify-between rounded-xl border border-fd-border bg-fd-background p-4 shadow-xs transition-all duration-200 hover:border-fd-border">
-            <div className="mb-3 flex items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-col justify-between rounded-xl border border-fd-border bg-fd-background p-3.5 shadow-xs transition-all duration-200 hover:border-fd-border sm:p-4">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold uppercase tracking-wide text-fd-foreground">
                 Managed Server
               </span>
@@ -537,9 +537,9 @@ export function ArchitectureDiagram() {
                   : 'border-fd-border hover:border-fd-primary/40 hover:shadow-sm'
               }`}
             >
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-fd-foreground">
-                  <Cpu className="h-3.5 w-3.5 text-fd-primary transition-transform duration-200 group-hover:scale-110" />
+                  <Cpu className="h-3.5 w-3.5 shrink-0 text-fd-primary transition-transform duration-200 group-hover:scale-110" />
                   <span>openoxide-host</span>
                 </div>
                 <span className="font-mono text-[10px] text-fd-muted-foreground">static musl</span>
@@ -584,17 +584,17 @@ export function ArchitectureDiagram() {
                   : 'border-fd-border/70 hover:border-sky-500/40'
               }`}
             >
-              <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-lg border border-fd-border bg-fd-card px-2.5 py-2">
+              <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
+                <div className="min-w-0 rounded-lg border border-fd-border bg-fd-card px-2.5 py-2">
                   <div className="flex items-center gap-1 text-xs font-medium text-fd-foreground">
-                    <Network className="h-3 w-3 text-sky-500" />
+                    <Network className="h-3 w-3 shrink-0 text-sky-500" />
                     <span>Traefik</span>
                   </div>
                   <div className="font-mono text-[10px] text-fd-muted-foreground">Proxy + TLS</div>
                 </div>
-                <div className="rounded-lg border border-fd-border bg-fd-card px-2.5 py-2">
+                <div className="min-w-0 rounded-lg border border-fd-border bg-fd-card px-2.5 py-2">
                   <div className="flex items-center gap-1 text-xs font-medium text-fd-foreground">
-                    <Box className="h-3 w-3 text-indigo-500" />
+                    <Box className="h-3 w-3 shrink-0 text-indigo-500" />
                     <span>Docker</span>
                   </div>
                   <div className="font-mono text-[10px] text-fd-muted-foreground">Engine / Swarm</div>

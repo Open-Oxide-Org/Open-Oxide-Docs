@@ -71,14 +71,14 @@ export function Header({
           : 'border-b border-transparent bg-transparent'
       }`}
     >
-      <div className="mx-auto flex h-full max-w-[1600px] items-center justify-between gap-3 px-4 lg:px-6">
+      <div className="mx-auto flex h-full max-w-[1600px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4 lg:px-6">
         {/* Left: mobile menu + collapse + logo + section tabs */}
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Open navigation menu"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-fd-border text-fd-muted-foreground transition-colors hover:bg-fd-muted hover:text-fd-foreground active:scale-95 lg:hidden"
+            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-fd-border text-fd-muted-foreground transition-colors hover:bg-fd-muted hover:text-fd-foreground active:scale-95 lg:hidden"
           >
             <Menu className="h-4 w-4" />
           </button>
@@ -88,7 +88,7 @@ export function Header({
             onClick={onToggleSidebarCollapse}
             title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-fd-muted-foreground transition-colors hover:bg-black/[0.04] hover:text-fd-foreground active:scale-95 dark:hover:bg-white/[0.05] lg:inline-flex"
+            className="hidden h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-fd-muted-foreground transition-colors hover:bg-black/[0.04] hover:text-fd-foreground active:scale-95 dark:hover:bg-white/[0.05] lg:inline-flex"
           >
             {sidebarCollapsed ? (
               <PanelLeftOpen className="h-4 w-4" />
@@ -103,11 +103,13 @@ export function Header({
               e.preventDefault();
               onNavigate('/');
             }}
-            className="group/logo flex items-center gap-2.5 whitespace-nowrap px-1 py-1 text-fd-foreground transition-opacity hover:opacity-90"
+            className="group/logo flex shrink-0 items-center gap-2 whitespace-nowrap px-0.5 py-1 text-fd-foreground transition-opacity hover:opacity-90 sm:gap-2.5 sm:px-1"
           >
-            <OpenOxideLogo className="h-7 w-7" />
-            <span className="text-[15.5px] font-semibold tracking-[-0.025em]">OpenOxide</span>
-            <span className="hidden items-center gap-1.5 font-mono text-[11.5px] font-medium tracking-[0.02em] text-fd-muted-foreground sm:inline-flex">
+            <OpenOxideLogo className="h-6 w-6 sm:h-7 sm:w-7" />
+            <span className="text-[14.5px] font-semibold tracking-[-0.025em] sm:text-[15.5px]">
+              OpenOxide
+            </span>
+            <span className="hidden items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.02em] text-fd-muted-foreground min-[420px]:inline-flex md:hidden lg:inline-flex">
               <span
                 className="version-dot-pulse inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#f97316]"
                 aria-hidden="true"
@@ -119,7 +121,7 @@ export function Header({
           {/* Landing-matched text-only section tabs: bold active + hover-only 0% -> 100% underline */}
           <nav
             aria-label="Documentation sections"
-            className="ml-6 hidden items-center gap-6 md:flex"
+            className="ml-3 hidden shrink-0 items-center gap-3.5 md:flex lg:ml-5 lg:gap-5 xl:ml-6 xl:gap-6"
           >
             {DOC_TABS.map((tab) => {
               const isActive = tab.id === activeTab;
@@ -129,7 +131,7 @@ export function Header({
                   type="button"
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => onSelectTab(tab.id)}
-                  className={`group/tab relative cursor-pointer py-1.5 text-[13.5px] transition-colors duration-200 ${
+                  className={`group/tab relative cursor-pointer whitespace-nowrap py-1.5 text-[13px] transition-colors duration-200 lg:text-[13.5px] ${
                     isActive
                       ? 'font-bold text-fd-foreground'
                       : 'font-medium text-fd-muted-foreground hover:text-fd-foreground'
@@ -147,18 +149,18 @@ export function Header({
         </div>
 
         {/* Right: compact Cmd+K search + openoxide.in + GitHub icon + theme toggle */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2 lg:gap-2.5">
           <button
             type="button"
             onClick={onOpenSearch}
-            className="group flex h-8 w-8 cursor-pointer items-center justify-center gap-2 rounded-lg border border-fd-border bg-black/[0.025] px-2 text-xs text-fd-muted-foreground transition-all duration-150 hover:border-fd-border-2 hover:bg-black/[0.045] hover:text-fd-foreground dark:bg-white/[0.03] dark:hover:border-white/20 dark:hover:bg-white/[0.055] sm:w-44 sm:justify-between sm:px-2.5 lg:w-52"
+            className="group flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-fd-border bg-black/[0.025] px-2 text-xs text-fd-muted-foreground transition-all duration-150 hover:border-fd-border-2 hover:bg-black/[0.045] hover:text-fd-foreground dark:bg-white/[0.03] dark:hover:border-white/20 dark:hover:bg-white/[0.055] sm:w-40 sm:justify-between sm:px-2.5 md:w-32 lg:w-44 xl:w-52"
             aria-label="Search documentation"
           >
-            <span className="flex items-center gap-1.5">
+            <span className="flex min-w-0 items-center gap-1.5">
               <Search className="h-3.5 w-3.5 shrink-0 transition-colors group-hover:text-[#fb923c]" />
-              <span className="hidden sm:inline">Search…</span>
+              <span className="hidden truncate sm:inline">Search…</span>
             </span>
-            <kbd className="hidden rounded border border-fd-border bg-fd-background/70 px-1.5 py-0.5 font-mono text-[10px] font-medium text-fd-muted-foreground sm:inline-flex">
+            <kbd className="hidden shrink-0 rounded border border-fd-border bg-fd-background/70 px-1.5 py-0.5 font-mono text-[10px] font-medium text-fd-muted-foreground sm:inline-flex md:hidden lg:inline-flex">
               &#8984;K
             </kbd>
           </button>
@@ -167,7 +169,7 @@ export function Header({
             href={SITE_URL}
             target="_blank"
             rel="noreferrer"
-            className="group hidden items-center gap-1 py-1 text-[13px] font-medium text-fd-muted-foreground transition-colors hover:text-fd-foreground xl:inline-flex"
+            className="group hidden shrink-0 items-center gap-1 whitespace-nowrap py-1 text-[13px] font-medium text-fd-muted-foreground transition-colors hover:text-fd-foreground xl:inline-flex"
           >
             <span>openoxide.in</span>
             <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
@@ -179,7 +181,7 @@ export function Header({
             rel="noreferrer"
             aria-label="OpenOxide GitHub Repository"
             title="GitHub"
-            className="inline-flex h-8 w-8 items-center justify-center text-fd-muted-foreground transition-all duration-200 hover:-translate-y-px hover:text-fd-foreground"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-fd-muted-foreground transition-all duration-200 hover:-translate-y-px hover:text-fd-foreground"
           >
             <GitHubIcon size={17} />
           </a>
@@ -189,7 +191,7 @@ export function Header({
             onClick={onToggleTheme}
             aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={dark ? 'Light mode' : 'Dark mode'}
-            className="relative inline-flex h-8 w-8 cursor-pointer items-center justify-center overflow-hidden rounded-lg text-fd-muted-foreground transition-all duration-150 hover:bg-black/[0.045] hover:text-fd-foreground active:scale-95 dark:hover:bg-white/[0.06]"
+            className="relative inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg text-fd-muted-foreground transition-all duration-150 hover:bg-black/[0.045] hover:text-fd-foreground active:scale-95 dark:hover:bg-white/[0.06]"
           >
             <Sun
               className={`absolute h-4 w-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
