@@ -25,7 +25,7 @@ export function ArchitecturePage() {
       </p>
       <ul>
         <li>
-          <strong>Web + Inertia UI:</strong> Axum HTTP server serving both JSON API routes (
+          <strong>Web + Inertia UI:</strong> Axum 0.8 HTTP server serving both JSON API routes (
           <code>/api/v1</code>) and Inertia + React 19 pages on <code>PORT</code> (default{' '}
           <code>8000</code>).
         </li>
@@ -142,8 +142,9 @@ export function ArchitecturePage() {
       <Heading id="wasm-toolbox">WASM Guests &amp; Toolbox Mode</Heading>
       <p>
         Rather than constantly shipping new host binaries, the panel pushes small{' '}
-        <code>.wasm</code> guest modules executed by Wasmi inside <code>openoxide-host</code>.
-        Each guest imports four primitives from the <code>oxide</code> ABI:
+        <code>.wasm</code> guest modules executed by <strong><code>wasmi 2.0.5</code></strong>{' '}
+        inside <code>openoxide-host</code>. Each guest imports four primitives from the{' '}
+        <code>oxide</code> ABI:
       </p>
       <ul>
         <li>
@@ -177,6 +178,7 @@ export function ArchitecturePage() {
       <CodeBlock
         lang="bash"
         title="Build the static agent & WASM monitor locally"
+        prompt="$"
         code={`cargo build -p host_runner --profile agent --target x86_64-unknown-linux-musl
 crates/wasm_monitor/build.sh
 scripts/build-host.sh x86_64 --publish`}
@@ -188,7 +190,7 @@ scripts/build-host.sh x86_64 --publish`}
         rows={[
           [<code>src/</code>, 'Panel backend: Axum handlers, models, queue jobs, services, policies, routes.'],
           [<code>resources/js/</code>, 'Inertia React 19 + TypeScript pages, topology canvas, editors, and UI components.'],
-          [<code>crates/host_runner</code>, 'The static openoxide-host systemd agent serving gRPC and hosting Wasmi guests.'],
+          [<code>crates/host_runner</code>, 'The static openoxide-host systemd agent serving gRPC and hosting wasmi 2.0.5 guests.'],
           [<code>crates/agent_grpc</code>, 'Shared protobuf / gRPC contract between the panel and openoxide-host.'],
           [<code>crates/wasm_monitor</code>, 'WASM guest modules pushed to hosts (including container status monitoring).'],
           [<code>crates/os</code>, 'Typed SSH/OS, Docker, Git, and systemd builders powered by russh.'],

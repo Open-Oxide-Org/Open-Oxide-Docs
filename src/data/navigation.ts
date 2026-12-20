@@ -17,6 +17,8 @@ import {
 import type { DocNavGroup, DocNavItem, DocTab, DocTabId } from '../types/docs';
 
 export const REPO_URL = 'https://github.com/Open-Oxide-Org/openoxide';
+export const SITE_URL = 'https://openoxide.in';
+export const DOCS_VERSION = 'v0.1.20';
 
 export const DOC_TABS: DocTab[] = [
   {

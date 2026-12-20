@@ -42,7 +42,10 @@ export function InstallationPage() {
         updates and SQLite WAL on the <code>openoxide-storage</code> volume.
       </p>
 
-      <Tabs items={['Docker Swarm (Default)', 'Docker Compose', 'Binary / Systemd', 'From Source / Dev']}>
+      <Tabs
+        groupId="install-mode"
+        items={['Docker Swarm (Default)', 'Docker Compose', 'Binary / Systemd', 'From Source / Dev']}
+      >
         <Tab value="Docker Swarm (Default)">
           <p className="!mt-0 text-fd-muted-foreground">
             Recommended for production. Supports single-node Swarm out of the box and pinning
@@ -51,10 +54,11 @@ export function InstallationPage() {
           <CodeBlock
             lang="bash"
             title="Install on Docker Swarm"
+            prompt="$"
             code={`curl -sSL https://raw.githubusercontent.com/Open-Oxide-Org/openoxide/master/install.sh | bash
 
 # Optional: custom port and pinned release version
-curl -sSL https://raw.githubusercontent.com/Open-Oxide-Org/openoxide/master/install.sh | PORT=9000 OPENOXIDE_VERSION=v-0.1.20 bash`}
+curl -sSL https://raw.githubusercontent.com/Open-Oxide-Org/openoxide/master/install.sh | PORT=9000 OPENOXIDE_VERSION=v0.1.20 bash`}
           />
           <Callout type="info" title="Migrating from Compose to Swarm">
             An existing Compose or systemd install is upgraded in place in its current mode. Pass{' '}
@@ -70,11 +74,13 @@ curl -sSL https://raw.githubusercontent.com/Open-Oxide-Org/openoxide/master/inst
           <CodeBlock
             lang="bash"
             title="One-line Compose install"
+            prompt="$"
             code={`curl -sSL https://raw.githubusercontent.com/Open-Oxide-Org/openoxide/master/install.sh | bash -s -- --docker`}
           />
           <CodeBlock
             lang="bash"
             title="From a local repository checkout"
+            prompt="$"
             code={`git clone https://github.com/Open-Oxide-Org/openoxide.git && cd openoxide
 ./install.sh --docker          # pulls the prebuilt image
 # or skip the script and run directly:
@@ -90,6 +96,7 @@ docker compose up -d           # panel on http://localhost:8000`}
           <CodeBlock
             lang="bash"
             title="Install release binary via systemd"
+            prompt="$"
             code={`curl -sSL https://raw.githubusercontent.com/Open-Oxide-Org/openoxide/master/install.sh | bash -s -- --binary
 
 # Equivalent using environment variable:
@@ -105,15 +112,17 @@ curl -sSL https://raw.githubusercontent.com/Open-Oxide-Org/openoxide/master/inst
           <CodeBlock
             lang="bash"
             title="Live-reload dev container"
+            prompt="$"
             code={`git clone https://github.com/Open-Oxide-Org/openoxide.git && cd openoxide
 docker compose -f compose.dev.yml up   # panel on http://127.0.0.1:18000`}
           />
           <CodeBlock
             lang="bash"
             title="Optional: publish a release tarball & Docker image locally (no CI/CD)"
-            code={`./scripts/release.sh v-0.1.20              # GitHub Release (.tar.gz + .sha256) & Docker Hub
-./scripts/release.sh v-0.1.20 --no-docker  # GitHub Release only
-./scripts/release.sh v-0.1.20 --no-gh      # Docker Hub image only (built in dist/)`}
+            prompt="$"
+            code={`./scripts/release.sh v0.1.20              # GitHub Release (.tar.gz + .sha256) & Docker Hub
+./scripts/release.sh v0.1.20 --no-docker  # GitHub Release only
+./scripts/release.sh v0.1.20 --no-gh      # Docker Hub image only (built in dist/)`}
           />
         </Tab>
       </Tabs>
@@ -180,6 +189,7 @@ docker compose -f compose.dev.yml up   # panel on http://127.0.0.1:18000`}
       <CodeBlock
         lang="bash"
         title="Common Docker Compose lifecycle commands"
+        prompt="$"
         code={`docker compose logs -f                 # follow panel logs
 docker compose stop                    # stop without removing data
 docker compose down                    # removes container, keeps openoxide_storage

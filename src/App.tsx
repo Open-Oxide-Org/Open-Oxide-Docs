@@ -1,11 +1,12 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Check, ChevronRight, Copy, ExternalLink } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowUpRight, Check, ChevronRight, Clock, Copy } from 'lucide-react';
 import { Header } from './components/layout/Header';
 import { LiveBackground } from './components/layout/LiveBackground';
 import { Pagination } from './components/layout/Pagination';
 import { SearchModal } from './components/layout/SearchModal';
 import { Sidebar } from './components/layout/Sidebar';
 import { TableOfContents } from './components/layout/TableOfContents';
+import { TabsProvider } from './contexts/TabsContext';
 import { DOC_TABS, findPageByPath, getNeighbors, REPO_URL } from './data/navigation';
 import { WelcomePage } from './pages/WelcomePage';
 import { ArchitecturePage } from './pages/ArchitecturePage';
@@ -51,24 +52,38 @@ export function App() {
     typeof window !== 'undefined' ? window.location.pathname : '/'
   );
   const [dark, setDark] = useState<boolean>(() => {
-    if (typeof document === 'undefined') return false;
+    if (typeof document === 'undefined') return true;
     return document.documentElement.classList.contains('dark');
   });
   const [searchOpen, setSearchOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedPage, setCopiedPage] = useState(false);
+  const [readingMinutes, setReadingMinutes] = useState<number>(2);
+  const proseRef = useRef<HTMLDivElement>(null);
 
   const activePage = useMemo(() => findPageByPath(pathname), [pathname]);
+  const isWelcome = activePage.path === '/';
   const activeTab: DocTabId = activePage.tab;
   const activeTabMeta = DOC_TABS.find((t) => t.id === activeTab) ?? DOC_TABS[0];
   const { prev, next } = useMemo(() => getNeighbors(activePage), [activePage]);
 
-  // Keep HTML class and localStorage synced with dark state
+  // Estimate reading time dynamically from rendered prose
+  useEffect(() => {
+    const el = proseRef.current;
+    if (!el) return;
+    const text = el.innerText || el.textContent || '';
+    const words = text.trim().split(/\s+/).filter(Boolean).length;
+    setReadingMinutes(Math.max(1, Math.round(words / 210)));
+  }, [activePage.path]);
+
+  // Keep HTML class, theme-color meta, and localStorage synced with dark state
   const toggleTheme = useCallback(() => {
     setDark((prevDark) => {
       const nextDark = !prevDark;
       document.documentElement.classList.toggle('dark', nextDark);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', nextDark ? '#0a0a0b' : '#fafafa');
       try {
         localStorage.setItem('openoxide-docs-theme', nextDark ? 'dark' : 'light');
       } catch {
@@ -174,15 +189,18 @@ export function App() {
     }
   };
 
-  // Copy page summary as markdown (OpenShip-inspired convenience)
-  const handleCopyMarkdown = async () => {
+  // Copy page as clean structured Markdown
+  const handleCopyPage = async () => {
+    const bodyText = proseRef.current?.innerText?.trim() ?? '';
     const md = [
       `# ${activePage.title}`,
       '',
       `> ${activePage.description}`,
       '',
       `Source: ${REPO_URL}`,
-      `Sections: ${activePage.headings.map((h) => h.title).join(' · ')}`,
+      `URL: https://docs.openoxide.in${activePage.path}`,
+      '',
+      bodyText,
     ].join('\n');
     try {
       await navigator.clipboard.writeText(md);
@@ -194,118 +212,132 @@ export function App() {
   };
 
   return (
-    <div id="nd-docs-layout" className="relative min-h-screen bg-fd-background text-fd-foreground">
-      <LiveBackground dark={dark} />
-      <div className="relative z-10">
-        <Header
-        activeTab={activeTab}
-        onSelectTab={handleSelectTab}
-        onNavigate={handleNavigate}
-        onOpenSearch={() => setSearchOpen(true)}
-        dark={dark}
-        onToggleTheme={toggleTheme}
-        sidebarCollapsed={sidebarCollapsed}
-        onToggleSidebarCollapse={() => setSidebarCollapsed((c) => !c)}
-        onOpenMobileMenu={() => setMobileMenuOpen(true)}
-      />
+    <TabsProvider>
+      <div id="nd-docs-layout" className="relative min-h-screen bg-fd-background text-fd-foreground">
+        <LiveBackground dark={dark} />
+        <div className="relative z-10">
+          <Header
+            activeTab={activeTab}
+            onSelectTab={handleSelectTab}
+            onNavigate={handleNavigate}
+            onOpenSearch={() => setSearchOpen(true)}
+            dark={dark}
+            onToggleTheme={toggleTheme}
+            sidebarCollapsed={sidebarCollapsed}
+            onToggleSidebarCollapse={() => setSidebarCollapsed((c) => !c)}
+            onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          />
 
-      <div className="mx-auto flex w-full max-w-[1600px]">
-        {/* Left Collapsible Sidebar */}
-        <Sidebar
-          activePage={activePage}
-          activeTab={activeTab}
-          onSelectTab={handleSelectTab}
-          onNavigate={handleNavigate}
-          collapsed={sidebarCollapsed}
-          mobileOpen={mobileMenuOpen}
-          onCloseMobile={() => setMobileMenuOpen(false)}
-        />
+          <div className="mx-auto flex w-full max-w-[1600px]">
+            {/* Left Collapsible Sidebar */}
+            <Sidebar
+              activePage={activePage}
+              activeTab={activeTab}
+              onSelectTab={handleSelectTab}
+              onNavigate={handleNavigate}
+              collapsed={sidebarCollapsed}
+              mobileOpen={mobileMenuOpen}
+              onCloseMobile={() => setMobileMenuOpen(false)}
+            />
 
-        {/* Center Content Area */}
-        <main className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-12 xl:px-14">
-          <article key={activePage.path} className="animate-page-enter mx-auto w-full max-w-[780px]">
-            {/* Breadcrumb */}
-            <div className="mb-4 flex flex-wrap items-center gap-1.5 text-xs font-medium text-fd-muted-foreground">
-              <button
-                type="button"
-                onClick={() => handleSelectTab(activeTab)}
-                className="cursor-pointer transition-colors hover:text-fd-foreground"
+            {/* Center Content Area */}
+            <main className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-12 xl:px-14">
+              <article
+                key={activePage.path}
+                className={`animate-page-enter mx-auto w-full ${
+                  isWelcome ? 'max-w-[820px]' : activePage.id === 'reference' ? 'max-w-[920px]' : 'max-w-[780px]'
+                }`}
               >
-                {activeTabMeta.label}
-              </button>
-              <ChevronRight className="h-3.5 w-3.5 opacity-60" />
-              <span>{activePage.category}</span>
-              <ChevronRight className="h-3.5 w-3.5 opacity-60" />
-              <span className="text-fd-foreground">{activePage.title}</span>
-            </div>
+                {/* Per-page Action Bar & Header (hidden on Welcome hero) */}
+                {!isWelcome && (
+                  <>
+                    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-xs text-fd-muted-foreground">
+                      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 font-medium">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectTab(activeTab)}
+                          className="cursor-pointer transition-colors hover:text-fd-foreground"
+                        >
+                          {activeTabMeta.label}
+                        </button>
+                        <ChevronRight className="h-3.5 w-3.5 opacity-55" />
+                        <span>{activePage.category}</span>
+                        <ChevronRight className="h-3.5 w-3.5 opacity-55" />
+                        <span className="text-fd-foreground">{activePage.title}</span>
+                      </nav>
 
-            {/* Page Title & 1-Line Summary */}
-            <header className="mb-8 border-b border-fd-border pb-6">
-              <h1 className="text-3xl font-semibold tracking-[-0.03em] text-fd-foreground sm:text-[2.15rem]">
-                {activePage.title}
-              </h1>
-              <p className="mt-2.5 text-[15.5px] leading-relaxed text-fd-muted-foreground">
-                {activePage.description}
-              </p>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-fd-muted-foreground/85">
+                          <Clock className="h-3 w-3" />
+                          <span>~{readingMinutes} min read</span>
+                        </span>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleCopyMarkdown}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-all duration-200 active:scale-95 ${
-                    copiedPage
-                      ? 'animate-pop-in border-emerald-500/35 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                      : 'border-fd-border bg-black/[0.02] text-fd-muted-foreground hover:border-fd-primary/40 hover:text-fd-foreground dark:bg-white/[0.02]'
-                  }`}
-                >
-                  <span className="relative flex h-3.5 w-3.5 items-center justify-center">
-                    <Copy
-                      className={`absolute h-3.5 w-3.5 transition-all duration-200 ${
-                        copiedPage ? 'scale-50 rotate-12 opacity-0' : 'scale-100 rotate-0 opacity-100'
-                      }`}
-                    />
-                    <Check
-                      className={`absolute h-3.5 w-3.5 text-emerald-500 transition-all duration-200 ${
-                        copiedPage ? 'scale-100 rotate-0 opacity-100' : 'scale-50 -rotate-12 opacity-0'
-                      }`}
-                    />
-                  </span>
-                  <span>{copiedPage ? 'Copied' : 'Copy Markdown'}</span>
-                </button>
-                <a
-                  href={REPO_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-fd-border bg-black/[0.02] px-2.5 py-1 text-xs font-medium text-fd-muted-foreground transition-colors hover:border-fd-primary/40 hover:text-fd-foreground dark:bg-white/[0.02]"
-                >
-                  <span>OpenOxide on GitHub</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              </div>
-            </header>
+                        <span className="h-3 w-px bg-fd-border" aria-hidden="true" />
 
-            {/* Page Body */}
-            <div onClick={handleProseClick}>
-              {renderPage(activePage.id, handleNavigate)}
-            </div>
+                        <button
+                          type="button"
+                          onClick={handleCopyPage}
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-1 text-[11.5px] font-medium transition-all duration-150 active:scale-95 ${
+                            copiedPage
+                              ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                              : 'border-fd-border bg-transparent text-fd-muted-foreground hover:border-fd-border-2 hover:text-fd-foreground'
+                          }`}
+                        >
+                          {copiedPage ? (
+                            <Check className="h-3 w-3 text-emerald-500" />
+                          ) : (
+                            <Copy className="h-3 w-3" />
+                          )}
+                          <span>{copiedPage ? 'Copied' : 'Copy page'}</span>
+                        </button>
 
-            {/* Prev / Next Navigation */}
-            <Pagination prev={prev} next={next} onNavigate={handleNavigate} />
-          </article>
-        </main>
+                        <a
+                          href={REPO_URL}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="group inline-flex items-center gap-1 rounded-md border border-fd-border px-2 py-1 text-[11.5px] font-medium text-fd-muted-foreground transition-colors hover:border-fd-border-2 hover:text-fd-foreground"
+                        >
+                          <span>View source on GitHub</span>
+                          <ArrowUpRight className="h-3 w-3 opacity-65 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                        </a>
+                      </div>
+                    </div>
 
-        {/* Right Sticky TOC */}
-        <TableOfContents headings={activePage.headings} pageId={activePage.id} />
+                    <header className="mb-8 border-b border-fd-border pb-6">
+                      <h1 className="text-3xl font-semibold tracking-[-0.032em] text-fd-foreground sm:text-[2.2rem]">
+                        {activePage.title}
+                      </h1>
+                      <p className="mt-2.5 max-w-[66ch] text-[15.5px] leading-relaxed text-fd-muted-foreground">
+                        {activePage.description}
+                      </p>
+                    </header>
+                  </>
+                )}
+
+                {/* Page Body */}
+                <div ref={proseRef} onClick={handleProseClick}>
+                  {renderPage(activePage.id, handleNavigate)}
+                </div>
+
+                {/* Prev / Next Navigation */}
+                <Pagination prev={prev} next={next} onNavigate={handleNavigate} />
+              </article>
+            </main>
+
+            {/* Right Sticky TOC */}
+            <TableOfContents headings={activePage.headings} pageId={activePage.id} />
+          </div>
+
+          {/* Cmd+K Search Modal */}
+          <SearchModal
+            open={searchOpen}
+            onClose={() => setSearchOpen(false)}
+            onNavigate={handleNavigate}
+          />
+        </div>
       </div>
-
-      {/* Cmd+K Search Modal */}
-      <SearchModal
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onNavigate={handleNavigate}
-      />
-      </div>
-    </div>
+    </TabsProvider>
   );
 }
+
 export default App;

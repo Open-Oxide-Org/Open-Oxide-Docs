@@ -1,13 +1,20 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useTabsGroup } from '../../contexts/TabsContext';
 
 interface TabsProps {
   items: string[];
   defaultIndex?: number;
+  groupId?: string;
   children: React.ReactNode;
 }
 
-export function Tabs({ items, defaultIndex = 0, children }: TabsProps) {
-  const [active, setActive] = useState(defaultIndex);
+export function Tabs({ items, defaultIndex = 0, groupId, children }: TabsProps) {
+  const { selectedLabel, onSelectLabel } = useTabsGroup(groupId);
+  const [localActive, setLocalActive] = useState(defaultIndex);
+
+  const syncedIndex = selectedLabel ? items.indexOf(selectedLabel) : -1;
+  const active = syncedIndex >= 0 ? syncedIndex : Math.min(localActive, Math.max(items.length - 1, 0));
+
   const panels = React.Children.toArray(children);
   const listRef = useRef<HTMLDivElement>(null);
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -22,6 +29,11 @@ export function Tabs({ items, defaultIndex = 0, children }: TabsProps) {
     width: 0,
     ready: false,
   });
+
+  const handleSelect = (idx: number, label: string) => {
+    setLocalActive(idx);
+    onSelectLabel?.(label);
+  };
 
   const updateIndicator = useCallback(() => {
     const btn = btnRefs.current[active];
@@ -44,10 +56,10 @@ export function Tabs({ items, defaultIndex = 0, children }: TabsProps) {
   }, [updateIndicator, items.length]);
 
   return (
-    <div className="my-5 overflow-hidden rounded-xl border border-fd-border bg-fd-card/85">
+    <div className="my-5 overflow-hidden rounded-xl border border-fd-border bg-fd-card/75 dark:bg-[#101012]/65">
       <div
         ref={listRef}
-        className="relative flex flex-wrap gap-1 border-b border-fd-border bg-black/[0.02] px-2 pt-2 dark:bg-white/[0.02]"
+        className="relative flex flex-wrap gap-0.5 border-b border-fd-border bg-black/[0.02] px-2 pt-1.5 dark:bg-white/[0.02]"
         role="tablist"
       >
         {items.map((label, idx) => {
@@ -61,11 +73,11 @@ export function Tabs({ items, defaultIndex = 0, children }: TabsProps) {
               type="button"
               role="tab"
               aria-selected={isActive}
-              onClick={() => setActive(idx)}
-              className={`relative z-10 cursor-pointer rounded-t-lg px-3.5 py-2 text-xs font-medium transition-all duration-150 ${
+              onClick={() => handleSelect(idx, label)}
+              className={`relative z-10 cursor-pointer px-3.5 py-2 text-xs font-medium transition-colors duration-150 ${
                 isActive
-                  ? 'bg-fd-background text-fd-foreground'
-                  : 'text-fd-muted-foreground hover:bg-black/[0.03] hover:text-fd-foreground dark:hover:bg-white/[0.03]'
+                  ? 'text-fd-foreground'
+                  : 'text-fd-muted-foreground hover:text-fd-foreground'
               }`}
             >
               {label}
@@ -85,7 +97,7 @@ export function Tabs({ items, defaultIndex = 0, children }: TabsProps) {
         )}
       </div>
       <div
-        key={active}
+        key={`${active}-${items[active] ?? ''}`}
         className="animate-tab-panel p-4 text-sm [&_pre]:!my-2"
         role="tabpanel"
       >

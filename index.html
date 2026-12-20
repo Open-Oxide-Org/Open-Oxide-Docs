@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,21 +17,25 @@
     />
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="alternate" type="text/plain" title="LLM Documentation Index" href="/llms.txt" />
     <script>
       (function () {
         try {
           var saved = localStorage.getItem('openoxide-docs-theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
-            document.documentElement.classList.add('dark');
-          } else {
+          if (saved === 'light') {
             document.documentElement.classList.remove('dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#ffffff');
+          } else {
+            document.documentElement.classList.add('dark');
           }
-        } catch (e) {}
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
       })();
     </script>
   </head>
-  <body class="bg-fd-background text-fd-foreground antialiased selection:bg-[#f97316]/30 selection:text-fd-foreground">
+  <body class="bg-fd-background text-fd-foreground antialiased selection:bg-[#f97316]/35 selection:text-fd-foreground">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

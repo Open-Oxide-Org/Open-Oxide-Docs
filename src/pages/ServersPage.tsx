@@ -79,6 +79,7 @@ export function ServersPage() {
       <CodeBlock
         lang="bash"
         title="Manual agent rollback"
+        prompt="$"
         code={`laravel agent:rollback <server>`}
       />
 
@@ -87,6 +88,7 @@ export function ServersPage() {
         <code>x86_64</code> or <code>aarch64</code> using:
         <CodeBlock
           lang="bash"
+          prompt="$"
           code={`scripts/build-host.sh [x86_64|aarch64] [--publish]
 scripts/release-host.sh [x86_64] [aarch64] [--rollout]`}
         />
@@ -103,6 +105,7 @@ scripts/release-host.sh [x86_64] [aarch64] [--rollout]`}
       <CodeBlock
         lang="bash"
         title="Rotate a host agent token"
+        prompt="$"
         code={`laravel agent:token <server>`}
       />
 

@@ -1,0 +1,37 @@
+# OpenOxide Docs
+
+> OpenOxide is a self-hosted PaaS written in Rust (laravel-rust 0.4, Axum 0.8, SQLite WAL, Inertia + React 19, Traefik). It pairs a single-container control plane (~50 MB idle RAM) with a static musl host agent (openoxide-host, 5.8 MB x86_64) communicating over mTLS gRPC, dial-out tunnels (:7443), and SSH fallback.
+
+- Website: https://openoxide.in
+- Repository: https://github.com/Open-Oxide-Org/openoxide
+- Latest version: v0.1.20
+- License: Apache-2.0
+- One-line install (Docker Swarm default): `curl -sSL https://raw.githubusercontent.com/Open-Oxide-Org/openoxide/master/install.sh | bash`
+
+## Core
+
+- [Welcome & Overview](/): What OpenOxide is, architectural pillars, technology stack, quickstart workflow, and comparison.
+- [Architecture & Transports](/architecture): Single `serve:all` panel process, `openoxide-host` static musl agent, `ServerExecutor` (mTLS gRPC direct, `:7443` dial-out tunnel, SSH `russh`), Wasmi 2.0.5 WASM guests, Toolbox mode, and workspace crate map.
+- [Installation & Quick Start](/installation): Prerequisites (1 GB min server RAM, systemd), Docker Swarm (default), Docker Compose (`--docker`), binary/systemd (`--binary`), local dev (`compose.dev.yml`), `.env` variables, and `openoxide-storage` persistence.
+
+## Deploy
+
+- [Servers & Agent Lifecycle](/servers): SSH key setup, one-click Setup Server, SHA-256 verified agent binary uploads, automatic `*.prev` rollback, `{server_id}.{secret}` token rotation, `xterm.js` browser terminal (`OPENOXIDE_AGENT_ALLOW_SHELL`), and Swarm cluster management.
+- [Projects & Environments](/projects): Workspace → Project → Environment → Service hierarchy, per-environment encrypted variables, Vault secret references, tags, and bulk actions.
+- [Applications](/applications): 6 source types (GitHub, GitLab, Gitea, Bitbucket, Docker image/custom Git, Drop archive `.zip`/`.tar`/`.tar.gz`/`.tgz` up to 100 MB), 6 builders (Dockerfile, Nixpacks, Railpack, Heroku, Paketo, Static), logs, rollbacks, and signed Git webhooks.
+- [Stacks & Databases](/stacks-databases): Docker Compose & Swarm stacks, 6 managed databases (PostgreSQL 18, MySQL 8, MariaDB 11, MongoDB 8, Redis 8, libSQL), exact default data paths, one-click templates, ports, and mounts.
+
+## Operations
+
+- [Topology Canvas & Operations](/operations): Live `@xyflow/react` topology canvas with right-click Open / View Logs / Open Terminal, Traefik `/infra` CodeMirror editor, TLS certificates, S3-compatible backups, scoped cron schedules, GeoIP analytics, and audit logs.
+- [Integrations](/integrations): 7 DNS providers (Cloudflare, Route 53, OVH, Porkbun, Hostinger, Infomaniak, Spaceship), Vault secret providers, container registries, Git OAuth providers, mail providers, S3 destinations, and 12 notification channels.
+
+## Reference
+
+- [Updates, Security & API](/reference): Ed25519-signed out-of-process self-updates and key rotation, private mTLS CA (`agent-ca/` via `rcgen 0.14.12`), 17-binary `EXEC_ALLOWED_PROGRAMS` allow-list, Bearer-authenticated `/api/v1` REST API reference (9 endpoints), and CLI/maintainer checks.
+
+## Key Specifications
+
+- Control plane: `serve:all` (~50 MB idle RAM), SQLite WAL, `PORT=8000` (configurable), `REVERB_PORT=8080`, `TUNNEL_PORT=7443`
+- Host agent: `openoxide-host` static musl binary (5.8 MB x86_64 agent profile), 1 GB min server RAM, `wasmi 2.0.5`, `rcgen 0.14.12`
+- REST API: 2 public version endpoints (`/api/version`, `/api/v1/version`) and 7 Bearer-protected `/api/v1` deployment & schedule endpoints

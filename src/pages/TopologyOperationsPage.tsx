@@ -1,5 +1,6 @@
 import { Eye, MousePointerClick, Terminal } from 'lucide-react';
 import { Callout } from '../components/ui/Callout';
+import { Card, Cards } from '../components/ui/Cards';
 import { ComparisonTable } from '../components/ui/ComparisonTable';
 import { Heading } from '../components/ui/Heading';
 import { MethodBadge } from '../components/ui/Badge';
@@ -25,36 +26,23 @@ export function TopologyOperationsPage() {
         </li>
       </ul>
 
-      <div className="my-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-fd-border bg-fd-card p-4">
-          <div className="mb-1 flex items-center gap-2 text-sm font-semibold text-fd-foreground">
-            <MousePointerClick className="h-4 w-4 text-fd-primary" />
-            <span>Right-Click &rarr; Open</span>
-          </div>
-          <p className="!my-0 text-xs leading-relaxed text-fd-muted-foreground">
-            Jump directly into the service overview, environment vars, domains, and deployments.
-          </p>
-        </div>
-        <div className="rounded-xl border border-fd-border bg-fd-card p-4">
-          <div className="mb-1 flex items-center gap-2 text-sm font-semibold text-fd-foreground">
-            <Eye className="h-4 w-4 text-fd-primary" />
-            <span>Right-Click &rarr; View Logs</span>
-          </div>
-          <p className="!my-0 text-xs leading-relaxed text-fd-muted-foreground">
-            Open live streaming container or stack logs without leaving the canvas context.
-          </p>
-        </div>
-        <div className="rounded-xl border border-fd-border bg-fd-card p-4">
-          <div className="mb-1 flex items-center gap-2 text-sm font-semibold text-fd-foreground">
-            <Terminal className="h-4 w-4 text-fd-primary" />
-            <span>Right-Click &rarr; Open Terminal</span>
-          </div>
-          <p className="!my-0 text-xs leading-relaxed text-fd-muted-foreground">
-            Launch an interactive <code>xterm.js</code> shell (gRPC <code>Shell</code>, SSH PTY
-            fallback).
-          </p>
-        </div>
-      </div>
+      <Cards cols={3} stagger>
+        <Card
+          title="Open"
+          icon={<MousePointerClick className="h-4 w-4" />}
+          description="Jump directly into the service overview, environment vars, domains, and deployments."
+        />
+        <Card
+          title="View Logs"
+          icon={<Eye className="h-4 w-4" />}
+          description="Open live streaming container or stack logs without leaving the canvas context."
+        />
+        <Card
+          title="Open Terminal"
+          icon={<Terminal className="h-4 w-4" />}
+          description="Launch an interactive xterm.js shell (gRPC Shell, SSH PTY fallback)."
+        />
+      </Cards>
 
       <Heading id="traefik-infra">Traefik /infra File Editor</Heading>
       <p>

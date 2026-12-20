@@ -55,7 +55,7 @@ const NODE_DETAILS: Record<NodeId, DetailInfo> = {
     port: 'PORT :8000 · REVERB :8080',
     protocol: 'Axum + SQLite WAL',
     summary:
-      'Runs Web + Inertia, Queue Worker, Scheduler, and Reverb in one unified process. ServerExecutor routes every remote call to the best available transport.',
+      'Runs Web + Inertia, Queue Worker, Scheduler, and Reverb in one unified process (Axum 0.8 + SQLite WAL). ServerExecutor routes every remote call to the best available transport.',
   },
   mtls: {
     id: 'mtls',
@@ -65,7 +65,7 @@ const NODE_DETAILS: Record<NodeId, DetailInfo> = {
     port: 'grpc_endpoint',
     protocol: 'HTTP/2 · Mutual TLS',
     summary:
-      'Panel dials openoxide-host directly when reachable. Certificates are issued from the control plane agent-ca/ stored alongside SQLite WAL.',
+      'Panel dials openoxide-host directly when reachable. Certificates are issued via rcgen 0.14.12 from the control plane agent-ca/ stored alongside SQLite WAL.',
   },
   tunnel: {
     id: 'tunnel',
@@ -95,7 +95,7 @@ const NODE_DETAILS: Record<NodeId, DetailInfo> = {
     port: 'systemd service',
     protocol: 'openoxide.agent.v1.AgentService',
     summary:
-      'Static musl Rust binary (5.8 MB x86_64 agent build) serving Invoke (WASM), PushModule, Shell PTY, and ExecTask restricted to 17 allow-listed binaries.',
+      'Static musl Rust binary (5.8 MB x86_64 agent build) serving Invoke (wasmi 2.0.5), PushModule, Shell PTY, and ExecTask restricted to 17 allow-listed binaries.',
   },
   runtime: {
     id: 'runtime',
@@ -180,6 +180,7 @@ export function ArchitectureDiagram() {
     onBlur: () => setHoveredNode(null),
     role: 'button' as const,
     tabIndex: 0,
+    'aria-pressed': selectedNode === id,
     onKeyDown: (e: React.KeyboardEvent) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -189,7 +190,7 @@ export function ArchitectureDiagram() {
   });
 
   return (
-    <div className="my-6 overflow-hidden rounded-2xl border border-fd-border bg-fd-card/85">
+    <div className="my-6 overflow-hidden rounded-2xl border border-fd-border bg-fd-card/75 dark:bg-[#101012]/70">
       {/* Top Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fd-border bg-black/[0.02] px-4 py-2.5 dark:bg-white/[0.02]">
         <div className="flex items-center gap-2 text-xs font-semibold text-fd-foreground">

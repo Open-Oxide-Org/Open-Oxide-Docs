@@ -8,20 +8,20 @@ interface ComparisonTableProps {
 
 export function ComparisonTable({ headers, rows, caption }: ComparisonTableProps) {
   return (
-    <div className="my-5 overflow-hidden rounded-xl border border-fd-border bg-fd-card/85">
+    <div className="my-5 overflow-hidden rounded-xl border border-fd-border bg-fd-card/70 dark:bg-[#101012]/55">
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-sm">
           {caption && (
-            <caption className="border-b border-fd-border bg-black/[0.02] px-4 py-2 text-left font-mono text-xs font-medium text-fd-muted-foreground dark:bg-white/[0.02]">
+            <caption className="border-b border-fd-border bg-black/[0.02] px-4 py-2 text-left font-mono text-[11px] font-medium text-fd-muted-foreground dark:bg-white/[0.02]">
               {caption}
             </caption>
           )}
           <thead>
-            <tr className="border-b border-fd-border bg-black/[0.025] dark:bg-white/[0.025]">
+            <tr className="border-b border-fd-border bg-black/[0.02] dark:bg-white/[0.02]">
               {headers.map((header) => (
                 <th
                   key={header}
-                  className="whitespace-nowrap px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-fd-muted-foreground"
+                  className="whitespace-nowrap px-4 py-2.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-fd-muted-foreground"
                 >
                   {header}
                 </th>
@@ -32,7 +32,7 @@ export function ComparisonTable({ headers, rows, caption }: ComparisonTableProps
             {rows.map((row, rIdx) => (
               <tr
                 key={rIdx}
-                className="transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.025]"
+                className="transition-colors duration-150 hover:bg-black/[0.018] dark:hover:bg-white/[0.022]"
               >
                 {row.map((cell, cIdx) => (
                   <td

@@ -3,11 +3,11 @@ import type { SearchEntry } from '../types/docs';
 
 const HEADING_SNIPPETS: Record<string, string> = {
   'what-is-openoxide':
-    'OpenOxide is a self-hosted PaaS written in Rust (Laravel for Rust 0.4 + Axum, SQLite WAL, Inertia + React 19, Traefik).',
+    'OpenOxide is a self-hosted PaaS written in Rust (laravel-rust 0.4 + Axum 0.8, SQLite WAL, Inertia + React 19, Traefik).',
   'key-pillars':
-    'Single panel process (serve:all), static musl Rust agent (openoxide-host), NAT-friendly mTLS gRPC, and typed crate builders.',
+    'Single panel process (serve:all, ~50 MB idle RAM), static musl Rust agent (openoxide-host, 5.8 MB), NAT-friendly mTLS gRPC (rcgen 0.14.12), and typed crate builders.',
   'technology-stack':
-    'Rust 1.99 edition 2024, Axum, SQLite WAL, React 19, TypeScript, Tailwind CSS, @xyflow/react, CodeMirror, xterm.js, Traefik.',
+    'Rust 1.99 edition 2024, Axum 0.8, SQLite WAL, wasmi 2.0.5, rcgen 0.14.12, React 19, TypeScript, Tailwind CSS, @xyflow/react, CodeMirror, xterm.js, Traefik.',
   'choose-your-path':
     'Jump straight into Quick Start, Architecture & Transports, Applications, or Stacks & Databases.',
   'core-workflow':
@@ -24,7 +24,7 @@ const HEADING_SNIPPETS: Record<string, string> = {
   'transports':
     'ServerExecutor routes exec, exec_stream, upload, and shell over direct mTLS gRPC, outbound dial-out tunnel (:7443), or SSH (russh) fallback.',
   'wasm-toolbox':
-    'Wasmi guest runtime (exec, fs_*, unix_http, emit_chunk) plus optional Toolbox mode running allow-listed programs inside a container.',
+    'wasmi 2.0.5 guest runtime (exec, fs_*, unix_http, emit_chunk) plus optional Toolbox mode running allow-listed programs inside a container.',
   'workspace-crates':
     'src/, resources/js/, crates/host_runner, crates/agent_grpc, crates/wasm_monitor, crates/os, crates/builder, and crates/dns.',
 
@@ -112,11 +112,11 @@ const HEADING_SNIPPETS: Record<string, string> = {
   'key-rotation':
     'Ed25519 signing setup with deploy/release.pub, OPENOXIDE_RELEASE_SIGNING_KEY, and seamless transition key rotation.',
   'security-model':
-    'mTLS CA (agent-ca/), constant-time tokens, 17-binary exec allow-list (EXEC_ALLOWED_PROGRAMS), and typed builders.',
+    'mTLS CA (agent-ca/ via rcgen 0.14.12), constant-time tokens, 17-binary exec allow-list (EXEC_ALLOWED_PROGRAMS), wasmi 2.0.5 sandbox, and typed builders.',
   'api-auth':
     'Authenticate /api/v1 requests with Bearer API tokens via ApiGuard. Version endpoints return Laravel for Rust version.',
   'api-endpoints':
-    'Full table of /api/v1/deployments, /api/v1/services/{service}/deployments, /deploy, /cancel, and /api/v1/schedules/{schedule}.',
+    'All 9 endpoints across /api/version, /api/v1/version, /api/v1/deployments, /api/v1/services/{service}/deployments, /deploy, /cancel, and /api/v1/schedules/{schedule}.',
   'cli-checks':
     'Cargo, TypeScript, frontend check, build, and route:list commands for contributors and maintainers.',
 };

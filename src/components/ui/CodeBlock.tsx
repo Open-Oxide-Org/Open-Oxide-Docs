@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Terminal } from 'lucide-react';
 
 interface CodeBlockProps {
@@ -6,13 +6,15 @@ interface CodeBlockProps {
   lang?: string;
   title?: string;
   showLineNumbers?: boolean;
+  /** Optional non-selectable prompt prefix (e.g. "$") rendered before each command line */
+  prompt?: string;
 }
 
 function highlightLine(line: string, lang: string): React.ReactNode {
   const trimmed = line.trimStart();
   if (
     trimmed.startsWith('#') &&
-    (lang === 'bash' || lang === 'sh' || lang === 'yaml' || lang === 'toml' || lang === 'env')
+    (lang === 'bash' || lang === 'sh' || lang === 'shell' || lang === 'yaml' || lang === 'toml' || lang === 'env')
   ) {
     return <span className="italic text-zinc-500">{line}</span>;
   }
@@ -47,7 +49,7 @@ function highlightLine(line: string, lang: string): React.ReactNode {
           key={i}
           className={
             /\b(true|false|null|\d+)\b/.test(tok)
-              ? 'text-amber-700 dark:text-amber-300'
+              ? 'text-amber-700 dark:text-amber-300/95'
               : 'text-zinc-500'
           }
         >
@@ -69,6 +71,21 @@ function highlightLine(line: string, lang: string): React.ReactNode {
           <span className="text-orange-700 dark:text-orange-300/90">
             {line.slice(eq + 1)}
           </span>
+        </>
+      );
+    }
+  }
+
+  if (lang === 'yaml') {
+    const colonIdx = line.indexOf(':');
+    if (colonIdx > 0 && !trimmed.startsWith('-')) {
+      const key = line.slice(0, colonIdx);
+      const rest = line.slice(colonIdx + 1);
+      return (
+        <>
+          <span className="font-medium text-zinc-900 dark:text-zinc-100">{key}</span>
+          <span className="text-zinc-500">:</span>
+          <span className="text-orange-700 dark:text-orange-300/90">{rest}</span>
         </>
       );
     }
@@ -96,6 +113,7 @@ function highlightLine(line: string, lang: string): React.ReactNode {
             part.startsWith('"') ||
             part.startsWith("'") ||
             part.startsWith('http') ||
+            part.startsWith('…/') ||
             part.includes('/')
           ) {
             return (
@@ -116,7 +134,14 @@ function highlightLine(line: string, lang: string): React.ReactNode {
               </span>
             );
           }
-          if (part === '|' || part === '&&' || part === ';' || part === '>' || part === '>>' || part === '\\') {
+          if (
+            part === '|' ||
+            part === '&&' ||
+            part === ';' ||
+            part === '>' ||
+            part === '>>' ||
+            part === '\\'
+          ) {
             sawCmd = false;
             return (
               <span key={i} className="text-zinc-500">
@@ -146,43 +171,61 @@ function highlightLine(line: string, lang: string): React.ReactNode {
   return line;
 }
 
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+}
+
 export function CodeBlock({
   code,
   lang = 'sh',
   title,
   showLineNumbers = false,
+  prompt,
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
   const cleanCode = code.replace(/^\n+|\n+$/g, '');
   const lines = cleanCode.split('\n');
 
+  useEffect(() => () => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+  }, []);
+
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(cleanCode);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = cleanCode;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    }
+    const ok = await copyText(cleanCode);
+    if (!ok) return;
+    setCopied(true);
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setCopied(false), 1800);
   };
 
   return (
-    <div className="group/code my-4 overflow-hidden rounded-[12px] border border-fd-border bg-fd-code-bg backdrop-blur-xs transition-colors duration-200 hover:border-fd-primary/35">
+    <div className="group/code my-4 overflow-hidden rounded-[12px] border border-fd-border bg-fd-code-bg transition-colors duration-200 hover:border-fd-border-2 dark:bg-[#101012]/90">
       <div className="flex items-center justify-between gap-2 border-b border-fd-border bg-black/[0.02] px-3.5 py-2 dark:bg-white/[0.02]">
         <div className="flex min-w-0 items-center gap-2 text-xs text-fd-muted-foreground">
-          <Terminal className="h-3.5 w-3.5 shrink-0 text-[#fb923c]/80 transition-colors group-hover/code:text-[#f97316]" />
+          <Terminal className="h-3.5 w-3.5 shrink-0 text-[#fb923c]/75 transition-colors group-hover/code:text-[#fb923c]" />
           <span className="truncate font-mono text-[11.5px] font-medium text-fd-foreground/85">
             {title ?? lang}
           </span>
           {title && (
-            <span className="rounded border border-fd-border bg-fd-background/70 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-fd-muted-foreground">
+            <span className="rounded border border-fd-border bg-fd-background/60 px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-fd-muted-foreground">
               {lang}
             </span>
           )}
@@ -204,7 +247,7 @@ export function CodeBlock({
               }`}
             />
             <Check
-              className={`absolute h-3.5 w-3.5 text-emerald-500 dark:text-[#86efac] transition-all duration-200 ${
+              className={`absolute h-3.5 w-3.5 text-emerald-500 transition-all duration-200 dark:text-[#86efac] ${
                 copied ? 'scale-100 rotate-0 opacity-100' : 'scale-50 -rotate-12 opacity-0'
               }`}
             />
@@ -215,19 +258,117 @@ export function CodeBlock({
       <div className="overflow-x-auto p-3.5">
         <pre className="m-0 font-mono text-[13px] leading-[1.68] text-fd-foreground">
           <code>
-            {lines.map((line, i) => (
-              <span key={i} className="block">
-                {showLineNumbers && (
-                  <span className="mr-4 inline-block w-5 select-none text-right text-fd-muted-foreground/45">
-                    {i + 1}
-                  </span>
-                )}
-                {highlightLine(line, lang)}
-              </span>
-            ))}
+            {lines.map((line, i) => {
+              const trimmed = line.trimStart();
+              const isComment = trimmed.startsWith('#');
+              const isContinuation = i > 0 && lines[i - 1].trimEnd().endsWith('\\');
+              const showPrompt =
+                Boolean(prompt) &&
+                trimmed.length > 0 &&
+                !isComment &&
+                !isContinuation;
+
+              return (
+                <span key={i} className="block">
+                  {showLineNumbers && (
+                    <span className="mr-4 inline-block w-5 select-none text-right text-fd-muted-foreground/40">
+                      {i + 1}
+                    </span>
+                  )}
+                  {prompt && (
+                    <span
+                      aria-hidden="true"
+                      className={`mr-2.5 inline-block select-none ${
+                        showPrompt ? 'text-[#c2410c]/85 dark:text-[#fb923c]/75' : 'opacity-0'
+                      }`}
+                    >
+                      {prompt}
+                    </span>
+                  )}
+                  {highlightLine(line, lang)}
+                </span>
+              );
+            })}
           </code>
         </pre>
       </div>
+    </div>
+  );
+}
+
+function formatDisplayCommand(command: string): string {
+  if (!command || command.length <= 48) return command;
+  return command.replace(/https?:\/\/\S+/g, (url) => {
+    if (url.length <= 36) return url;
+    try {
+      const { hostname, pathname } = new URL(url);
+      const parts = pathname.split('/').filter(Boolean);
+      if (hostname === 'raw.githubusercontent.com' && parts.length >= 4) {
+        return `…/${parts[1]}/${parts[parts.length - 1]}`;
+      }
+      if (parts.length >= 2) {
+        return `…/${parts.slice(-2).join('/')}`;
+      }
+      if (parts.length === 1) {
+        return `…/${parts[0]}`;
+      }
+      return hostname;
+    } catch {
+      return url;
+    }
+  });
+}
+
+/** Compact single-line copy bar matching Open Oxide Landing's CopyCommand */
+export function CopyCommand({
+  command,
+  displayText,
+}: {
+  command: string;
+  displayText?: string;
+}) {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
+  const shown = displayText ?? formatDisplayCommand(command);
+
+  useEffect(() => () => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+  }, []);
+
+  const handleCopy = async () => {
+    const ok = await copyText(command);
+    if (!ok) return;
+    setCopied(true);
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setCopied(false), 1600);
+  };
+
+  return (
+    <div className="oxide-cmd">
+      <span className="oxide-cmd__prompt" aria-hidden="true">
+        $
+      </span>
+      <code title={command}>{highlightLine(shown, 'bash')}</code>
+      <button
+        type="button"
+        onClick={handleCopy}
+        className={`oxide-cmd__btn ${copied ? 'is-copied' : ''}`}
+        aria-label={copied ? 'Copied command' : 'Copy command'}
+        title={copied ? 'Copied!' : 'Copy command'}
+      >
+        <span className="relative flex h-3.5 w-3.5 items-center justify-center">
+          <Copy
+            className={`absolute h-3.5 w-3.5 transition-all duration-200 ${
+              copied ? 'scale-50 rotate-12 opacity-0' : 'scale-100 rotate-0 opacity-100'
+            }`}
+          />
+          <Check
+            className={`absolute h-3.5 w-3.5 transition-all duration-200 ${
+              copied ? 'scale-100 rotate-0 opacity-100' : 'scale-50 -rotate-12 opacity-0'
+            }`}
+          />
+        </span>
+      </button>
     </div>
   );
 }

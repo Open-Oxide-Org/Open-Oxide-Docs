@@ -1,8 +1,8 @@
+import { ApiEndpoint } from '../components/ui/ApiEndpoint';
 import { Callout } from '../components/ui/Callout';
 import { CodeBlock } from '../components/ui/CodeBlock';
 import { ComparisonTable } from '../components/ui/ComparisonTable';
 import { Heading } from '../components/ui/Heading';
-import { MethodBadge } from '../components/ui/Badge';
 import { Step, Steps } from '../components/ui/Steps';
 
 export function UpdatesSecurityApiPage() {
@@ -10,10 +10,10 @@ export function UpdatesSecurityApiPage() {
     <div className="docs-prose">
       <Heading id="self-updates">Ed25519-Signed Self-Updates</Heading>
       <p>
-        The sidebar displays your running version and an <strong>Update</strong> badge whenever a
-        newer stable release is published. The panel admin (first registered user, or{' '}
-        <code>OPENOXIDE_CURRENT_HOST_OWNER_ID</code>) opens it, reviews the changelog, and clicks{' '}
-        <strong>Update Now</strong>.
+        The sidebar displays your running version (<code>v0.1.20</code>) and an{' '}
+        <strong>Update</strong> badge whenever a newer stable release is published. The panel
+        admin (first registered user, or <code>OPENOXIDE_CURRENT_HOST_OWNER_ID</code>) opens it,
+        reviews the changelog, and clicks <strong>Update Now</strong>.
       </p>
       <ul>
         <li>
@@ -74,6 +74,7 @@ export function UpdatesSecurityApiPage() {
         <Step title="Generate an offline Ed25519 signing key">
           <CodeBlock
             lang="bash"
+            prompt="$"
             code={`(umask 077 && mkdir -p ~/.config/openoxide && openssl genpkey -algorithm ed25519 -out ~/.config/openoxide/release.key)
 openssl pkey -in ~/.config/openoxide/release.key -pubout >> deploy/release.pub`}
           />
@@ -85,6 +86,7 @@ openssl pkey -in ~/.config/openoxide/release.key -pubout >> deploy/release.pub`}
         <Step title="Publish a signed stable release">
           <CodeBlock
             lang="bash"
+            prompt="$"
             code={`OPENOXIDE_RELEASE_SIGNING_KEY=~/.config/openoxide/release.key ./scripts/release.sh vX.Y.Z`}
           />
           Optional flags: <code>OPENOXIDE_RELEASE_NOTES=notes.md</code> and{' '}
@@ -103,8 +105,9 @@ openssl pkey -in ~/.config/openoxide/release.key -pubout >> deploy/release.pub`}
       <ul>
         <li>
           <strong>Private mTLS CA (<code>agent-ca/</code>):</strong> The panel runs its own
-          certificate authority inside the persistent storage volume. Panel and hosts mutually
-          authenticate over mTLS; partial TLS env sets cause a hard startup error.
+          certificate authority built with <strong><code>rcgen 0.14.12</code></strong> inside
+          the persistent storage volume. Panel and hosts mutually authenticate over mTLS;
+          partial TLS env sets cause a hard startup error.
         </li>
         <li>
           <strong>Constant-time host tokens:</strong> Tokens use the format{' '}
@@ -124,8 +127,9 @@ openssl pkey -in ~/.config/openoxide/release.key -pubout >> deploy/release.pub`}
           <code>OPENOXIDE_FS_ROOTS</code>).
         </li>
         <li>
-          <strong>Typed remote builders:</strong> Operations go through <code>crates/os</code>{' '}
-          and <code>crates/builder</code> rather than interpolated shell strings.
+          <strong>Typed remote builders &amp; WASM sandbox:</strong> Operations go through{' '}
+          <code>crates/os</code> and <code>crates/builder</code> rather than interpolated shell
+          strings, while host monitor modules run inside <strong><code>wasmi 2.0.5</code></strong>.
         </li>
         <li>
           <strong>Root service notice:</strong> Because the systemd agent runs as{' '}
@@ -138,86 +142,236 @@ openssl pkey -in ~/.config/openoxide/release.key -pubout >> deploy/release.pub`}
       <p>
         Protected <code>/api/v1</code> endpoints require a <strong>Bearer API token</strong>{' '}
         authenticated via <code>ApiGuard</code> (scoped to the token owner’s active workspace).
+        Version endpoints are intentionally public for health and compatibility checks.
       </p>
 
       <CodeBlock
         lang="bash"
-        title="Example authenticated request"
+        title="Authorization header"
+        prompt="$"
         code={`curl -s https://panel.example.com/api/v1/deployments?service_id=42&max_page_size=20 \\
   -H "Authorization: Bearer $OPENOXIDE_TOKEN"`}
       />
 
       <Heading id="api-endpoints">/api/v1 Endpoints</Heading>
       <p>
-        Verified directly against <code>src/routes/api.rs</code> and{' '}
-        <code>src/http/dto/deployments.rs</code>:
+        All <strong>9 endpoints</strong> verified directly against{' '}
+        <code>src/routes/api.rs</code> and <code>src/http/dto/deployments.rs</code>:
       </p>
 
-      <ComparisonTable
-        headers={['Method', 'Path', 'Auth', 'Description']}
-        rows={[
-          [<MethodBadge method="GET" />, <code>/api/version</code>, 'None', 'Legacy version endpoint returning { "laravel": "<version>" }.'],
-          [<MethodBadge method="GET" />, <code>/api/v1/version</code>, 'None', 'Returns framework version JSON.'],
-          [
-            <MethodBadge method="GET" />,
-            <code>/api/v1/deployments</code>,
-            'Bearer',
-            <span>
-              List deployments as <code>&#123; results, next_page_token &#125;</code> with cursor
-              pagination (<code>max_page_size</code> default 20 / max 100,{' '}
-              <code>page_token</code>, <code>service_id</code>, <code>status</code>).
-            </span>,
-          ],
-          [
-            <MethodBadge method="GET" />,
-            <code>/api/v1/deployments/&#123;deployment&#125;</code>,
-            'Bearer',
-            'Retrieve a single DeploymentOperation including logs and optional error object.',
-          ],
-          [
-            <MethodBadge method="POST" />,
-            <code>/api/v1/services/&#123;service&#125;/deployments</code>,
-            'Bearer',
-            'Queue a new deployment for a service (HTTP 202 Accepted; rate-limited with deploy_limit()).',
-          ],
-          [
-            <MethodBadge method="POST" />,
-            <code>/api/v1/services/&#123;service&#125;/deploy</code>,
-            'Bearer',
-            'Shorthand alias that queues a deployment for the given service (HTTP 202 Accepted).',
-          ],
-          [
-            <MethodBadge method="POST" />,
-            <code>/api/v1/deployments/&#123;deployment&#125;/cancel</code>,
-            'Bearer',
-            'Cancel an active deployment and return its updated DeploymentOperation.',
-          ],
-          [
-            <MethodBadge method="GET" />,
-            <code>/api/v1/schedules/&#123;schedule&#125;</code>,
-            'Bearer',
-            'Fetch schedule metadata and run state (ScheduleRun).',
-          ],
-          [
-            <MethodBadge method="POST" />,
-            <code>/api/v1/schedules/&#123;schedule&#125;/run</code>,
-            'Bearer',
-            'Queue an immediate run for the schedule (HTTP 202 Accepted).',
-          ],
-        ]}
+      <ApiEndpoint
+        method="GET"
+        path="/api/version"
+        auth="None"
+        status="200 OK"
+        description="Legacy version endpoint returning the running Laravel for Rust framework version."
+        request={`curl -s https://panel.example.com/api/version`}
+        response={`{
+  "laravel": "0.4.x"
+}`}
       />
 
-      <CodeBlock
-        lang="json"
-        title="DeploymentOperation response schema (error omitted when None)"
-        code={`{
+      <ApiEndpoint
+        method="GET"
+        path="/api/v1/version"
+        auth="None"
+        status="200 OK"
+        description="Versioned framework metadata endpoint returning JSON."
+        request={`curl -s https://panel.example.com/api/v1/version`}
+        response={`{
+  "laravel": "0.4.x"
+}`}
+      />
+
+      <ApiEndpoint
+        method="GET"
+        path="/api/v1/deployments"
+        auth="Bearer"
+        status="200 OK"
+        description={
+          <span>
+            List deployments as <code>DeploymentSummary</code> records with cursor pagination (
+            <code>results</code> and <code>next_page_token</code>).
+          </span>
+        }
+        params={[
+          { name: 'service_id', type: 'integer', location: 'query', description: 'Filter deployments belonging to a specific service ID.' },
+          { name: 'status', type: 'string', location: 'query', description: 'Filter by deployment state (queued, running, succeeded, failed, cancelled).' },
+          { name: 'max_page_size', type: 'integer', location: 'query', description: 'Page size (default 20, max 100).' },
+          { name: 'page_token', type: 'string', location: 'query', description: 'Opaque cursor returned as next_page_token.' },
+        ]}
+        request={`curl -s "https://panel.example.com/api/v1/deployments?service_id=42&max_page_size=20" \\
+  -H "Authorization: Bearer $OPENOXIDE_TOKEN"`}
+        response={`{
+  "results": [
+    {
+      "id": 108,
+      "service_id": 42,
+      "status": "running",
+      "done": false,
+      "started_at": "2026-12-20T16:10:00Z",
+      "finished_at": null
+    }
+  ],
+  "next_page_token": null
+}`}
+      />
+
+      <ApiEndpoint
+        method="GET"
+        path="/api/v1/deployments/{deployment}"
+        auth="Bearer"
+        status="200 OK"
+        description={
+          <span>
+            Retrieve a single <code>DeploymentOperation</code> including streamed logs and
+            optional <code>error</code> object (omitted when <code>None</code>).
+          </span>
+        }
+        params={[
+          { name: 'deployment', type: 'integer', location: 'path', required: true, description: 'Deployment ID to inspect.' },
+        ]}
+        request={`curl -s https://panel.example.com/api/v1/deployments/108 \\
+  -H "Authorization: Bearer $OPENOXIDE_TOKEN"`}
+        response={`{
   "id": 108,
   "service_id": 42,
-  "status": "running",
-  "done": false,
+  "status": "succeeded",
+  "done": true,
   "started_at": "2026-12-20T16:10:00Z",
+  "finished_at": "2026-12-20T16:10:42Z",
+  "logs": "Cloning repository...\\nDeployment healthy.\\n"
+}`}
+      />
+
+      <ApiEndpoint
+        method="POST"
+        path="/api/v1/services/{service}/deployments"
+        auth="Bearer"
+        status="202 Accepted"
+        description={
+          <span>
+            Queue a new deployment for a service. Rate-limited with{' '}
+            <code>deploy_limit()</code> middleware.
+          </span>
+        }
+        params={[
+          { name: 'service', type: 'integer', location: 'path', required: true, description: 'Target service ID.' },
+          { name: 'request_id', type: 'string', location: 'body', description: 'Optional idempotency key (max 64 characters).' },
+        ]}
+        request={`curl -X POST https://panel.example.com/api/v1/services/42/deployments \\
+  -H "Authorization: Bearer $OPENOXIDE_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{}'`}
+        response={`{
+  "id": 109,
+  "service_id": 42,
+  "status": "queued",
+  "done": false,
+  "started_at": null,
   "finished_at": null,
-  "logs": "Cloning repository...\\nBuilding Dockerfile...\\n"
+  "logs": null
+}`}
+      />
+
+      <ApiEndpoint
+        method="POST"
+        path="/api/v1/services/{service}/deploy"
+        auth="Bearer"
+        status="202 Accepted"
+        description="Shorthand alias that queues a deployment for the given service."
+        params={[
+          { name: 'service', type: 'integer', location: 'path', required: true, description: 'Target service ID.' },
+          { name: 'request_id', type: 'string', location: 'body', description: 'Optional idempotency key (max 64 characters).' },
+        ]}
+        request={`curl -X POST https://panel.example.com/api/v1/services/42/deploy \\
+  -H "Authorization: Bearer $OPENOXIDE_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{}'`}
+        response={`{
+  "id": 110,
+  "service_id": 42,
+  "status": "queued",
+  "done": false,
+  "started_at": null,
+  "finished_at": null,
+  "logs": null
+}`}
+      />
+
+      <ApiEndpoint
+        method="POST"
+        path="/api/v1/deployments/{deployment}/cancel"
+        auth="Bearer"
+        status="200 OK"
+        description={
+          <span>
+            Cancel an active deployment and return its updated{' '}
+            <code>DeploymentOperation</code>.
+          </span>
+        }
+        params={[
+          { name: 'deployment', type: 'integer', location: 'path', required: true, description: 'Active deployment ID to cancel.' },
+        ]}
+        request={`curl -X POST https://panel.example.com/api/v1/deployments/108/cancel \\
+  -H "Authorization: Bearer $OPENOXIDE_TOKEN"`}
+        response={`{
+  "id": 108,
+  "service_id": 42,
+  "status": "cancelled",
+  "done": true,
+  "started_at": "2026-12-20T16:10:00Z",
+  "finished_at": "2026-12-20T16:10:18Z",
+  "logs": "Cancellation requested...\\n"
+}`}
+      />
+
+      <ApiEndpoint
+        method="GET"
+        path="/api/v1/schedules/{schedule}"
+        auth="Bearer"
+        status="200 OK"
+        description={
+          <span>
+            Fetch the latest run state of a scoped schedule (<code>ScheduleRun</code>).
+          </span>
+        }
+        params={[
+          { name: 'schedule', type: 'integer', location: 'path', required: true, description: 'Schedule ID to fetch.' },
+        ]}
+        request={`curl -s https://panel.example.com/api/v1/schedules/7 \\
+  -H "Authorization: Bearer $OPENOXIDE_TOKEN"`}
+        response={`{
+  "id": 7,
+  "status": "succeeded",
+  "done": true,
+  "output": "Backup complete.\\n",
+  "last_run_at": "2026-12-20T02:00:14Z"
+}`}
+      />
+
+      <ApiEndpoint
+        method="POST"
+        path="/api/v1/schedules/{schedule}/run"
+        auth="Bearer"
+        status="202 Accepted"
+        description={
+          <span>
+            Queue an immediate execution of the given cron schedule and return its{' '}
+            <code>ScheduleRun</code>.
+          </span>
+        }
+        params={[
+          { name: 'schedule', type: 'integer', location: 'path', required: true, description: 'Schedule ID to trigger immediately.' },
+        ]}
+        request={`curl -X POST https://panel.example.com/api/v1/schedules/7/run \\
+  -H "Authorization: Bearer $OPENOXIDE_TOKEN"`}
+        response={`{
+  "id": 7,
+  "status": "queued",
+  "done": false,
+  "output": null,
+  "last_run_at": null
 }`}
       />
 
@@ -225,6 +379,7 @@ openssl pkey -in ~/.config/openoxide/release.key -pubout >> deploy/release.pub`}
       <CodeBlock
         lang="bash"
         title="Agent CLI & contributor verification commands"
+        prompt="$"
         code={`# Agent operations
 laravel agent:rollback <server>   # restore *.prev binary manually
 laravel agent:token <server>      # rotate {server_id}.{secret} host token

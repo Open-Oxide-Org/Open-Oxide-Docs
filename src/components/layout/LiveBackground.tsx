@@ -5,6 +5,11 @@ const MAX_DPR = 2;
 const SPOT_RADIUS = 195;
 
 const NODE_COLORS = ['249, 115, 22', '251, 146, 60', '56, 189, 248'];
+const BEAM_COLORS = [
+  { head: '253, 186, 116', mid: '249, 115, 22' },
+  { head: '251, 146, 60', mid: '249, 115, 22' },
+  { head: '244, 244, 245', mid: '161, 161, 170' },
+];
 
 interface GridNode {
   x: number;
@@ -14,6 +19,19 @@ interface GridNode {
   peak: number;
   radius: number;
   rgb: string;
+}
+
+interface DataBeam {
+  horizontal: boolean;
+  dir: 1 | -1;
+  axis: number;
+  start: number;
+  span: number;
+  length: number;
+  speed: number;
+  progress: number;
+  peak: number;
+  palette: { head: string; mid: string };
 }
 
 function rand(min: number, max: number) {
@@ -29,10 +47,60 @@ function createNode(w: number, h: number): GridNode {
     x,
     y,
     age: 0,
-    life: rand(2.6, 4.2),
-    peak: rand(0.12, 0.22),
-    radius: rand(9, 14),
+    life: rand(2.6, 4.4),
+    peak: rand(0.11, 0.2),
+    radius: rand(9, 13),
     rgb: NODE_COLORS[(Math.random() * NODE_COLORS.length) | 0],
+  };
+}
+
+function createBeam(w: number, h: number, initialProgress = 0): DataBeam {
+  const cols = Math.max(2, Math.floor(w / GRID));
+  const rows = Math.max(2, Math.floor(h / GRID));
+  const horizontal = Math.random() < 0.6;
+  const dir: 1 | -1 = Math.random() < 0.5 ? 1 : -1;
+  const palette = BEAM_COLORS[(Math.random() * BEAM_COLORS.length) | 0];
+  const length = rand(82, 152);
+  const speed = rand(105, 175);
+
+  if (horizontal) {
+    const row = 1 + ((Math.random() * Math.max(1, rows - 1)) | 0);
+    const span = rand(GRID * 3, Math.max(GRID * 4, w * 0.48));
+    const startX =
+      dir > 0
+        ? Math.floor(rand(0, Math.max(1, w - span * 0.5)) / GRID) * GRID
+        : Math.ceil(rand(span * 0.5, w) / GRID) * GRID;
+    return {
+      horizontal: true,
+      dir,
+      axis: row * GRID,
+      start: startX,
+      span,
+      length,
+      speed,
+      progress: initialProgress,
+      peak: rand(0.16, 0.26),
+      palette,
+    };
+  }
+
+  const col = 1 + ((Math.random() * Math.max(1, cols - 1)) | 0);
+  const span = rand(GRID * 3, Math.max(GRID * 4, h * 0.52));
+  const startY =
+    dir > 0
+      ? Math.floor(rand(0, Math.max(1, h - span * 0.5)) / GRID) * GRID
+      : Math.ceil(rand(span * 0.5, h) / GRID) * GRID;
+  return {
+    horizontal: false,
+    dir,
+    axis: col * GRID,
+    start: startY,
+    span,
+    length,
+    speed,
+    progress: initialProgress,
+    peak: rand(0.14, 0.22),
+    palette,
   };
 }
 
@@ -55,8 +123,10 @@ export function LiveBackground({ dark }: { dark: boolean }) {
     let rafId = 0;
     let lastTime = 0;
     let nodeTimer = 0;
+    let beamTimer = 0;
 
     const nodes: GridNode[] = [];
+    const beams: DataBeam[] = [];
     const pointer = { x: -999, y: -999, active: 0 };
     const spot = { x: -999, y: -999, alpha: 0 };
 
@@ -70,7 +140,7 @@ export function LiveBackground({ dark }: { dark: boolean }) {
     };
 
     const drawNodeDot = (x: number, y: number, rgb: string, alpha: number, glowRadius: number) => {
-      const themeScale = darkRef.current ? 1 : 0.45;
+      const themeScale = darkRef.current ? 1 : 0.42;
       const a = alpha * themeScale;
       if (a <= 0.004) return;
 
@@ -83,9 +153,52 @@ export function LiveBackground({ dark }: { dark: boolean }) {
       ctx.arc(x, y, glowRadius, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.65, a * 1.5).toFixed(4)})`;
+      ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.6, a * 1.4).toFixed(4)})`;
       ctx.beginPath();
-      ctx.arc(x, y, 1.25, 0, Math.PI * 2);
+      ctx.arc(x, y, 1.2, 0, Math.PI * 2);
+      ctx.fill();
+    };
+
+    const drawBeam = (b: DataBeam) => {
+      const isDark = darkRef.current;
+      const themeScale = isDark ? 1 : 0.36;
+      const t = Math.min(1, b.progress / b.span);
+      const envelope = Math.sin(t * Math.PI);
+      const a = b.peak * envelope * themeScale;
+      if (a <= 0.005) return;
+
+      const headPos = b.start + b.dir * b.progress;
+      const tailPos = headPos - b.dir * b.length;
+      const rgb = isDark ? b.palette : { head: '234, 88, 12', mid: '249, 115, 22' };
+
+      const grad = b.horizontal
+        ? ctx.createLinearGradient(tailPos, b.axis, headPos, b.axis)
+        : ctx.createLinearGradient(b.axis, tailPos, b.axis, headPos);
+      grad.addColorStop(0, `rgba(${rgb.mid}, 0)`);
+      grad.addColorStop(0.58, `rgba(${rgb.mid}, ${(a * 0.52).toFixed(4)})`);
+      grad.addColorStop(1, `rgba(${rgb.head}, ${a.toFixed(4)})`);
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.25;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      if (b.horizontal) {
+        ctx.moveTo(tailPos, b.axis);
+        ctx.lineTo(headPos, b.axis);
+      } else {
+        ctx.moveTo(b.axis, tailPos);
+        ctx.lineTo(b.axis, headPos);
+      }
+      ctx.stroke();
+
+      // Tiny crisp head spark
+      ctx.fillStyle = `rgba(${rgb.head}, ${Math.min(0.5, a * 1.45).toFixed(4)})`;
+      ctx.beginPath();
+      if (b.horizontal) {
+        ctx.arc(headPos, b.axis, 1.35, 0, Math.PI * 2);
+      } else {
+        ctx.arc(b.axis, headPos, 1.35, 0, Math.PI * 2);
+      }
       ctx.fill();
     };
 
@@ -93,12 +206,12 @@ export function LiveBackground({ dark }: { dark: boolean }) {
       if (spot.alpha <= 0.005) return;
       const { x: cx, y: cy, alpha } = spot;
       const isDark = darkRef.current;
-      const themeScale = isDark ? 1 : 0.35;
+      const themeScale = isDark ? 1 : 0.32;
 
-      const glowRadius = 260;
+      const glowRadius = 250;
       const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, glowRadius);
-      glow.addColorStop(0, `rgba(249, 115, 22, ${(0.042 * alpha * themeScale).toFixed(4)})`);
-      glow.addColorStop(0.5, `rgba(249, 115, 22, ${(0.015 * alpha * themeScale).toFixed(4)})`);
+      glow.addColorStop(0, `rgba(249, 115, 22, ${(0.04 * alpha * themeScale).toFixed(4)})`);
+      glow.addColorStop(0.5, `rgba(249, 115, 22, ${(0.014 * alpha * themeScale).toFixed(4)})`);
       glow.addColorStop(1, 'rgba(249, 115, 22, 0)');
       ctx.fillStyle = glow;
       ctx.beginPath();
@@ -122,7 +235,7 @@ export function LiveBackground({ dark }: { dark: boolean }) {
         if (distSq <= 0) continue;
         const span = Math.sqrt(distSq);
         const falloff = 1 - Math.abs(dx) / SPOT_RADIUS;
-        const lineAlpha = 0.095 * falloff * alpha;
+        const lineAlpha = 0.088 * falloff * alpha;
         if (lineAlpha <= 0.004) continue;
 
         const y0 = cy - span;
@@ -145,7 +258,7 @@ export function LiveBackground({ dark }: { dark: boolean }) {
         if (distSq <= 0) continue;
         const span = Math.sqrt(distSq);
         const falloff = 1 - Math.abs(dy) / SPOT_RADIUS;
-        const lineAlpha = 0.095 * falloff * alpha;
+        const lineAlpha = 0.088 * falloff * alpha;
         if (lineAlpha <= 0.004) continue;
 
         const x0 = cx - span;
@@ -175,12 +288,21 @@ export function LiveBackground({ dark }: { dark: boolean }) {
       lastTime = now;
       const dt = Math.min(0.05, Math.max(0.001, rawDt));
 
-      const maxNodes = w < 640 ? 3 : 5;
+      const maxNodes = w < 640 ? 2 : 4;
       nodeTimer += dt;
-      if (nodeTimer >= 1.2) {
+      if (nodeTimer >= 1.35) {
         nodeTimer = 0;
-        if (nodes.length < maxNodes && Math.random() < 0.6) {
+        if (nodes.length < maxNodes && Math.random() < 0.65) {
           nodes.push(createNode(w, h));
+        }
+      }
+
+      const maxBeams = w < 640 ? 1 : 3;
+      beamTimer += dt;
+      if (beamTimer >= 2.2) {
+        beamTimer = 0;
+        if (beams.length < maxBeams && Math.random() < 0.72) {
+          beams.push(createBeam(w, h));
         }
       }
 
@@ -194,6 +316,16 @@ export function LiveBackground({ dark }: { dark: boolean }) {
 
       ctx.clearRect(0, 0, w, h);
       drawSpotlight();
+
+      for (let i = beams.length - 1; i >= 0; i--) {
+        const b = beams[i];
+        b.progress += b.speed * dt;
+        if (b.progress >= b.span) {
+          beams.splice(i, 1);
+          continue;
+        }
+        drawBeam(b);
+      }
 
       for (let i = nodes.length - 1; i >= 0; i--) {
         const n = nodes[i];
@@ -214,6 +346,9 @@ export function LiveBackground({ dark }: { dark: boolean }) {
       if (rafId || document.hidden || reduceQuery.matches) return;
       if (nodes.length === 0) {
         nodes.push(createNode(w, h), createNode(w, h));
+      }
+      if (beams.length === 0 && w >= 640) {
+        beams.push(createBeam(w, h, rand(40, 120)));
       }
       lastTime = performance.now();
       rafId = requestAnimationFrame(step);

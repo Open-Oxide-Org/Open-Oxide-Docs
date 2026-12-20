@@ -209,6 +209,7 @@ export function ApplicationsPage() {
       <CodeBlock
         lang="bash"
         title="Trigger a manual deployment via bearer API token"
+        prompt="$"
         code={`curl -X POST https://panel.example.com/api/v1/services/42/deploy \\
   -H "Authorization: Bearer $OPENOXIDE_TOKEN" \\
   -H "Content-Type: application/json" \\

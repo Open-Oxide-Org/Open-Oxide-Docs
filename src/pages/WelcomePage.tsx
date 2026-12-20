@@ -1,122 +1,123 @@
 import {
+  ArrowRight,
   Boxes,
   Cpu,
   Database,
   Lock,
-  Network,
   Radio,
-  Rocket,
   ShieldCheck,
   Terminal,
 } from 'lucide-react';
 import { Callout } from '../components/ui/Callout';
 import { Card, Cards } from '../components/ui/Cards';
-import { CodeBlock } from '../components/ui/CodeBlock';
+import { CopyCommand } from '../components/ui/CodeBlock';
 import { ComparisonTable } from '../components/ui/ComparisonTable';
 import { Heading } from '../components/ui/Heading';
+import { SignalPipeline } from '../components/ui/SignalPipeline';
 import { Step, Steps } from '../components/ui/Steps';
+import { DOCS_VERSION, REPO_URL } from '../data/navigation';
 
 interface PageProps {
   onNavigate: (path: string) => void;
 }
 
+const INSTALL_CMD =
+  'curl -sSL https://raw.githubusercontent.com/Open-Oxide-Org/openoxide/master/install.sh | bash';
+
 export function WelcomePage({ onNavigate }: PageProps) {
   return (
     <div className="docs-prose">
-      {/* Editorial hero matching Landing's obsidian + warm rust aesthetic */}
-      <div className="relative mb-9 overflow-hidden rounded-2xl border border-fd-border bg-fd-card/85">
-        <div
-          aria-hidden="true"
-          className="hero-ambient animate-ambient pointer-events-none absolute inset-0"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#f97316]/10 blur-3xl dark:bg-[#f97316]/12"
-        />
+      {/* Gallery-grade centered editorial hero directly over LiveBackground */}
+      <section className="pt-6 pb-12 text-center sm:pt-10 sm:pb-14">
+        <div className="mb-5 inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-fd-muted-foreground">
+          <span
+            className="version-dot-pulse inline-block h-1.5 w-1.5 rounded-full bg-[#f97316]"
+            aria-hidden="true"
+          />
+          <span>
+            {DOCS_VERSION} &middot; Rust 1.99 &middot; Apache-2.0
+          </span>
+        </div>
 
-        <div className="hero-grid relative p-6 sm:p-8">
-          <div className="mb-4 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.11em] text-fd-accent-foreground">
-              <span
-                className="version-dot-pulse inline-block h-1.5 w-1.5 rounded-full bg-[#f97316]"
-                aria-hidden="true"
-              />
-              <span>Rust 1.99 &middot; Edition 2024 &middot; v-0.1.20</span>
-            </span>
-            <span className="rounded-full border border-fd-border bg-fd-background/80 px-2.5 py-0.5 font-mono text-[11px] text-fd-muted-foreground">
-              Apache-2.0
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-fd-border bg-fd-background/80 px-2.5 py-0.5 font-mono text-[11px] text-fd-muted-foreground">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              SQLite WAL
-            </span>
-          </div>
+        <h1 className="mx-auto max-w-3xl text-4xl font-semibold tracking-[-0.04em] leading-[1.04] text-fd-foreground sm:text-5xl lg:text-[3.45rem]">
+          Deploy Fast. Run Lean.
+          <span className="grad block pt-1">OpenOxide Docs.</span>
+        </h1>
 
-          <h2 className="!mt-0 !mb-3 !border-b-0 !pb-0 text-2xl font-semibold tracking-[-0.03em] text-fd-foreground sm:text-[1.85rem] sm:leading-[1.15]">
-            Deploy apps, stacks, and databases to your own servers from one{' '}
-            <span className="grad">Rust panel.</span>
-          </h2>
+        <p className="mx-auto !mt-5 !mb-7 max-w-[54ch] text-[15.5px] leading-relaxed text-fd-muted-foreground sm:text-[16.5px]">
+          Self-hosted PaaS written in Rust with mTLS gRPC host agents, Traefik routing,
+          live topology canvas, and Ed25519-signed self-updates.
+        </p>
 
-          <p className="!mb-6 max-w-2xl text-sm leading-relaxed text-fd-muted-foreground sm:text-[15px]">
-            OpenOxide combines a lightweight single-container control plane with a static{' '}
-            <code>musl</code> host agent communicating over mTLS gRPC &mdash; complete with
-            Traefik routing, DNS, TLS certificates, Vault secrets, S3 backups, live topology
-            canvas, and Ed25519-signed self-updates.
-          </p>
+        <div className="flex flex-col items-center gap-4">
+          <CopyCommand
+            command={INSTALL_CMD}
+            displayText="curl -sSL …/openoxide/install.sh | bash"
+          />
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
             <button
               type="button"
               onClick={() => onNavigate('/installation')}
-              className="group inline-flex cursor-pointer items-center gap-2 rounded-[10px] bg-gradient-to-br from-[#f97316] to-[#fb923c] px-4 py-2.5 text-sm font-semibold text-[#1a0d03] shadow-[0_8px_28px_-8px_rgba(249,115,22,0.58)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-8px_rgba(249,115,22,0.75)] active:translate-y-0 active:scale-[0.98]"
+              className="group inline-flex cursor-pointer items-center gap-2 rounded-[10px] bg-gradient-to-br from-[#f97316] to-[#fb923c] px-5 py-2.5 text-sm font-semibold text-[#1a0d03] shadow-[0_8px_28px_-8px_rgba(249,115,22,0.58)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-8px_rgba(249,115,22,0.75)] active:translate-y-0 active:scale-[0.98]"
             >
-              <Rocket className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               <span>Quick Start</span>
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </button>
             <button
               type="button"
               onClick={() => onNavigate('/architecture')}
-              className="group inline-flex cursor-pointer items-center gap-2 rounded-[10px] border border-fd-border bg-fd-background/85 px-4 py-2.5 text-sm font-medium text-fd-foreground backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#f97316]/60 active:translate-y-0 active:scale-[0.98]"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-[10px] border border-fd-border-2 bg-transparent px-5 py-2.5 text-sm font-medium text-fd-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-[#fb923c]/65 active:translate-y-0 active:scale-[0.98]"
             >
-              <Cpu className="h-4 w-4 text-[#fb923c] transition-transform duration-200 group-hover:scale-110" />
-              <span>Explore Architecture</span>
+              <span>Architecture</span>
             </button>
           </div>
         </div>
+      </section>
 
-        {/* Hairline metrics strip matching Landing's .stats */}
-        <div className="grid grid-cols-2 divide-y divide-fd-border border-t border-fd-border bg-fd-background/45 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-          <div className="px-4 py-3.5 text-center">
-            <div className="font-mono text-lg font-medium tracking-[-0.03em] text-fd-foreground">
-              50 MB
-            </div>
-            <div className="mt-0.5 text-[11.5px] text-fd-muted-foreground">Idle control plane RAM</div>
-          </div>
-          <div className="border-l border-fd-border px-4 py-3.5 text-center sm:border-l-0">
-            <div className="font-mono text-lg font-medium tracking-[-0.03em] text-fd-foreground">
-              1 GB
-            </div>
-            <div className="mt-0.5 text-[11.5px] text-fd-muted-foreground">Min server RAM</div>
-          </div>
-          <div className="px-4 py-3.5 text-center">
-            <div className="font-mono text-lg font-medium tracking-[-0.03em] text-fd-foreground">
-              laravel-rust 0.4
-            </div>
-            <div className="mt-0.5 text-[11.5px] text-fd-muted-foreground">Axum + Tokio engine</div>
-          </div>
-          <div className="border-l border-fd-border px-4 py-3.5 text-center sm:border-l-0">
-            <div className="font-mono text-lg font-medium tracking-[-0.03em] text-fd-foreground">
-              5.8 MB
-            </div>
-            <div className="mt-0.5 text-[11.5px] text-fd-muted-foreground">Static musl host agent</div>
-          </div>
+      {/* Open borderless hairline stats strip */}
+      <div className="oxide-stats mb-10">
+        <div className="oxide-stat">
+          <span className="oxide-stat-num font-sans text-[1.95rem] font-medium sm:text-[2.25rem]">
+            50 MB
+          </span>
+          <span className="mt-1.5 text-xs text-fd-muted-foreground">
+            Idle control plane RAM
+          </span>
+        </div>
+        <div className="oxide-stat">
+          <span className="oxide-stat-num font-sans text-[1.95rem] font-medium sm:text-[2.25rem]">
+            1 GB
+          </span>
+          <span className="mt-1.5 text-xs text-fd-muted-foreground">
+            Min server RAM
+          </span>
+        </div>
+        <div className="oxide-stat">
+          <span className="oxide-stat-num font-sans text-[1.5rem] font-medium sm:text-[1.72rem]">
+            laravel-rust 0.4
+          </span>
+          <span className="mt-1.5 text-xs text-fd-muted-foreground">
+            Axum 0.8 + Tokio engine
+          </span>
+        </div>
+        <div className="oxide-stat">
+          <span className="oxide-stat-num font-sans text-[1.95rem] font-medium sm:text-[2.25rem]">
+            5.8 MB
+          </span>
+          <span className="mt-1.5 text-xs text-fd-muted-foreground">
+            Static musl agent
+          </span>
         </div>
       </div>
+
+      {/* Animated 4-stage SignalPipeline matching Landing's #s-arch */}
+      <SignalPipeline />
 
       <Heading id="what-is-openoxide">What is OpenOxide?</Heading>
       <p>
         <strong>OpenOxide</strong> is a self-hosted Platform-as-a-Service (PaaS) written in{' '}
-        <strong>Rust</strong>. It is built on{' '}
+        <strong>Rust</strong>. Built on{' '}
         <a
           href="https://laravel.com/rust/docs"
           target="_blank"
@@ -125,21 +126,14 @@ export function WelcomePage({ onNavigate }: PageProps) {
         >
           laravel-rust 0.4
         </a>{' '}
-        and Axum, backed by SQLite in WAL mode, and paired with an Inertia + React 19 +
-        TypeScript + Tailwind frontend. On every managed server, OpenOxide runs a tiny static
-        agent (<code>openoxide-host</code>) alongside Docker/Swarm and Traefik.
+        and <strong>Axum 0.8</strong>, it runs SQLite in WAL mode alongside an Inertia + React 19
+        + TypeScript + Tailwind UI. On every managed Linux server, OpenOxide deploys a static{' '}
+        <code>musl</code> agent (<code>openoxide-host</code>) next to Docker/Swarm and Traefik.
       </p>
 
-      <CodeBlock
-        lang="bash"
-        title="One-line install (Docker Swarm default)"
-        code={`curl -sSL https://raw.githubusercontent.com/Open-Oxide-Org/openoxide/master/install.sh | bash`}
-      />
-
-      <Callout type="info" title="Open Source &amp; Self-Hosted Only">
-        OpenOxide is released under the <strong>Apache License 2.0</strong>. Per the project
-        roadmap, there is no hosted SaaS offering and no CI/CD release pipeline &mdash; releases
-        are built locally and signed with Ed25519 keys.
+      <Callout type="info" title="Open Source &amp; Self-Hosted">
+        OpenOxide is released under the <strong>Apache License 2.0</strong>. Releases are built
+        locally and signed offline with Ed25519 keys &mdash; no hosted SaaS dependency required.
       </Callout>
 
       <Heading id="key-pillars">Key Architectural Pillars</Heading>
@@ -147,22 +141,22 @@ export function WelcomePage({ onNavigate }: PageProps) {
         <Card
           title="Single panel process"
           icon={<Radio className="h-4 w-4" />}
-          description="Web server, queue worker, scheduler, and Reverb (WebSocket) run together inside one serve:all process in the production container (~50 MB idle RAM)."
+          description="Web server, queue worker, scheduler, and Reverb WebSockets run inside one serve:all process (~50 MB idle RAM)."
         />
         <Card
           title="Static Rust agent"
           icon={<Cpu className="h-4 w-4" />}
-          description="openoxide-host is a static musl binary (5.8 MB for the x86_64 agent profile build) managed by systemd, fitting comfortably on 1 GB RAM servers."
+          description="openoxide-host is a 5.8 MB static musl binary managed by systemd with wasmi 2.0.5 guest modules, fitting on 1 GB RAM servers."
         />
         <Card
           title="NAT-friendly transports"
           icon={<Lock className="h-4 w-4" />}
-          description="Hosts connect over mTLS gRPC — dialed directly or through an outbound tunnel on :7443. SSH (russh) serves as bootstrap and fallback."
+          description="mTLS gRPC (CA via rcgen 0.14.12) dialed directly or over an outbound :7443 tunnel, with pure-Rust SSH (russh) fallback."
         />
         <Card
           title="Typed, not stringly"
           icon={<ShieldCheck className="h-4 w-4" />}
-          description="Remote operations use typed Rust builders (crates/os, crates/builder) rather than interpolated shell strings."
+          description="Remote operations use typed Rust builders (crates/os, crates/builder) and a 17-binary exec allow-list rather than shell interpolation."
         />
       </Cards>
 
@@ -173,15 +167,13 @@ export function WelcomePage({ onNavigate }: PageProps) {
           [
             'Backend & HTTP',
             <span>
-              Rust 1.99 (edition 2024), <code>laravel-rust</code> 0.4, Axum
+              Rust 1.99 (edition 2024), <code>laravel-rust</code> 0.4, Axum 0.8
             </span>,
             'Panel API, Inertia routes, background queue worker, cron scheduler, Reverb WebSockets.',
           ],
           [
             'Database',
-            <span>
-              SQLite (WAL mode)
-            </span>,
+            <span>SQLite (WAL mode)</span>,
             'Only compiled database driver in this build; stored in openoxide-storage / openoxide_storage.',
           ],
           [
@@ -197,11 +189,11 @@ export function WelcomePage({ onNavigate }: PageProps) {
             'Interactive stack topology canvas, Traefik/config editor, and browser shell terminal.',
           ],
           [
-            'Agent & Proxy',
+            'Agent & Security',
             <span>
-              <code>openoxide-host</code> (<code>musl</code>), Traefik, Docker/Swarm
+              <code>openoxide-host</code> (<code>musl</code>), <code>wasmi 2.0.5</code>, <code>rcgen 0.14.12</code>
             </span>,
-            'Executes typed container/Git operations, terminates TLS, routes domains on managed hosts.',
+            'Executes typed container/Git operations, terminates mTLS, runs WASM monitors, and manages Traefik + Docker/Swarm.',
           ],
         ]}
       />
@@ -242,12 +234,12 @@ export function WelcomePage({ onNavigate }: PageProps) {
       <Heading id="core-workflow">End-to-End Workflow</Heading>
       <Steps>
         <Step title="Install the Panel">
-          Run the one-line <code>install.sh</code> script (Docker Swarm by default, or{' '}
-          <code>--docker</code> / <code>--binary</code>). Open port <code>8000</code> and register
-          the first admin account.
+          Run <code>install.sh</code> (Docker Swarm by default, or <code>--docker</code> /{' '}
+          <code>--binary</code>). Open port <code>8000</code> and register the first admin
+          account.
         </Step>
         <Step title="Connect &amp; Setup a Server">
-          Add an SSH key in <code>/ssh-keys</code>, add a server in <code>/servers</code>, and
+          Add an SSH key in <code>/ssh-keys</code>, register a host in <code>/servers</code>, and
           click <strong>Setup Server</strong> to install Docker, the SHA-256 verified{' '}
           <code>openoxide-host</code> agent, and Traefik.
         </Step>
@@ -294,35 +286,15 @@ export function WelcomePage({ onNavigate }: PageProps) {
         ]}
       />
 
-      <Callout type="tip" title="Current Scope">
-        OpenOxide covers single-architecture panel release builds today (publish from{' '}
-        <code>x86_64</code>). See the{' '}
-        <a
-          href="/reference#self-updates"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('/reference#self-updates');
-          }}
-          className="doc-link"
-        >
-          Updates, Security &amp; API
-        </a>{' '}
-        reference for update limits and maintainer signing instructions.
-      </Callout>
-
-      <p className="mt-6 flex items-center gap-2 text-xs text-fd-muted-foreground">
-        <Network className="h-3.5 w-3.5 text-[#fb923c]" />
-        <span>
-          Source repository:{' '}
-          <a
-            href="https://github.com/Open-Oxide-Org/openoxide"
-            target="_blank"
-            rel="noreferrer"
-            className="doc-link"
-          >
-            github.com/Open-Oxide-Org/openoxide
-          </a>
-        </span>
+      <p className="mt-6 text-xs text-fd-muted-foreground">
+        Source repository:{' '}
+        <a href={REPO_URL} target="_blank" rel="noreferrer" className="doc-link">
+          github.com/Open-Oxide-Org/openoxide
+        </a>
+        {' '}&middot;{' '}
+        <a href="/llms.txt" target="_blank" rel="noreferrer" className="doc-link">
+          llms.txt
+        </a>
       </p>
     </div>
   );
