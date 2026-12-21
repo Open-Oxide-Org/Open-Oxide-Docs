@@ -160,7 +160,7 @@ export function Header({
               <Search className="h-3.5 w-3.5 shrink-0 transition-colors group-hover:text-[#fb923c]" />
               <span className="hidden truncate sm:inline">Search…</span>
             </span>
-            <kbd className="hidden shrink-0 rounded border border-fd-border bg-fd-background/70 px-1.5 py-0.5 font-mono text-[10px] font-medium text-fd-muted-foreground sm:inline-flex md:hidden lg:inline-flex">
+            <kbd className="hidden shrink-0 font-mono text-[10px] font-medium text-fd-muted-foreground/80 sm:inline-flex md:hidden lg:inline-flex">
               &#8984;K
             </kbd>
           </button>

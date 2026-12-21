@@ -60,13 +60,13 @@ volumes:
         are generated securely when omitted and stored encrypted in SQLite.
       </p>
 
-      <div className="my-4 flex flex-wrap gap-2">
-        <Pill accent>PostgreSQL</Pill>
-        <Pill accent>MySQL</Pill>
-        <Pill accent>MariaDB</Pill>
-        <Pill accent>MongoDB</Pill>
-        <Pill accent>Redis</Pill>
-        <Pill accent>libSQL</Pill>
+      <div className="my-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[12px] text-fd-muted-foreground">
+        {['PostgreSQL', 'MySQL', 'MariaDB', 'MongoDB', 'Redis', 'libSQL'].map((db, idx) => (
+          <span key={db} className="inline-flex items-center gap-2.5">
+            {idx > 0 && <span className="opacity-35" aria-hidden="true">&middot;</span>}
+            <Pill accent>{db}</Pill>
+          </span>
+        ))}
       </div>
 
       <Heading id="data-paths">Default Images, Ports &amp; Data Paths</Heading>

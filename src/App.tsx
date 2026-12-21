@@ -283,25 +283,27 @@ export function App() {
                         <button
                           type="button"
                           onClick={handleCopyPage}
-                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-1 text-[11.5px] font-medium transition-all duration-150 active:scale-95 ${
+                          className={`inline-flex cursor-pointer items-center gap-1.5 text-[11.5px] font-medium transition-colors duration-150 ${
                             copiedPage
-                              ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                              : 'border-fd-border bg-transparent text-fd-muted-foreground hover:border-fd-border-2 hover:text-fd-foreground'
+                              ? 'text-[#c2410c] dark:text-[#fb923c]'
+                              : 'text-fd-muted-foreground hover:text-fd-foreground'
                           }`}
                         >
                           {copiedPage ? (
-                            <Check className="h-3 w-3 text-emerald-500" />
+                            <Check className="h-3 w-3" />
                           ) : (
                             <Copy className="h-3 w-3" />
                           )}
                           <span>{copiedPage ? 'Copied' : 'Copy page'}</span>
                         </button>
 
+                        <span className="hidden h-3 w-px bg-fd-border sm:inline-block" aria-hidden="true" />
+
                         <a
                           href={REPO_URL}
                           target="_blank"
                           rel="noreferrer"
-                          className="group inline-flex items-center gap-1 rounded-md border border-fd-border px-2 py-1 text-[11.5px] font-medium text-fd-muted-foreground transition-colors hover:border-fd-border-2 hover:text-fd-foreground"
+                          className="group inline-flex items-center gap-1 text-[11.5px] font-medium text-fd-muted-foreground transition-colors hover:text-fd-foreground"
                         >
                           <span>View source on GitHub</span>
                           <ArrowUpRight className="h-3 w-3 opacity-65 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />

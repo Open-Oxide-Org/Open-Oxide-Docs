@@ -221,7 +221,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
               <span className="truncate text-sm font-medium">
                 {highlightMatch(item.title, query)}
               </span>
-              <span className="shrink-0 rounded border border-fd-border bg-fd-background/70 px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-fd-muted-foreground">
+              <span className="shrink-0 font-mono text-[10px] font-medium text-fd-muted-foreground/80">
                 {getTabLabel(item.tab)} &rsaquo; {item.headingId ? item.pageTitle : item.category}
               </span>
             </div>

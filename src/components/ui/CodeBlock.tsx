@@ -217,15 +217,15 @@ export function CodeBlock({
   };
 
   return (
-    <div className="group/code my-4 min-w-0 max-w-full overflow-hidden rounded-[12px] border border-fd-border bg-fd-code-bg transition-colors duration-200 hover:border-fd-border-2 dark:bg-[#101012]/90">
-      <div className="flex items-center justify-between gap-2 border-b border-fd-border bg-black/[0.02] px-3 py-2 dark:bg-white/[0.02] sm:px-3.5">
+    <div className="group/code my-5 min-w-0 max-w-full overflow-hidden rounded-[10px] border border-fd-border bg-fd-code-bg/80 transition-colors duration-200 hover:border-fd-border-2 dark:bg-white/[0.015]">
+      <div className="flex items-center justify-between gap-2 border-b border-fd-border px-3 py-2 sm:px-3.5">
         <div className="flex min-w-0 items-center gap-2 text-xs text-fd-muted-foreground">
-          <Terminal className="h-3.5 w-3.5 shrink-0 text-[#fb923c]/75 transition-colors group-hover/code:text-[#fb923c]" />
+          <Terminal className="h-3.5 w-3.5 shrink-0 text-[#f97316]/75 transition-colors group-hover/code:text-[#fb923c]" />
           <span className="truncate font-mono text-[11.5px] font-medium text-fd-foreground/85">
             {title ?? lang}
           </span>
           {title && (
-            <span className="rounded border border-fd-border bg-fd-background/60 px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-fd-muted-foreground">
+            <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-fd-muted-foreground/75">
               {lang}
             </span>
           )}
@@ -234,9 +234,9 @@ export function CodeBlock({
           type="button"
           onClick={handleCopy}
           aria-label="Copy code"
-          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition-all duration-150 active:scale-95 ${
+          className={`inline-flex cursor-pointer items-center gap-1.5 px-1 py-0.5 text-xs font-medium transition-colors duration-150 ${
             copied
-              ? 'animate-pop-in text-emerald-600 dark:text-[#86efac]'
+              ? 'text-[#c2410c] dark:text-[#fb923c]'
               : 'text-fd-muted-foreground hover:text-fd-foreground'
           }`}
         >
@@ -247,7 +247,7 @@ export function CodeBlock({
               }`}
             />
             <Check
-              className={`absolute h-3.5 w-3.5 text-emerald-500 transition-all duration-200 dark:text-[#86efac] ${
+              className={`absolute h-3.5 w-3.5 text-[#c2410c] transition-all duration-200 dark:text-[#fb923c] ${
                 copied ? 'scale-100 rotate-0 opacity-100' : 'scale-50 -rotate-12 opacity-0'
               }`}
             />

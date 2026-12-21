@@ -11,7 +11,7 @@ export function Pagination({ prev, next, onNavigate }: PaginationProps) {
   return (
     <nav
       aria-label="Page navigation"
-      className="mt-14 grid grid-cols-1 gap-3 border-t border-fd-border pt-6 sm:grid-cols-2"
+      className="mt-14 grid grid-cols-1 gap-6 border-t border-fd-border pt-6 sm:grid-cols-2"
     >
       {prev ? (
         <a
@@ -20,13 +20,13 @@ export function Pagination({ prev, next, onNavigate }: PaginationProps) {
             e.preventDefault();
             onNavigate(prev.path);
           }}
-          className="group relative flex flex-col gap-1 overflow-hidden rounded-xl border border-fd-border bg-fd-card/60 p-4 transition-all duration-200 hover:border-[#f97316]/35 hover:bg-black/[0.02] dark:bg-[#101012]/55 dark:hover:bg-white/[0.025]"
+          className="group flex flex-col gap-1 text-left transition-colors duration-150"
         >
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-fd-muted-foreground">
-            <ArrowLeft className="h-3 w-3 transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:text-[#fb923c]" />
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-fd-muted-foreground transition-colors group-hover:text-fd-foreground">
+            <ArrowLeft className="h-3 w-3 transition-transform duration-200 group-hover:-translate-x-1 group-hover:text-[#f97316] dark:group-hover:text-[#fb923c]" />
             <span>Previous</span>
           </span>
-          <span className="text-[15px] font-semibold tracking-tight text-fd-foreground">
+          <span className="text-[15.5px] font-semibold tracking-tight text-fd-foreground transition-colors group-hover:text-[#c2410c] dark:group-hover:text-[#fb923c]">
             {prev.title}
           </span>
           <span className="line-clamp-1 text-xs text-fd-muted-foreground">
@@ -44,13 +44,13 @@ export function Pagination({ prev, next, onNavigate }: PaginationProps) {
             e.preventDefault();
             onNavigate(next.path);
           }}
-          className="group relative flex flex-col items-start gap-1 overflow-hidden rounded-xl border border-fd-border bg-fd-card/60 p-4 text-left transition-all duration-200 hover:border-[#f97316]/35 hover:bg-black/[0.02] dark:bg-[#101012]/55 dark:hover:bg-white/[0.025] sm:items-end sm:text-right"
+          className="group flex flex-col items-start gap-1 text-left transition-colors duration-150 sm:items-end sm:text-right"
         >
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-fd-muted-foreground">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-fd-muted-foreground transition-colors group-hover:text-fd-foreground">
             <span>Next</span>
-            <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#fb923c]" />
+            <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#f97316] dark:group-hover:text-[#fb923c]" />
           </span>
-          <span className="text-[15px] font-semibold tracking-tight text-fd-foreground">
+          <span className="text-[15.5px] font-semibold tracking-tight text-fd-foreground transition-colors group-hover:text-[#c2410c] dark:group-hover:text-[#fb923c]">
             {next.title}
           </span>
           <span className="line-clamp-1 text-xs text-fd-muted-foreground">

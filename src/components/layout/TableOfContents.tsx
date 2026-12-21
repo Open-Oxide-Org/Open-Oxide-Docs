@@ -195,7 +195,7 @@ export function TableOfContents({ headings, pageId }: TableOfContentsProps) {
         <div className="mt-8 border-t border-fd-border/70 pt-4">
           {feedback ? (
             <div className="animate-tab-panel flex items-center gap-1.5 text-xs text-fd-foreground">
-              <Check className="h-3.5 w-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-[#f97316] dark:text-[#fb923c]" />
               <span>Thanks for the feedback!</span>
             </div>
           ) : (
@@ -203,12 +203,12 @@ export function TableOfContents({ headings, pageId }: TableOfContentsProps) {
               <p className="text-[11.5px] font-medium text-fd-muted-foreground">
                 Was this helpful?
               </p>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-4">
                 <button
                   type="button"
                   onClick={() => setFeedback('up')}
                   aria-label="Helpful"
-                  className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-fd-border px-2 py-1 text-[11px] font-medium text-fd-muted-foreground transition-colors hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400"
+                  className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] font-medium text-fd-muted-foreground transition-colors hover:text-fd-foreground"
                 >
                   <ThumbsUp className="h-3 w-3" />
                   <span>Yes</span>
@@ -217,7 +217,7 @@ export function TableOfContents({ headings, pageId }: TableOfContentsProps) {
                   type="button"
                   onClick={() => setFeedback('down')}
                   aria-label="Not helpful"
-                  className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-fd-border px-2 py-1 text-[11px] font-medium text-fd-muted-foreground transition-colors hover:border-[#f97316]/40 hover:bg-[#f97316]/10 hover:text-[#ea580c] dark:hover:text-[#fb923c]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] font-medium text-fd-muted-foreground transition-colors hover:text-[#c2410c] dark:hover:text-[#fb923c]"
                 >
                   <ThumbsDown className="h-3 w-3" />
                   <span>No</span>

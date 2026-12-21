@@ -37,11 +37,12 @@ export function IntegrationsPage() {
         zones, records, syncing, and batch record edits across <strong>7 DNS providers</strong>:
       </p>
 
-      <div className="my-4 flex flex-wrap gap-2">
-        {DNS_PROVIDERS.map((p) => (
-          <Pill key={p} accent>
-            {p}
-          </Pill>
+      <div className="my-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[12px] text-fd-muted-foreground">
+        {DNS_PROVIDERS.map((p, idx) => (
+          <span key={p} className="inline-flex items-center gap-2.5">
+            {idx > 0 && <span className="opacity-35" aria-hidden="true">&middot;</span>}
+            <Pill accent>{p}</Pill>
+          </span>
         ))}
       </div>
 
@@ -106,9 +107,12 @@ export function IntegrationsPage() {
         channel flag (<code>is_default</code>), and record last test status/timestamp.
       </p>
 
-      <div className="my-4 flex flex-wrap gap-2">
-        {NOTIFICATION_CHANNELS.map((ch) => (
-          <Pill key={ch}>{ch}</Pill>
+      <div className="my-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[12px] text-fd-muted-foreground">
+        {NOTIFICATION_CHANNELS.map((ch, idx) => (
+          <span key={ch} className="inline-flex items-center gap-2.5">
+            {idx > 0 && <span className="opacity-35" aria-hidden="true">&middot;</span>}
+            <Pill>{ch}</Pill>
+          </span>
         ))}
       </div>
 
