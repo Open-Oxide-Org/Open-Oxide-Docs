@@ -452,8 +452,9 @@
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
+  overflow: hidden;
   border-bottom: 1px solid var(--fd-border);
-  transition: background-color 0.22s ease;
+  transition: background-color 0.3s ease;
 }
 
 @media (min-width: 640px) {
@@ -467,6 +468,40 @@
   border-bottom: 0;
 }
 
+.oxide-feat-cell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(234, 88, 12, 0.24) 40%,
+    rgba(249, 115, 22, 0.38) 60%,
+    transparent 100%
+  );
+  transform: scaleX(0.45);
+  transform-origin: center;
+  transition:
+    opacity 0.36s ease,
+    transform 0.44s var(--ease-out-expo);
+}
+
+.dark .oxide-feat-cell::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 38%,
+    rgba(251, 146, 60, 0.28) 58%,
+    transparent 100%
+  );
+}
+
 .oxide-feat-cell::after {
   content: "";
   position: absolute;
@@ -474,22 +509,29 @@
   pointer-events: none;
   z-index: 0;
   opacity: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(249, 115, 22, 0.045) 0%,
-    rgba(249, 115, 22, 0.012) 55%,
-    transparent 100%
-  );
-  transition: opacity 0.25s ease;
+  background:
+    radial-gradient(360px circle at 22% 0%, rgba(234, 88, 12, 0.055), transparent 65%),
+    radial-gradient(240px circle at 52% 0%, rgba(249, 115, 22, 0.035), transparent 72%);
+  transition: opacity 0.36s ease;
 }
 
 .dark .oxide-feat-cell::after {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.032) 0%,
-    rgba(249, 115, 22, 0.026) 48%,
-    transparent 100%
-  );
+  background:
+    radial-gradient(380px circle at 22% 0%, rgba(255, 255, 255, 0.05), transparent 65%),
+    radial-gradient(280px circle at 50% 0%, rgba(249, 115, 22, 0.045), transparent 72%);
+}
+
+.oxide-feat-cell:hover {
+  background-color: rgba(9, 9, 11, 0.014);
+}
+
+.dark .oxide-feat-cell:hover {
+  background-color: rgba(255, 255, 255, 0.015);
+}
+
+.oxide-feat-cell:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 .oxide-feat-cell:hover::after {
@@ -501,6 +543,23 @@
   z-index: 1;
 }
 
+.oxide-feat-cell__icon {
+  transition:
+    color 0.28s ease,
+    transform 0.34s var(--ease-out-expo),
+    filter 0.28s ease;
+}
+
+.oxide-feat-cell:hover .oxide-feat-cell__icon {
+  transform: translateY(-1px) scale(1.06);
+  filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.16));
+}
+
+.dark .oxide-feat-cell:hover .oxide-feat-cell__icon {
+  color: #f4f4f5;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.18));
+}
+
 .oxide-feat-cell__title {
   position: relative;
   font-size: 0.96rem;
@@ -508,35 +567,7 @@
   letter-spacing: -0.015em;
   line-height: 1.35;
   color: var(--fd-foreground);
-  transition: color 0.2s ease;
-}
-
-.oxide-feat-cell__title::before {
-  content: "";
-  position: absolute;
-  left: calc(var(--cell-px) * -1);
-  top: 50%;
-  width: 2.5px;
-  height: 13px;
-  border-radius: 0 2px 2px 0;
-  background: var(--fd-border-2);
-  transform: translateY(-50%);
-  transition:
-    background-color 0.22s ease,
-    height 0.22s var(--ease-out-expo),
-    width 0.22s ease,
-    box-shadow 0.22s ease;
-}
-
-.oxide-feat-cell:hover .oxide-feat-cell__title::before {
-  width: 3px;
-  height: 19px;
-  background: var(--rust-2);
-  box-shadow: 0 0 12px rgba(251, 146, 60, 0.4);
-}
-
-.oxide-feat-cell:has(.oxide-feat-cell__icon) .oxide-feat-cell__title::before {
-  left: calc((var(--cell-px) + 26px) * -1);
+  transition: color 0.24s ease;
 }
 
 @media (min-width: 640px) {
