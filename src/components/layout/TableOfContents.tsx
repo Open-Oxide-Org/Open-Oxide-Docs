@@ -27,10 +27,28 @@ export function TableOfContents({ headings, pageId }: TableOfContentsProps) {
     ready: false,
   });
 
-  // Reset feedback when switching pages
+  // Load the persisted vote for this page (keyed per page)
   useEffect(() => {
-    setFeedback(null);
+    try {
+      const v = window.localStorage.getItem(`openoxide-docs:feedback:${pageId}`);
+      setFeedback(v === 'up' || v === 'down' ? v : null);
+    } catch {
+      setFeedback(null);
+    }
   }, [pageId]);
+
+  const vote = (value: 'up' | 'down') => {
+    // Clicking the active choice again clears the vote
+    const next = feedback === value ? null : value;
+    setFeedback(next);
+    try {
+      const key = `openoxide-docs:feedback:${pageId}`;
+      if (next) window.localStorage.setItem(key, next);
+      else window.localStorage.removeItem(key);
+    } catch {
+      /* storage unavailable: vote stays in memory only */
+    }
+  };
 
   useEffect(() => {
     setActiveId(headings[0]?.id ?? '');
@@ -192,39 +210,45 @@ export function TableOfContents({ headings, pageId }: TableOfContentsProps) {
         </nav>
 
         {/* Was this helpful? */}
-        <div className="mt-8 border-t border-fd-border/70 pt-4">
-          {feedback ? (
-            <div className="animate-tab-panel flex items-center gap-1.5 text-xs text-fd-foreground">
-              <Check className="h-3.5 w-3.5 text-[#f97316] dark:text-[#fb923c]" />
-              <span>Thanks for the feedback!</span>
-            </div>
-          ) : (
-            <div className="space-y-2">
-              <p className="text-[11.5px] font-medium text-fd-muted-foreground">
-                Was this helpful?
-              </p>
-              <div className="flex items-center gap-4">
+        <div className="mt-8 space-y-2 border-t border-fd-border/70 pt-4">
+          <p className="text-[11.5px] font-medium text-fd-muted-foreground">Was this helpful?</p>
+          <div className="flex items-center gap-2" role="group" aria-label="Was this page helpful?">
+            {(
+              [
+                ['up', 'Yes', 'Helpful', ThumbsUp],
+                ['down', 'No', 'Not helpful', ThumbsDown],
+              ] as const
+            ).map(([value, label, aria, Icon]) => {
+              const selected = feedback === value;
+              return (
                 <button
+                  key={value}
                   type="button"
-                  onClick={() => setFeedback('up')}
-                  aria-label="Helpful"
-                  className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] font-medium text-fd-muted-foreground transition-colors hover:text-fd-foreground"
+                  onClick={() => vote(value)}
+                  aria-label={aria}
+                  aria-pressed={selected}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-all duration-150 active:scale-95 ${
+                    selected
+                      ? 'border-[#f97316]/45 bg-[#f97316]/[0.08] text-[#c2410c] dark:text-[#fb923c]'
+                      : 'border-fd-border text-fd-muted-foreground hover:border-fd-border-2 hover:text-fd-foreground'
+                  }`}
                 >
-                  <ThumbsUp className="h-3 w-3" />
-                  <span>Yes</span>
+                  <Icon className="h-3 w-3" />
+                  <span>{label}</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setFeedback('down')}
-                  aria-label="Not helpful"
-                  className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] font-medium text-fd-muted-foreground transition-colors hover:text-[#c2410c] dark:hover:text-[#fb923c]"
-                >
-                  <ThumbsDown className="h-3 w-3" />
-                  <span>No</span>
-                </button>
-              </div>
-            </div>
-          )}
+              );
+            })}
+          </div>
+          <p
+            role="status"
+            aria-live="polite"
+            className={`flex h-4 items-center gap-1.5 text-[11.5px] text-fd-muted-foreground transition-opacity duration-200 ${
+              feedback ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            {feedback && <Check className="h-3 w-3 text-[#f97316] dark:text-[#fb923c]" />}
+            {feedback ? 'Thanks for the feedback!' : ''}
+          </p>
         </div>
 
         {/* Utility links */}
