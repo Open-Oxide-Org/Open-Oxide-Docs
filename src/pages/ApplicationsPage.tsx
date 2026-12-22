@@ -156,15 +156,20 @@ export function ApplicationsPage() {
       </p>
       <ul>
         <li>
-          <strong>Statuses:</strong> <code>idle</code>, <code>building</code>,{' '}
-          <code>running</code>, <code>failed</code>, <code>stopped</code> on services; full build
-          logs persist per deployment file and can be polled incrementally with a{' '}
-          <code>from</code> offset.
+          <strong>Statuses:</strong> a <em>deployment</em> is <code>queued</code>,{' '}
+          <code>running</code>, <code>succeeded</code>, <code>failed</code> or{' '}
+          <code>cancelled</code>; a <em>service</em> is <code>idle</code>,{' '}
+          <code>building</code>, <code>running</code>, <code>failed</code> or{' '}
+          <code>stopped</code>. Build logs are stored as files per deployment and can be polled
+          incrementally with <code>GET /deployments/&#123;id&#125;/logs?from=&lt;offset&gt;</code>.
+          A deployment that exceeds <code>DEPLOY_JOB_TIMEOUT_SECS</code> (default{' '}
+          <code>1800</code>) is failed and the previous container restored.
         </li>
         <li>
           <strong>Cancel &amp; Rollback:</strong> Cancel in-flight deployments from the UI or via{' '}
           <code>POST /api/v1/deployments/&#123;deployment&#125;/cancel</code>. Roll back to a
-          prior successful deployment directly from deployment history.
+          prior successful deployment directly from deployment history (
+          <code>POST /deployments/&#123;deployment&#125;/rollbacks</code>).
         </li>
         <li>
           <strong>Swarm Distribution:</strong> When <code>deploy_mode</code> is{' '}
@@ -175,9 +180,13 @@ export function ApplicationsPage() {
 
       <Heading id="git-webhooks">Git Webhooks</Heading>
       <p>
-        Enable <code>auto_deploy</code> on an application service to trigger builds on push.
-        Webhook endpoints are authenticated by the provider’s payload signature or token (no user
-        session required) and rate-limited automatically:
+        Enable <code>auto_deploy</code> on an application service to trigger builds on push. Point
+        the provider at <code>https://&lt;panel&gt;/webhooks/&lt;provider&gt;</code> and use the
+        secret shown on the service (rotate it with{' '}
+        <code>POST /services/&#123;service&#125;/webhook/rotate</code>). Webhook endpoints need no
+        user session &mdash; they are authenticated by the provider&rsquo;s signature or token
+        &mdash; and are rate-limited to 120 requests per minute. A push deploys every
+        <code>auto_deploy</code> service whose <code>branch</code> matches the pushed branch:
       </p>
 
       <ComparisonTable
@@ -201,14 +210,14 @@ export function ApplicationsPage() {
           [
             <MethodBadge method="POST" />,
             <code>/webhooks/bitbucket</code>,
-            'Bitbucket push webhooks',
+            'Bitbucket push webhooks (X-Hub-Signature verified)',
           ],
         ]}
       />
 
       <CodeBlock
         lang="bash"
-        title="Trigger a manual deployment via bearer API token"
+        title="Trigger a deployment via bearer API token (30 requests/minute)"
         prompt="$"
         code={`curl -X POST https://panel.example.com/api/v1/services/42/deploy \\
   -H "Authorization: Bearer $OPENOXIDE_TOKEN" \\

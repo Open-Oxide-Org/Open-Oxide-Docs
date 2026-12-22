@@ -3,7 +3,9 @@
 > OpenOxide is a self-hosted PaaS written in Rust (laravel-rust 0.4, Axum 0.8, SQLite WAL, Inertia + React 19, Traefik). It pairs a single-container control plane (~50 MB idle RAM) with a static musl host agent (openoxide-host, 5.8 MB x86_64) communicating over mTLS gRPC, dial-out tunnels (:7443), and SSH fallback.
 
 - Website: https://openoxide.in
-- Repository: https://github.com/Open-Oxide-Org/openoxide
+- Repository: https://github.com/Open-Oxide-Org/OpenOxide
+- Community: https://discord.gg/33h8jPuuS
+- Status: pre-1.0 (0.x); idle-RAM/min-RAM figures are indicative benchmarks
 - Latest version: v0.1.20
 - License: Apache-2.0
 - One-line install (Docker Swarm default): `curl -sSL https://raw.githubusercontent.com/Open-Oxide-Org/openoxide/master/install.sh | bash`
@@ -24,14 +26,16 @@
 ## Operations
 
 - [Topology Canvas & Operations](/operations): Live `@xyflow/react` topology canvas with right-click Open / View Logs / Open Terminal, Traefik `/infra` CodeMirror editor, TLS certificates, S3-compatible backups, scoped cron schedules, GeoIP analytics, and audit logs.
-- [Integrations](/integrations): 7 DNS providers (Cloudflare, Route 53, OVH, Porkbun, Hostinger, Infomaniak, Spaceship), Vault secret providers, container registries, Git OAuth providers, mail providers, S3 destinations, and 12 notification channels.
+- [Integrations](/integrations): 7 DNS providers (Cloudflare, Route 53, OVH, Porkbun, Hostinger, Infomaniak, Spaceship), 8 Vault secret providers (`${{vault.<provider>.<secret>}}`), container registries, Git OAuth providers, mail providers, S3 destinations, and 12 notification channels.
 
 ## Reference
 
-- [Updates, Security & API](/reference): Ed25519-signed out-of-process self-updates and key rotation, private mTLS CA (`agent-ca/` via `rcgen 0.14.12`), 17-binary `EXEC_ALLOWED_PROGRAMS` allow-list, Bearer-authenticated `/api/v1` REST API reference (9 endpoints), and CLI/maintainer checks.
+- [Updates, Security & API](/reference): Ed25519-signed out-of-process self-updates and key rotation, private mTLS CA (`agent-ca/` via `rcgen 0.14.12`), 17-binary `EXEC_ALLOWED_PROGRAMS` allow-list, Bearer-authenticated `/api/v1` REST API reference (2 public version + 7 Bearer endpoints), and `openoxide-laravel` CLI commands.
+- [Configuration Reference](/configuration): every panel and `openoxide-host` environment variable with defaults, retention and timeouts.
+- [Troubleshooting & FAQ](/troubleshooting): health checks, logs, agent connectivity, password reset, Let's Encrypt and updater issues.
 
 ## Key Specifications
 
 - Control plane: `serve:all` (~50 MB idle RAM), SQLite WAL, `PORT=8000` (configurable), `REVERB_PORT=8080`, `TUNNEL_PORT=7443`
 - Host agent: `openoxide-host` static musl binary (5.8 MB x86_64 agent profile), 1 GB min server RAM, `wasmi 2.0.5`, `rcgen 0.14.12`
-- REST API: 2 public version endpoints (`/api/version`, `/api/v1/version`) and 7 Bearer-protected `/api/v1` deployment & schedule endpoints
+- REST API: 2 public version endpoints (`/api/version`, `/api/v1/version`), 7 Bearer-protected `/api/v1` deployment & schedule endpoints (30 deploys/min), and 4 Git webhook receivers (`/webhooks/{github,gitlab,gitea,bitbucket}`)

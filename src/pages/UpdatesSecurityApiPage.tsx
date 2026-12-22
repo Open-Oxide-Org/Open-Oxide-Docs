@@ -112,7 +112,7 @@ openssl pkey -in ~/.config/openoxide/release.key -pubout >> deploy/release.pub`}
         <li>
           <strong>Constant-time host tokens:</strong> Tokens use the format{' '}
           <code>&#123;server_id&#125;.&#123;secret&#125;</code> and are compared in constant time.
-          Rotate with <code>laravel agent:token &lt;server&gt;</code>.
+          Rotate with <code>openoxide-laravel agent:token &lt;server-id&gt;</code>.
         </li>
         <li>
           <strong>Exec allow-list:</strong> <code>openoxide-host</code> strictly enforces an
@@ -155,9 +155,35 @@ openssl pkey -in ~/.config/openoxide/release.key -pubout >> deploy/release.pub`}
 
       <Heading id="api-endpoints">/api/v1 Endpoints</Heading>
       <p>
-        All <strong>9 endpoints</strong> verified directly against{' '}
-        <code>src/routes/api.rs</code> and <code>src/http/dto/deployments.rs</code>:
+        The API has <strong>2 public version endpoints</strong> and{' '}
+        <strong>7 Bearer-protected endpoints</strong>, defined in <code>src/routes/api.rs</code>.
+        Create tokens under <strong>Settings &rarr; API tokens</strong> (
+        <code>/settings/api-tokens</code>); they start with <code>oxo_</code>, are shown once and
+        only a SHA-256 hash is stored. Tokens act as their owner inside the owner&rsquo;s active
+        workspace.
       </p>
+      <ul>
+        <li>
+          <strong>Rate limits:</strong> queueing deployments is limited to 30 requests per minute;
+          Git webhook receivers to 120 per minute.
+        </li>
+        <li>
+          <strong>Pagination:</strong> list endpoints use cursor pagination:{' '}
+          <code>max_page_size</code> (default 20, clamped to 1&ndash;100) and{' '}
+          <code>page_token</code>.
+        </li>
+        <li>
+          <strong>Errors:</strong> failures return JSON{' '}
+          <code>&#123;"code": "not_found", "message": "Not Found"&#125;</code>; validation errors
+          use <code>invalid_input</code> with an <code>errors</code> object. Unknown paths under{' '}
+          <code>/api</code> return <code>404</code>; a missing or invalid token is rejected as
+          unauthenticated.
+        </li>
+        <li>
+          <strong>Polling:</strong> deployments and schedule runs report <code>done</code>; poll
+          until it is <code>true</code>.
+        </li>
+      </ul>
 
       <ApiEndpoint
         method="GET"
@@ -375,20 +401,55 @@ openssl pkey -in ~/.config/openoxide/release.key -pubout >> deploy/release.pub`}
 }`}
       />
 
+      <Heading id="cli-commands">CLI Commands</Heading>
+      <p>
+        The panel binary is <code>openoxide-laravel</code> (<code>laravel</code> in the dev
+        container). Run it where the panel runs:
+      </p>
+      <CodeBlock
+        lang="bash"
+        title="Running a command per install mode"
+        prompt="$"
+        code={`# Docker Compose
+cd ~/openoxide && docker compose exec panel openoxide-laravel user:reset-password --email you@example.com
+
+# Docker Swarm
+docker exec -it $(docker ps -q --filter name=openoxide-panel_panel) openoxide-laravel agent:token 1
+
+# Binary + systemd (run from the install dir with .env loaded)
+cd /opt/openoxide && sudo bash -c 'set -a && . ./.env && set +a && exec ./openoxide-laravel agent:token 1'`}
+      />
+      <ComparisonTable
+        headers={['Command', 'What it does']}
+        rows={[
+          [<code>serve:all</code>, 'Runs web server, Reverb, queue worker (concurrency 4) and scheduler in one process.'],
+          [<code>user:reset-password --email &lt;email&gt;</code>, 'Sets a new random password and prints it, for panels that cannot send reset emails.'],
+          [<code>agent:token &lt;server-id&gt;</code>, 'Rotates a host token and pushes it to the server over SSH.'],
+          [<code>agent:rollback &lt;server-id&gt;</code>, 'Restores the previous *.prev agent binary over SSH.'],
+          [<span><code>agent:publish</code>, <code>host:publish</code>, <code>host:local</code></span>, 'Maintainer commands that publish and roll out staged host binaries.'],
+          [<span><code>module:publish</code>, <code>module:rollback</code></span>, 'Publish or roll back WASM guest modules on hosts.'],
+          [<span><code>update:run</code>, <code>release:manifest</code></span>, 'Used by the out-of-process updater and release tooling.'],
+          [<code>swarm:stack</code>, 'Renders the Swarm stack definition used for the panel.'],
+          [<code>migrate --force</code>, 'Applies database migrations (done automatically on every start).'],
+          [<code>route:list</code>, 'Prints every registered route (run with cargo in a checkout).'],
+        ]}
+      />
+
       <Heading id="cli-checks">CLI &amp; Maintainer Checks</Heading>
       <CodeBlock
         lang="bash"
         title="Agent CLI & contributor verification commands"
         prompt="$"
         code={`# Agent operations
-laravel agent:rollback <server>   # restore *.prev binary manually
-laravel agent:token <server>      # rotate {server_id}.{secret} host token
+openoxide-laravel agent:rollback <server-id>   # restore *.prev binary manually
+openoxide-laravel agent:token <server-id>      # rotate {server_id}.{secret} host token
 cargo run -- route:list           # inspect all registered routes
 
-# Workspace checks
-cargo test --workspace            # all Rust tests (filter: cargo test deployments)
+# Workspace checks (run before opening a PR)
+cargo fmt --check
 cargo clippy --all-targets
-cargo fmt
+cargo check --all-targets
+RUST_MIN_STACK=16777216 cargo test --workspace   # filter: cargo test deployments
 npm run types:check               # TypeScript check
 npm run check                     # frontend lint/format
 npm run build                     # production frontend assets`}

@@ -1,6 +1,7 @@
 import { Callout } from '../components/ui/Callout';
 import { ComparisonTable } from '../components/ui/ComparisonTable';
 import { Heading } from '../components/ui/Heading';
+import { CodeBlock } from '../components/ui/CodeBlock';
 import { Pill } from '../components/ui/Badge';
 
 const DNS_PROVIDERS = [
@@ -58,13 +59,52 @@ export function IntegrationsPage() {
         ]}
       />
 
+      <ComparisonTable
+        headers={['Provider', 'Required credentials', 'Min TTL']}
+        rows={[
+          ['Cloudflare', <code>apiToken</code>, '60 s'],
+          ['Route 53', <span><code>accessKeyId</code>, <code>secretAccessKey</code></span>, '1 s'],
+          ['OVH', <span><code>endpoint</code>, <code>applicationKey</code>, <code>applicationSecret</code>, <code>consumerKey</code></span>, '60 s'],
+          ['Porkbun', <span><code>apiKey</code>, <code>secretApiKey</code></span>, '600 s'],
+          ['Hostinger', <code>apiToken</code>, '60 s'],
+          ['Infomaniak', <code>apiToken</code>, '60 s (max 86400 s)'],
+          ['Spaceship', <span><code>apiKey</code>, <code>apiSecret</code></span>, '60 s; record types A, AAAA, CNAME, MX, TXT, NS'],
+        ]}
+      />
+
       <Heading id="vault-secrets">Vault Secret Providers</Heading>
       <p>
-        Connect external Vault providers under <code>/vault-providers</code> to keep sensitive
-        credentials centralized and reference secrets inside service configurations instead of
-        hardcoding values. Test both unsaved credentials (<code>POST /vault-providers/test</code>)
-        and saved providers (<code>POST /vault-providers/&#123;id&#125;/test</code>).
+        Connect external secret stores under <code>/vault-providers</code> and reference secrets in
+        environment variables instead of pasting plaintext. Provider names may contain letters,
+        numbers, hyphens and underscores. Credentials are stored encrypted; test unsaved
+        credentials (<code>POST /vault-providers/test</code>) or saved ones (
+        <code>POST /vault-providers/&#123;id&#125;/test</code>) before use.
       </p>
+      <CodeBlock
+        lang="bash"
+        title="Reference syntax (environment or service variables)"
+        code={`DATABASE_PASSWORD=\${{vault.prod.db/main:password}}
+STRIPE_KEY=\${{vault.doppler.STRIPE_KEY}}`}
+      />
+      <p>
+        The text after <code>vault.</code> is <code>&lt;provider-name&gt;.&lt;secret&gt;</code>;
+        when provider names overlap (<code>prod</code> and <code>prod.eu</code>) the longest match
+        wins. References are checked when you save and resolved at deploy time. Multi-line secrets
+        cannot be passed as a variable.
+      </p>
+      <ComparisonTable
+        headers={['Provider type', 'Secret format after the provider name', 'Notes']}
+        rows={[
+          [<code>HASHICORP</code>, <code>&lt;path&gt;:&lt;field&gt;</code>, 'KV v2 under the configured mount (default "secret"); optional namespace. Uses the standard Vault HTTP API, so API-compatible servers such as OpenBao should work (not separately verified).'],
+          [<code>DOPPLER</code>, <code>&lt;SECRET_NAME&gt;</code>, 'Service token; optional project and config.'],
+          [<code>INFISICAL</code>, <span><code>KEY</code> or <code>&lt;folder&gt;:KEY</code></span>, 'Machine identity (client ID + secret), project ID and environment slug.'],
+          [<code>AWS</code>, <span><code>&lt;secret&gt;</code> or <code>&lt;secret&gt;:&lt;field&gt;</code></span>, 'AWS Secrets Manager; field selects a key of a JSON secret.'],
+          [<code>AWS_PARAMETER_STORE</code>, <code>&lt;parameter-name&gt;</code>, 'SSM Parameter Store with decryption; relative names live under the Path Prefix.'],
+          [<code>AZURE</code>, <code>&lt;secret-name&gt;</code>, 'Azure Key Vault (vault URI, tenant, client ID and secret).'],
+          [<code>SCALEWAY</code>, <span><code>[&lt;folder&gt;/]&lt;name&gt;[:&lt;field&gt;]</code></span>, 'Scaleway Secret Manager (project ID, region default fr-par).'],
+          [<code>PHASE</code>, <code>&lt;KEY&gt;</code>, 'Phase service account token with app ID, environment and optional path.'],
+        ]}
+      />
 
       <Heading id="registries">Container Registries &amp; Git Providers</Heading>
       <ComparisonTable
@@ -115,6 +155,14 @@ export function IntegrationsPage() {
           </span>
         ))}
       </div>
+
+      <p>
+        Each channel has per-event toggles; channels saved before toggles existed receive every
+        event. Without a match, alerts go to the default channel. Events:{' '}
+        <code>app_deploy</code>, <code>app_build_error</code>, <code>database_backup</code>,{' '}
+        <code>volume_backup</code>, <code>server_status</code>, <code>schedule_failure</code> and{' '}
+        <code>certificate</code> (expiry).
+      </p>
 
       <ComparisonTable
         headers={['Category', 'Channels']}

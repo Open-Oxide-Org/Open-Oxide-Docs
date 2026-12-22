@@ -8,7 +8,7 @@ import {
   Search,
   Sun,
 } from 'lucide-react';
-import { DOC_TABS, DOCS_VERSION, REPO_URL, SITE_URL } from '../../data/navigation';
+import { DISCORD_URL, DOC_TABS, DOCS_VERSION, REPO_URL, SITE_URL } from '../../data/navigation';
 import type { DocTabId } from '../../types/docs';
 
 interface HeaderProps {
@@ -30,6 +30,14 @@ export function OpenOxideLogo({ className = 'h-7 w-7' }: { className?: string })
       alt="OpenOxide"
       className={`${className} shrink-0 bg-transparent object-contain invert transition-transform duration-200 group-hover/logo:scale-105 dark:invert-0`}
     />
+  );
+}
+
+function DiscordIcon({ size = 17 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.32 4.37A19.8 19.8 0 0 0 15.43 2.85a.07.07 0 0 0-.08.04c-.21.38-.45.87-.6 1.26a18.3 18.3 0 0 0-5.5 0c-.16-.4-.4-.88-.62-1.26a.08.08 0 0 0-.08-.04c-1.7.3-3.33.82-4.88 1.52a.07.07 0 0 0-.03.03C.53 9.05-.32 13.6.1 18.1a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 0 1 .08.01l.37.3a.08.08 0 0 1 0 .12c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.2-.84-9.72-3.55-13.73a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.95-2.42 2.16-2.42 1.2 0 2.17 1.1 2.15 2.42 0 1.33-.95 2.42-2.15 2.42Z" />
+    </svg>
   );
 }
 
@@ -184,6 +192,17 @@ export function Header({
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-fd-muted-foreground transition-all duration-200 hover:-translate-y-px hover:text-fd-foreground"
           >
             <GitHubIcon size={17} />
+          </a>
+
+          <a
+            href={DISCORD_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="OpenOxide Discord community"
+            title="Discord"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-fd-muted-foreground transition-all duration-200 hover:-translate-y-px hover:text-[#5865F2]"
+          >
+            <DiscordIcon size={17} />
           </a>
 
           <button

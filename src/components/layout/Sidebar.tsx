@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Filter, X } from 'lucide-react';
-import { DOC_TABS, getAllNavGroups, REPO_URL, SITE_URL } from '../../data/navigation';
+import { DISCORD_URL, DOC_TABS, getAllNavGroups, REPO_URL, SITE_URL } from '../../data/navigation';
 import type { DocNavItem, DocTabId } from '../../types/docs';
 
 interface SidebarProps {
@@ -288,6 +288,15 @@ export function Sidebar({
             className="group inline-flex items-center gap-1 transition-colors hover:text-fd-foreground"
           >
             <span>openoxide.in</span>
+            <ArrowUpRight className="h-3 w-3 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+          </a>
+          <a
+            href={DISCORD_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-1 transition-colors hover:text-[#5865F2]"
+          >
+            <span>Discord</span>
             <ArrowUpRight className="h-3 w-3 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
           </a>
           <a

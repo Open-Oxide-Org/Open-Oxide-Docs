@@ -39,7 +39,9 @@ export function ArchitecturePage() {
         </li>
         <li>
           <strong>Reverb (WebSocket):</strong> Streams live deployment logs, setup streams,
-          metrics, and terminal traffic on <code>REVERB_PORT</code> (default <code>8080</code>).
+          metrics, and notifications. It listens on loopback only (<code>REVERB_SERVER_PORT</code>,
+          default <code>127.0.0.1:8080</code>) and the panel proxies browser WebSockets over{' '}
+          <code>PORT</code>, so port <code>8080</code> is never published.
         </li>
         <li>
           <strong>SQLite WAL Storage:</strong> The only compiled database driver in this build.
@@ -50,8 +52,8 @@ export function ArchitecturePage() {
       <Heading id="host-agent">The openoxide-host Agent</Heading>
       <p>
         <code>openoxide-host</code> (from <code>crates/host_runner</code>) is a static{' '}
-        <code>musl</code> Rust binary &mdash; measured locally at <strong>5.8 MB</strong> for
-        the x86_64 <code>agent</code> profile build &mdash; that runs as a <code>systemd</code>{' '}
+        <code>musl</code> Rust binary &mdash; about <strong>5.8 MB</strong> for an
+        x86_64 <code>agent</code> profile build (varies with toolchain and target) &mdash; that runs as a <code>systemd</code>{' '}
         service on each managed server. It serves <code>openoxide.agent.v1.AgentService</code>.
       </p>
 
@@ -65,6 +67,14 @@ export function ArchitecturePage() {
           [
             <code>PushModule / RollbackModule / ModuleSync</code>,
             'SHA-256 verified, compiled, and smoke-tested before an atomic swap; keeps previous guest as .wasm.prev. In-flight calls finish on old code.',
+          ],
+          [
+            <code>GetAgentInfo / GetServerMetrics / StreamServerMetrics</code>,
+            'Agent version and capabilities, plus one-shot or streamed host CPU, memory and disk metrics.',
+          ],
+          [
+            <code>GetContainerStates / WatchContainerStates</code>,
+            'Snapshot or live stream of container status for the topology canvas and service pages.',
           ],
           [
             <code>Shell</code>,
@@ -115,7 +125,7 @@ export function ArchitecturePage() {
           [
             'mTLS gRPC (dial-out tunnel)',
             'Host → Panel :7443',
-            'NAT’d hosts or Vagrant VMs behind firewalls. Authenticates with a hello line, then serves gRPC while the panel acts as the HTTP/2 client.',
+            'NAT’d hosts or VMs behind firewalls. The host connects over mTLS, sends the hello line OXIDE-TUNNEL/1 <instance_id> <server_id>.<secret>, waits for OK, then serves gRPC while the panel acts as the HTTP/2 client.',
             <span>
               <code>OPENOXIDE_TUNNEL_URL=panel:port</code>,{' '}
               <code>OPENOXIDE_TUNNEL_TLS=1</code>,{' '}
@@ -131,6 +141,15 @@ export function ArchitecturePage() {
           ],
         ]}
       />
+
+      <p>
+        Panel-side transport settings (<code>OPENOXIDE_TUNNEL_LISTEN</code>,{' '}
+        <code>OPENOXIDE_TUNNEL_PUBLIC</code>, <code>OPENOXIDE_AGENT_MTLS</code>,{' '}
+        <code>OPENOXIDE_AGENT_STALE_SECONDS</code> &hellip;) are listed in the{' '}
+        <a href="/configuration" className="doc-link">Configuration reference</a>. When a
+        server&rsquo;s transport is <code>Auto</code> and no live host link exists,{' '}
+        <code>ServerExecutor</code> silently falls back to SSH if an SSH key is attached.
+      </p>
 
       <Callout type="warn" title="Strict TLS Configuration">
         A partial TLS variable set on <code>openoxide-host</code> is a <strong>startup error</strong>
@@ -169,9 +188,11 @@ export function ArchitecturePage() {
       </ul>
 
       <p>
-        <strong>Toolbox mode</strong> (off by default) executes allow-listed programs inside a
-        long-lived container (<code>dubeyanand/openoxide-toolbox:latest</code>) via the Docker
-        Engine API so the host only needs Docker. Host <code>~/.ssh</code> and{' '}
+        <strong>Toolbox mode</strong> (off unless <code>OPENOXIDE_TOOLBOX_IMAGE</code> or{' '}
+        <code>OPENOXIDE_TOOLBOX_CONTAINER</code> is set on the host) executes allow-listed programs
+        inside a long-lived container (default image{' '}
+        <code>dubeyanand/openoxide-toolbox:latest</code>, container{' '}
+        <code>openoxide-toolbox</code>) via the Docker Engine API so the host only needs Docker. Host <code>~/.ssh</code> and{' '}
         <code>~/.docker/config.json</code> are never mounted into the toolbox container.
       </p>
 

@@ -7,7 +7,7 @@ import { SearchModal } from './components/layout/SearchModal';
 import { Sidebar } from './components/layout/Sidebar';
 import { TableOfContents } from './components/layout/TableOfContents';
 import { TabsProvider } from './contexts/TabsContext';
-import { DOC_TABS, findPageByPath, getNeighbors, REPO_URL } from './data/navigation';
+import { DOC_TABS, DOCS_URL, findPageByPath, getNeighbors, REPO_URL } from './data/navigation';
 import { WelcomePage } from './pages/WelcomePage';
 import { ArchitecturePage } from './pages/ArchitecturePage';
 import { InstallationPage } from './pages/InstallationPage';
@@ -18,6 +18,8 @@ import { StacksDatabasesPage } from './pages/StacksDatabasesPage';
 import { TopologyOperationsPage } from './pages/TopologyOperationsPage';
 import { IntegrationsPage } from './pages/IntegrationsPage';
 import { UpdatesSecurityApiPage } from './pages/UpdatesSecurityApiPage';
+import { ConfigurationPage } from './pages/ConfigurationPage';
+import { TroubleshootingPage } from './pages/TroubleshootingPage';
 import type { DocTabId } from './types/docs';
 
 function renderPage(id: string, onNavigate: (path: string) => void) {
@@ -42,6 +44,10 @@ function renderPage(id: string, onNavigate: (path: string) => void) {
       return <IntegrationsPage />;
     case 'reference':
       return <UpdatesSecurityApiPage />;
+    case 'configuration':
+      return <ConfigurationPage />;
+    case 'troubleshooting':
+      return <TroubleshootingPage />;
     default:
       return <WelcomePage onNavigate={onNavigate} />;
   }
@@ -198,7 +204,7 @@ export function App() {
       `> ${activePage.description}`,
       '',
       `Source: ${REPO_URL}`,
-      `URL: https://docs.openoxide.in${activePage.path}`,
+      `URL: ${DOCS_URL}${activePage.path}`,
       '',
       bodyText,
     ].join('\n');
@@ -247,7 +253,7 @@ export function App() {
                 className={`animate-page-enter mx-auto w-full min-w-0 ${
                   isWelcome
                     ? 'max-w-[820px]'
-                    : activePage.id === 'reference'
+                    : activePage.id === 'reference' || activePage.id === 'configuration'
                       ? 'max-w-[980px]'
                       : activePage.id === 'architecture'
                         ? 'max-w-[960px]'

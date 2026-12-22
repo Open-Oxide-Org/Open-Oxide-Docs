@@ -15,7 +15,7 @@ import { ComparisonTable } from '../components/ui/ComparisonTable';
 import { Heading } from '../components/ui/Heading';
 import { SignalPipeline } from '../components/ui/SignalPipeline';
 import { Step, Steps } from '../components/ui/Steps';
-import { DOCS_VERSION, REPO_URL } from '../data/navigation';
+import { DISCORD_URL, DOCS_VERSION, REPO_URL } from '../data/navigation';
 
 interface PageProps {
   onNavigate: (path: string) => void;
@@ -131,6 +131,13 @@ export function WelcomePage({ onNavigate }: PageProps) {
         <code>musl</code> agent (<code>openoxide-host</code>) next to Docker/Swarm and Traefik.
       </p>
 
+      <Callout type="warn" title="Pre-1.0 software">
+        OpenOxide is currently <code>0.x</code> ({DOCS_VERSION}). It is under active development,
+        so test carefully and keep backups before relying on it for critical workloads. The 50 MB
+        idle-RAM and 1 GB minimum-server figures are indicative numbers from the project&rsquo;s
+        benchmark, not guarantees.
+      </Callout>
+
       <Callout type="info" title="Open Source &amp; Self-Hosted">
         OpenOxide is released under the <strong>Apache License 2.0</strong>. Releases are built
         locally and signed offline with Ed25519 keys &mdash; no hosted SaaS dependency required.
@@ -220,7 +227,7 @@ export function WelcomePage({ onNavigate }: PageProps) {
           href="/applications"
           onNavigate={onNavigate}
           icon={<Boxes className="h-4 w-4" />}
-          description="Deploy from 6 source types (including Drop ZIP uploads) with 6 builders and signed Git webhooks."
+          description="Deploy from 6 source types (including Drop archive uploads) with 6 builders and Git webhooks."
         />
         <Card
           title="Databases"
@@ -239,7 +246,8 @@ export function WelcomePage({ onNavigate }: PageProps) {
           account.
         </Step>
         <Step title="Connect &amp; Setup a Server">
-          Add an SSH key in <code>/ssh-keys</code>, register a host in <code>/servers</code>, and
+          The installer already registers the panel machine as the local Host. For others, add an
+          SSH key in <code>/ssh-keys</code>, register a server in <code>/servers</code>, and
           click <strong>Setup Server</strong> to install Docker, the SHA-256 verified{' '}
           <code>openoxide-host</code> agent, and Traefik.
         </Step>
@@ -289,7 +297,11 @@ export function WelcomePage({ onNavigate }: PageProps) {
       <p className="mt-6 text-xs text-fd-muted-foreground">
         Source repository:{' '}
         <a href={REPO_URL} target="_blank" rel="noreferrer" className="doc-link">
-          github.com/Open-Oxide-Org/openoxide
+          github.com/Open-Oxide-Org/OpenOxide
+        </a>
+        {' '}&middot;{' '}
+        <a href={DISCORD_URL} target="_blank" rel="noreferrer" className="doc-link">
+          Discord
         </a>
         {' '}&middot;{' '}
         <a href="/llms.txt" target="_blank" rel="noreferrer" className="doc-link">

@@ -1,5 +1,7 @@
 import {
   Activity,
+  Settings2,
+  LifeBuoy,
   BookOpen,
   Boxes,
   Compass,
@@ -16,7 +18,9 @@ import {
 } from 'lucide-react';
 import type { DocNavGroup, DocNavItem, DocTab, DocTabId } from '../types/docs';
 
-export const REPO_URL = 'https://github.com/Open-Oxide-Org/openoxide';
+export const REPO_URL = 'https://github.com/Open-Oxide-Org/OpenOxide';
+export const DISCORD_URL = 'https://discord.gg/33h8jPuuS';
+export const DOCS_URL = 'https://docs.openoxide.in';
 export const SITE_URL = 'https://openoxide.in';
 export const DOCS_VERSION = 'v0.1.20';
 
@@ -45,7 +49,7 @@ export const DOC_TABS: DocTab[] = [
   {
     id: 'reference',
     label: 'Reference',
-    description: 'Self-updates, mTLS security, and REST API',
+    description: 'Self-updates, mTLS security, REST API, configuration, and help',
     defaultPath: '/reference',
     icon: ShieldCheck,
   },
@@ -153,8 +157,11 @@ export const DOC_PAGES: DocNavItem[] = [
       { id: 'prerequisites', title: 'Prerequisites', depth: 2 },
       { id: 'install-methods', title: 'Choose an Install Method', depth: 2 },
       { id: 'first-run', title: 'First-Run Setup', depth: 2 },
+      { id: 'local-host', title: 'Local Host', depth: 2 },
       { id: 'env-configuration', title: 'Environment Variables (.env)', depth: 2 },
       { id: 'persistence', title: 'Data Persistence & Lifecycle', depth: 2 },
+      { id: 'upgrade', title: 'Upgrading', depth: 2 },
+      { id: 'uninstall', title: 'Uninstalling', depth: 2 },
       { id: 'troubleshooting', title: 'Common Questions', depth: 2 },
     ],
   },
@@ -218,7 +225,8 @@ export const DOC_PAGES: DocNavItem[] = [
       { id: 'hierarchy', title: 'Resource Hierarchy', depth: 2 },
       { id: 'creating-projects', title: 'Creating Projects & Environments', depth: 2 },
       { id: 'env-variables', title: 'Per-Environment Variables', depth: 2 },
-      { id: 'organization', title: 'Workspaces, Tags & Bulk Actions', depth: 2 },
+      { id: 'workspaces', title: 'Workspaces & Teams', depth: 2 },
+      { id: 'organization', title: 'Tags & Bulk Actions', depth: 2 },
     ],
   },
   {
@@ -301,7 +309,7 @@ export const DOC_PAGES: DocNavItem[] = [
     tab: 'operations',
     category: 'Day-2 Ops',
     description:
-      'Operate stacks visually on the live @xyflow/react topology canvas, edit Traefik configs in /infra, issue TLS certificates, run S3 backups, and schedule jobs.',
+      'Operate stacks visually on the live @xyflow/react topology canvas, edit Traefik configs in /infra, manage domains and TLS, run S3 and panel backups, and schedule jobs.',
     icon: Activity,
     keywords: [
       'topology',
@@ -327,8 +335,10 @@ export const DOC_PAGES: DocNavItem[] = [
     headings: [
       { id: 'topology-canvas', title: 'Live Topology Canvas', depth: 2 },
       { id: 'traefik-infra', title: 'Traefik /infra File Editor', depth: 2 },
-      { id: 'tls-certificates', title: 'TLS Certificates', depth: 2 },
+      { id: 'domains-tls', title: 'Domains, Routing & HTTPS', depth: 2 },
+      { id: 'tls-certificates', title: 'Custom & Self-Signed Certificates', depth: 2 },
       { id: 's3-backups', title: 'S3-Compatible Backups', depth: 2 },
+      { id: 'panel-backup', title: 'Panel Backup', depth: 2 },
       { id: 'schedules', title: 'Scoped Schedules', depth: 2 },
       { id: 'analytics-audit', title: 'Analytics & Audit Log', depth: 2 },
     ],
@@ -340,7 +350,7 @@ export const DOC_PAGES: DocNavItem[] = [
     tab: 'operations',
     category: 'Day-2 Ops',
     description:
-      'Connect 7 DNS providers, Vault secret providers, container registries, Git OAuth providers, and 12 notification channels.',
+      'Connect 7 DNS providers, 8 Vault secret providers, container registries, Git OAuth providers, and 12 notification channels.',
     icon: Plug,
     keywords: [
       'dns',
@@ -371,7 +381,7 @@ export const DOC_PAGES: DocNavItem[] = [
     ],
     headings: [
       { id: 'dns-providers', title: 'DNS Providers (7 Supported)', depth: 2 },
-      { id: 'vault-secrets', title: 'Vault Secret Providers', depth: 2 },
+      { id: 'vault-secrets', title: 'Vault Secret Providers (8 Types)', depth: 2 },
       { id: 'registries', title: 'Container Registries & Git Providers', depth: 2 },
       { id: 'notifications', title: 'Notification Channels (12 Supported)', depth: 2 },
     ],
@@ -385,7 +395,7 @@ export const DOC_PAGES: DocNavItem[] = [
     tab: 'reference',
     category: 'Security & API',
     description:
-      'Ed25519-signed self-updates, mTLS CA & exec allow-list security model, and the /api/v1 bearer-token REST API reference.',
+      'Ed25519-signed self-updates, mTLS CA & exec allow-list security model, CLI commands, and the /api/v1 bearer-token REST API reference.',
     icon: Layers,
     keywords: [
       'ed25519',
@@ -417,7 +427,43 @@ export const DOC_PAGES: DocNavItem[] = [
       { id: 'security-model', title: 'Security Model & mTLS CA', depth: 2 },
       { id: 'api-auth', title: 'REST API Authentication', depth: 2 },
       { id: 'api-endpoints', title: '/api/v1 Endpoints', depth: 2 },
+      { id: 'cli-commands', title: 'CLI Commands', depth: 2 },
       { id: 'cli-checks', title: 'CLI & Maintainer Checks', depth: 2 },
+    ],
+  },
+  {
+    id: 'configuration',
+    title: 'Configuration Reference',
+    path: '/configuration',
+    tab: 'reference',
+    category: 'Security & API',
+    description:
+      'Every panel and host-agent environment variable with defaults: URLs, ports, tunnel, mTLS, retention, timeouts and the updater.',
+    icon: Settings2,
+    keywords: ['env', 'environment variables', '.env', 'app_url', 'port', 'tunnel_port', 'reverb', 'retention', 'timeout', 'agent.env', 'sqlite', 'openoxide_agent_allow_shell'],
+    headings: [
+      { id: 'core-panel', title: 'Core Panel', depth: 2 },
+      { id: 'realtime-mail', title: 'Realtime & Mail', depth: 2 },
+      { id: 'agent-tunnel', title: 'Agent & Tunnel (panel side)', depth: 2 },
+      { id: 'agent-env', title: 'Host Agent Variables', depth: 2 },
+      { id: 'retention-timeouts', title: 'Retention & Timeouts', depth: 2 },
+      { id: 'updates-config', title: 'Updater', depth: 2 },
+    ],
+  },
+  {
+    id: 'troubleshooting',
+    title: 'Troubleshooting & FAQ',
+    path: '/troubleshooting',
+    tab: 'reference',
+    category: 'Help',
+    description:
+      'Health checks, logs, agent connectivity, certificates, updater problems, password reset and frequently asked questions.',
+    icon: LifeBuoy,
+    keywords: ['troubleshooting', 'faq', 'logs', '/up', 'health', 'disconnected', 'password reset', 'discord', 'help', 'letsencrypt'],
+    headings: [
+      { id: 'health-logs', title: 'Health & Logs', depth: 2 },
+      { id: 'agent-issues', title: 'Agent Shows Disconnected', depth: 2 },
+      { id: 'faq', title: 'Frequently Asked Questions', depth: 2 },
     ],
   },
 ];

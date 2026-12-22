@@ -15,7 +15,7 @@ export function ProjectsPage() {
       <ComparisonTable
         headers={['Level', 'Route', 'Responsibility']}
         rows={[
-          ['Workspace', 'Active session scope', 'Isolates projects, servers, integrations, and API token visibility.'],
+          ['Workspace', 'Active workspace (switcher)', 'Isolates projects, servers, integrations and API access. Every user gets a personal workspace; names are unique per workspace.'],
           ['Project', <code>/projects</code>, 'Groups related apps, stacks, databases, and templates under one product.'],
           [
             'Environment',
@@ -63,8 +63,9 @@ export function ProjectsPage() {
           <a href="/integrations#vault-secrets" className="doc-link">
             Vault provider
           </a>{' '}
-          to reference external secrets instead of duplicating sensitive plaintext across
-          services.
+          and write <code>$&#123;&#123;vault.&lt;provider&gt;.&lt;secret&gt;&#125;&#125;</code> as a
+          value; it is resolved from the secret store at deploy time instead of duplicating
+          plaintext across services.
         </li>
         <li>
           <strong>Secret redaction:</strong> Credentials used during Git clone or registry sign-in
@@ -78,19 +79,43 @@ export function ProjectsPage() {
         ports, volume/bind/file mounts, domains, redirects, backups, and schedules.
       </Callout>
 
-      <Heading id="organization">Workspaces, Tags &amp; Bulk Actions</Heading>
+      <Heading id="organization">Tags &amp; Bulk Actions</Heading>
       <ul>
         <li>
-          <strong>Tags (<code>/tags</code>):</strong> Label services and infrastructure resources
-          for fast filtering across large deployments.
+          <strong>Tags (<code>/tags</code>):</strong> Label projects for fast filtering across
+          large deployments.
         </li>
         <li>
           <strong>Bulk Actions:</strong> Select multiple services to trigger{' '}
-          <code>deploy</code>, <code>restart</code>, or <code>stop</code> in a single action.
+          <code>deploy</code>, <code>restart</code>, or <code>stop</code> in a single action
+          (<code>POST /service-bulk-actions</code>) or delete several at once; services that
+          cannot take the action right now are skipped and counted in the result message.
+        </li>
+      </ul>
+
+      <Heading id="workspaces">Workspaces &amp; Teams</Heading>
+      <p>
+        Workspaces scope what a user sees: projects, servers, SSH keys, certificates, DNS, vault,
+        registry, notification and other integration records, plus the active workspace used by
+        API tokens. A <strong>personal</strong> workspace is created for every user and cannot be
+        deleted.
+      </p>
+      <ComparisonTable
+        headers={['Role', 'Can do']}
+        rows={[
+          ['Member', 'Use the workspace resources.'],
+          ['Admin', 'Everything a member can, plus manage the workspace, its members and invitations.'],
+          ['Owner', 'Everything an admin can, plus delete the workspace (only when it is empty and not personal).'],
+        ]}
+      />
+      <ul>
+        <li>
+          Invite people with <code>POST /workspace-invitations</code>; invitees accept at{' '}
+          <code>/invitations/&#123;token&#125;</code>. Pending invitations can be revoked.
         </li>
         <li>
-          <strong>Cloning &amp; Moving:</strong> Duplicate configurations quickly when promoting
-          or cloning environments between staging and production.
+          Switch workspaces from the sidebar (<code>PUT /active-workspace</code>), star favourites
+          and set a workspace photo.
         </li>
       </ul>
     </div>

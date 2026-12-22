@@ -25,9 +25,10 @@ export function ServersPage() {
           encrypted in SQLite and referenced per server or Git repository.
         </li>
         <li>
-          <strong>Test connectivity:</strong> Use <code>/servers/test</code> (or{' '}
-          <code>/servers/&#123;server&#125;/test</code>) to verify SSH authentication before
-          running setup.
+          <strong>Test connectivity:</strong> Use <strong>Test connection</strong> in the server
+          form (<code>POST /servers/test</code> for unsaved credentials, or{' '}
+          <code>POST /servers/&#123;server&#125;/test</code> for a saved server) to verify SSH
+          authentication before running setup.
         </li>
       </ul>
 
@@ -59,6 +60,24 @@ export function ServersPage() {
         </Step>
       </Steps>
 
+      <ComparisonTable
+        headers={['On the managed server', 'What lives there']}
+        rows={[
+          [<code>/usr/local/bin/openoxide-host</code>, 'The static musl agent binary (the previous version is kept as *.prev).'],
+          [<code>/etc/systemd/system/openoxide-host.service</code>, 'systemd unit: runs as root, Restart=always, reads /etc/openoxide/agent.env.'],
+          [<code>/etc/openoxide/agent.env</code>, 'Host token (OPENOXIDE_TOKEN), gRPC listen address (default 127.0.0.1:50051), tunnel URL, mTLS paths and OPENOXIDE_ALLOW_SHELL.'],
+          [<code>/etc/openoxide/certs/</code>, 'CA-signed host certificate material for mTLS.'],
+        ]}
+      />
+
+      <Callout type="info" title="Setup limits">
+        Setup runs in two timed phases: the SSH phase (packages, Docker,{' '}
+        <code>SSH_SETUP_TIMEOUT_SECS</code>, default <code>240</code>) and the agent install (
+        <code>AGENT_INSTALL_TIMEOUT_SECS</code>, default <code>300</code>). Setup requests are
+        rate-limited to 10 per minute. Follow progress live with the setup stream or check{' '}
+        <code>journalctl -u openoxide-host -n 100</code> on the server.
+      </Callout>
+
       <Heading id="agent-upgrades">Upgrades &amp; Automatic Rollback</Heading>
       <p>
         You can trigger agent upgrades from the server detail view (
@@ -80,7 +99,7 @@ export function ServersPage() {
         lang="bash"
         title="Manual agent rollback"
         prompt="$"
-        code={`laravel agent:rollback <server>`}
+        code={`openoxide-laravel agent:rollback <server-id>`}
       />
 
       <Callout type="info" title="Building &amp; publishing custom host binaries">
@@ -106,7 +125,7 @@ scripts/release-host.sh [x86_64] [aarch64] [--rollout]`}
         lang="bash"
         title="Rotate a host agent token"
         prompt="$"
-        code={`laravel agent:token <server>`}
+        code={`openoxide-laravel agent:token <server-id>`}
       />
 
       <Heading id="browser-terminal">Browser Terminal &amp; Shell Policy</Heading>
@@ -120,8 +139,12 @@ scripts/release-host.sh [x86_64] [aarch64] [--rollout]`}
       <Callout type="warn" title="Root Privilege Notice">
         The <code>openoxide-host</code> systemd service runs as <code>root</code>, meaning both
         the host token and the browser terminal provide root access on the managed server. The
-        browser terminal is enabled by default; set{' '}
-        <code>OPENOXIDE_AGENT_ALLOW_SHELL=false</code> on the agent to disable it completely.
+        browser terminal is enabled by default. To disable it, set{' '}
+        <code>OPENOXIDE_AGENT_ALLOW_SHELL=false</code> in the <strong>panel</strong>&rsquo;s{' '}
+        <code>.env</code>: the panel writes <code>OPENOXIDE_ALLOW_SHELL=1</code> into a
+        host&rsquo;s <code>agent.env</code> during setup only when the setting is on, and the
+        agent itself defaults to no shell. Re-run <strong>Setup Server</strong> on existing
+        servers so their <code>agent.env</code> is rewritten.
       </Callout>
 
       <Heading id="swarm-clusters">Docker Swarm Clusters</Heading>
@@ -144,9 +167,11 @@ scripts/release-host.sh [x86_64] [aarch64] [--rollout]`}
 
       <Accordions>
         <Accordion title="What happens if a managed server is behind NAT with no open inbound ports?">
-          Configure dial-out tunnel mode so <code>openoxide-host</code> opens an outbound mTLS
-          connection to the panel’s <code>TUNNEL_PORT</code> (default <code>7443</code>). The
-          panel acts as the HTTP/2 gRPC client over that reverse tunnel.
+          Setup configures the dial-out tunnel automatically: <code>openoxide-host</code> opens an
+          outbound mTLS connection to the panel’s <code>TUNNEL_PORT</code> (default{' '}
+          <code>7443</code>), advertised via <code>OPENOXIDE_TUNNEL_PUBLIC</code> (or derived from{' '}
+          <code>OPENOXIDE_PUBLIC_URL</code>). The panel acts as the HTTP/2 gRPC client over that
+          reverse tunnel, so the managed server needs no inbound port besides SSH for bootstrap.
         </Accordion>
         <Accordion title="Can I view live containers and run ad-hoc agent commands?">
           Yes. The panel exposes <code>/servers/&#123;server&#125;/containers</code> for container

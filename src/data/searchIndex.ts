@@ -35,7 +35,7 @@ const HEADING_SNIPPETS: Record<string, string> = {
   'first-run':
     'Open http://<your-ip>:8000 and register the first admin account. Migrations run automatically on every start.',
   'env-configuration':
-    'PORT, APP_URL, REVERB_PORT, TUNNEL_PORT, OPENOXIDE_PUBLIC_URL, REVERB_APP_KEY, and REVERB_APP_SECRET.',
+    'PORT, APP_URL, TUNNEL_PORT, OPENOXIDE_PUBLIC_URL, REVERB_* and install.sh variables like OPENOXIDE_DOMAIN.',
   'persistence':
     'SQLite database, storage/, and agent-ca/ live in openoxide-storage (Swarm) or openoxide_storage (Compose).',
   'troubleshooting':
@@ -101,7 +101,7 @@ const HEADING_SNIPPETS: Record<string, string> = {
   'dns-providers':
     '7 DNS providers: Cloudflare, Route 53, OVH, Porkbun, Hostinger, Infomaniak, and Spaceship.',
   'vault-secrets':
-    'Connect Vault providers under /vault-providers to reference secrets without duplicating plaintext.',
+    '8 provider types (HashiCorp/OpenBao-compatible, Doppler, Infisical, AWS, SSM, Azure, Scaleway, Phase) referenced as ${{vault.<provider>.<secret>}}.',
   'registries':
     'Configure private container registries (/registries) and OAuth Git providers (/git-providers).',
   'notifications':
@@ -116,9 +116,25 @@ const HEADING_SNIPPETS: Record<string, string> = {
   'api-auth':
     'Authenticate /api/v1 requests with Bearer API tokens via ApiGuard. Version endpoints return Laravel for Rust version.',
   'api-endpoints':
-    'All 9 endpoints across /api/version, /api/v1/version, /api/v1/deployments, /api/v1/services/{service}/deployments, /deploy, /cancel, and /api/v1/schedules/{schedule}.',
+    '2 public version endpoints and 7 Bearer endpoints: deployments list/get/cancel, queue a deployment, and schedule get/run.',
   'cli-checks':
     'Cargo, TypeScript, frontend check, build, and route:list commands for contributors and maintainers.',
+  'local-host': 'The installer sets up the machine itself as a managed Host with an ed25519 SSH key (skip with OPENOXIDE_LOCAL_HOST=0).',
+  'upgrade': 'Upgrade via the dashboard Update Now button, re-running install.sh, or docker compose pull.',
+  'uninstall': 'Remove Compose, Swarm or systemd installs and the openoxide-host agent.',
+  'workspaces': 'Personal workspaces, member/admin/owner roles, invitations and the active workspace.',
+  'domains-tls': 'Per-domain certificate type (letsencrypt, custom, none), Traefik HTTP-01 ACME, HTTPS redirect, sslip.io hostnames.',
+  'panel-backup': 'Scheduled S3 backup of the panel SQLite database and storage, optionally including APP_KEY.',
+  'cli-commands': 'openoxide-laravel commands: user:reset-password, agent:token, agent:rollback, serve:all, migrate.',
+  'core-panel': 'APP_URL, APP_KEY, PORT, DATABASE_URL, session/cache/queue drivers, logs and proxies.',
+  'realtime-mail': 'Reverb public and loopback server settings, mail defaults.',
+  'agent-tunnel': 'Tunnel listener/public address, mTLS, agent CA, shell policy and heartbeat timings.',
+  'agent-env': 'Variables in /etc/openoxide/agent.env on managed servers.',
+  'retention-timeouts': 'Retention days for metrics, audit logs, deployments and analytics; deploy and setup timeouts.',
+  'updates-config': 'OPENOXIDE_UPDATE_MODE, FEED, PUBLIC_KEY, DIR and SERVICE.',
+  'health-logs': 'curl /up and per-install-mode log commands.',
+  'agent-issues': 'systemctl and journalctl checks, tunnel reachability, token rotation and rollback.',
+  'faq': 'Production readiness, database, password reset, HTTP 400, Let\'s Encrypt, terminal and help links.',
 };
 
 export const SEARCH_ENTRIES: SearchEntry[] = DOC_PAGES.flatMap((page) => {
