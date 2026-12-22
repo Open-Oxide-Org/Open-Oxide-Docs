@@ -7,7 +7,7 @@ import { SearchModal } from './components/layout/SearchModal';
 import { Sidebar } from './components/layout/Sidebar';
 import { TableOfContents } from './components/layout/TableOfContents';
 import { TabsProvider } from './contexts/TabsContext';
-import { DOC_TABS, DOCS_URL, findPageByPath, getNeighbors, REPO_URL } from './data/navigation';
+import { DISCORD_URL, DOC_TABS, DOCS_URL, DOCS_VERSION, findPageByPath, getNeighbors, REPO_URL, SITE_URL } from './data/navigation';
 import { WelcomePage } from './pages/WelcomePage';
 import { ArchitecturePage } from './pages/ArchitecturePage';
 import { InstallationPage } from './pages/InstallationPage';
@@ -335,6 +335,15 @@ export function App() {
 
                 {/* Prev / Next Navigation */}
                 <Pagination prev={prev} next={next} onNavigate={handleNavigate} />
+
+                <footer className="mt-10 flex flex-col gap-3 border-t border-fd-border pt-5 text-[12px] text-fd-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+                  <span className="font-mono">OpenOxide {DOCS_VERSION} · Apache-2.0</span>
+                  <span className="flex items-center gap-4">
+                    <a href={SITE_URL} target="_blank" rel="noreferrer" className="transition-colors hover:text-fd-foreground">openoxide.in</a>
+                    <a href={REPO_URL} target="_blank" rel="noreferrer" className="transition-colors hover:text-fd-foreground">GitHub</a>
+                    <a href={DISCORD_URL} target="_blank" rel="noreferrer" className="transition-colors hover:text-[#5865F2]">Discord</a>
+                  </span>
+                </footer>
               </article>
             </main>
 

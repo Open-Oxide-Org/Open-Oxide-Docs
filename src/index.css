@@ -1246,7 +1246,7 @@
   padding: 0.12em 0.36em;
   border-radius: 0.3rem;
   background-color: rgba(9, 9, 11, 0.045);
-  border: 0;
+  border: 1px solid var(--fd-border);
   color: var(--fd-foreground);
   overflow-wrap: break-word;
   word-break: break-word;
@@ -1279,7 +1279,8 @@
 }
 
 .docs-prose p {
-  line-height: 1.72;
+  max-width: 72ch;
+  line-height: 1.75;
   color: var(--fd-muted-foreground);
   margin-top: 0.78rem;
   margin-bottom: 0.78rem;

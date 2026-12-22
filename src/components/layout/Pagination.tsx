@@ -11,7 +11,7 @@ export function Pagination({ prev, next, onNavigate }: PaginationProps) {
   return (
     <nav
       aria-label="Page navigation"
-      className="mt-14 grid grid-cols-1 gap-6 border-t border-fd-border pt-6 sm:grid-cols-2"
+      className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-2"
     >
       {prev ? (
         <a
@@ -20,7 +20,7 @@ export function Pagination({ prev, next, onNavigate }: PaginationProps) {
             e.preventDefault();
             onNavigate(prev.path);
           }}
-          className="group flex flex-col gap-1 text-left transition-colors duration-150"
+          className="group flex flex-col gap-1 rounded-xl border border-fd-border bg-fd-card/40 p-4 text-left transition-all duration-200 hover:-translate-y-px hover:border-[#f97316]/40 hover:bg-[#f97316]/[0.03]"
         >
           <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-fd-muted-foreground transition-colors group-hover:text-fd-foreground">
             <ArrowLeft className="h-3 w-3 transition-transform duration-200 group-hover:-translate-x-1 group-hover:text-[#f97316] dark:group-hover:text-[#fb923c]" />
@@ -44,7 +44,7 @@ export function Pagination({ prev, next, onNavigate }: PaginationProps) {
             e.preventDefault();
             onNavigate(next.path);
           }}
-          className="group flex flex-col items-start gap-1 text-left transition-colors duration-150 sm:items-end sm:text-right"
+          className="group flex flex-col items-start gap-1 rounded-xl border border-fd-border bg-fd-card/40 p-4 text-left transition-all duration-200 hover:-translate-y-px hover:border-[#f97316]/40 hover:bg-[#f97316]/[0.03] sm:items-end sm:text-right"
         >
           <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-fd-muted-foreground transition-colors group-hover:text-fd-foreground">
             <span>Next</span>

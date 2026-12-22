@@ -218,26 +218,26 @@ export function CodeBlock({
 
   return (
     <div className="group/code my-5 min-w-0 max-w-full overflow-hidden rounded-[10px] border border-fd-border bg-fd-code-bg/80 transition-colors duration-200 hover:border-fd-border-2 dark:bg-white/[0.015]">
-      <div className="flex items-center justify-between gap-2 border-b border-fd-border px-3 py-2 sm:px-3.5">
+      <div className="flex items-center justify-between gap-2 border-b border-fd-border bg-black/[0.02] px-3 py-2 dark:bg-white/[0.025] sm:px-3.5">
         <div className="flex min-w-0 items-center gap-2 text-xs text-fd-muted-foreground">
           <Terminal className="h-3.5 w-3.5 shrink-0 text-[#f97316]/75 transition-colors group-hover/code:text-[#fb923c]" />
-          <span className="truncate font-mono text-[11.5px] font-medium text-fd-foreground/85">
-            {title ?? lang}
-          </span>
           {title && (
-            <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-fd-muted-foreground/75">
-              {lang}
+            <span className="truncate font-mono text-[11.5px] font-medium text-fd-foreground/85">
+              {title}
             </span>
           )}
+          <span className="rounded-full border border-fd-border px-1.5 py-px font-mono text-[9.5px] font-medium uppercase tracking-[0.07em] text-fd-muted-foreground">
+            {lang}
+          </span>
         </div>
         <button
           type="button"
           onClick={handleCopy}
           aria-label="Copy code"
-          className={`inline-flex cursor-pointer items-center gap-1.5 px-1 py-0.5 text-xs font-medium transition-colors duration-150 ${
+          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs font-medium transition-all duration-150 active:scale-95 ${
             copied
-              ? 'text-[#c2410c] dark:text-[#fb923c]'
-              : 'text-fd-muted-foreground hover:text-fd-foreground'
+              ? 'border-[#f97316]/40 bg-[#f97316]/[0.07] text-[#c2410c] dark:text-[#fb923c]'
+              : 'border-transparent text-fd-muted-foreground hover:border-fd-border hover:text-fd-foreground'
           }`}
         >
           <span className="relative flex h-3.5 w-3.5 items-center justify-center">

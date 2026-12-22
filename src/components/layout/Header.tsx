@@ -75,8 +75,8 @@ export function Header({
     <header
       className={`sticky top-0 z-40 h-16 transition-[background-color,backdrop-filter,border-color] duration-250 ${
         scrolled
-          ? 'border-b border-fd-border/70 bg-white/75 backdrop-blur-xl dark:bg-[#0a0a0b]/72'
-          : 'border-b border-transparent bg-transparent'
+          ? 'border-b border-fd-border/70 bg-white/75 backdrop-blur-xl backdrop-saturate-150 shadow-[0_1px_0_rgba(255,255,255,0.02)] dark:bg-[#0a0a0b]/72'
+          : 'border-b border-fd-border/40 bg-transparent'
       }`}
     >
       <div className="mx-auto flex h-full max-w-[1600px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4 lg:px-6">
@@ -168,7 +168,7 @@ export function Header({
               <Search className="h-3.5 w-3.5 shrink-0 transition-colors group-hover:text-[#fb923c]" />
               <span className="hidden truncate sm:inline">Search…</span>
             </span>
-            <kbd className="hidden shrink-0 font-mono text-[10px] font-medium text-fd-muted-foreground/80 sm:inline-flex md:hidden lg:inline-flex">
+            <kbd className="hidden shrink-0 rounded border border-fd-border bg-black/[0.03] px-1.5 py-px font-mono text-[10px] font-medium text-fd-muted-foreground/80 dark:bg-white/[0.04] sm:inline-flex md:hidden lg:inline-flex">
               &#8984;K
             </kbd>
           </button>
