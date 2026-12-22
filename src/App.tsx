@@ -257,7 +257,7 @@ export function App() {
                       ? 'max-w-[980px]'
                       : activePage.id === 'architecture'
                         ? 'max-w-[960px]'
-                        : 'max-w-[780px]'
+                        : 'max-w-[820px]'
                 }`}
               >
                 {/* Per-page Action Bar & Header (hidden on Welcome hero) */}
@@ -317,11 +317,14 @@ export function App() {
                       </div>
                     </div>
 
-                    <header className="mb-8 border-b border-fd-border pb-6">
-                      <h1 className="text-[clamp(1.65rem,4.5vw,2.2rem)] font-semibold leading-[1.12] tracking-[-0.032em] text-fd-foreground break-words">
+                    <header className="mb-10 border-b border-fd-border pb-8">
+                      <p className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#c2410c] dark:text-[#fb923c]">
+                        {activePage.category}
+                      </p>
+                      <h1 className="text-[clamp(1.85rem,5vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.035em] text-fd-foreground break-words">
                         {activePage.title}
                       </h1>
-                      <p className="mt-2.5 max-w-[66ch] text-[14.5px] leading-relaxed text-fd-muted-foreground sm:text-[15.5px]">
+                      <p className="mt-3.5 max-w-[62ch] text-[15.5px] leading-relaxed text-fd-muted-foreground sm:text-[17px]">
                         {activePage.description}
                       </p>
                     </header>

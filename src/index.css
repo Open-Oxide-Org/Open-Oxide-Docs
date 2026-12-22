@@ -1228,15 +1228,15 @@
    ========================================================= */
 
 .docs-prose {
-  font-size: 0.94rem;
-  line-height: 1.72;
+  font-size: 0.97rem;
+  line-height: 1.75;
   min-width: 0;
   overflow-wrap: break-word;
 }
 
 @media (min-width: 640px) {
   .docs-prose {
-    font-size: 0.96rem;
+    font-size: 1rem;
   }
 }
 
@@ -1257,33 +1257,33 @@
 }
 
 .docs-prose h2 {
-  font-size: 1.38rem;
+  font-size: 1.5rem;
   font-weight: 600;
-  letter-spacing: -0.028em;
-  line-height: 1.28;
-  margin-top: 2.65rem;
-  margin-bottom: 0.85rem;
-  padding-bottom: 0.5rem;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  margin-top: 3.4rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
   border-bottom: 1px solid var(--fd-border);
   scroll-margin-top: 5.5rem;
 }
 
 .docs-prose h3 {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 600;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.02em;
   line-height: 1.35;
-  margin-top: 1.85rem;
+  margin-top: 2.2rem;
   margin-bottom: 0.65rem;
   scroll-margin-top: 5.5rem;
 }
 
 .docs-prose p {
-  max-width: 72ch;
-  line-height: 1.75;
+  max-width: 70ch;
+  line-height: 1.78;
   color: var(--fd-muted-foreground);
-  margin-top: 0.78rem;
-  margin-bottom: 0.78rem;
+  margin-top: 0.9rem;
+  margin-bottom: 0.9rem;
 }
 
 .docs-prose p strong,
@@ -1309,9 +1309,9 @@
 }
 
 .docs-prose li {
-  margin-top: 0.4rem;
-  margin-bottom: 0.4rem;
-  line-height: 1.68;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.7;
 }
 
 .docs-prose li::marker {
