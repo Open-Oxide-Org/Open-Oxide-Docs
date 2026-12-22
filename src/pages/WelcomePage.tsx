@@ -12,6 +12,7 @@ import { Callout } from '../components/ui/Callout';
 import { Card, Cards } from '../components/ui/Cards';
 import { CopyCommand } from '../components/ui/CodeBlock';
 import { ComparisonTable } from '../components/ui/ComparisonTable';
+import { Glossary, Divider, PathCard, PathCards } from '../components/ui/Guide';
 import { Heading } from '../components/ui/Heading';
 import { SignalPipeline } from '../components/ui/SignalPipeline';
 import { Step, Steps } from '../components/ui/Steps';
@@ -45,8 +46,8 @@ export function WelcomePage({ onNavigate }: PageProps) {
         </h1>
 
         <p className="mx-auto !mt-5 !mb-7 max-w-[54ch] text-[15px] leading-relaxed text-fd-muted-foreground sm:text-[16.5px]">
-          Self-hosted PaaS written in Rust with mTLS gRPC host agents, Traefik routing,
-          live topology canvas, and Ed25519-signed self-updates.
+          Put your apps and databases online on servers you own, and manage them all from one
+          simple web dashboard.
         </p>
 
         <div className="flex w-full min-w-0 flex-col items-center gap-4">
@@ -61,19 +62,150 @@ export function WelcomePage({ onNavigate }: PageProps) {
               onClick={() => onNavigate('/installation')}
               className="group inline-flex cursor-pointer items-center gap-2 rounded-[10px] bg-gradient-to-br from-[#f97316] to-[#fb923c] px-5 py-2.5 text-sm font-semibold text-[#1a0d03] shadow-[0_8px_28px_-8px_rgba(249,115,22,0.58)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-8px_rgba(249,115,22,0.75)] active:translate-y-0 active:scale-[0.98]"
             >
-              <span>Quick Start</span>
+              <span>Install OpenOxide</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('/architecture')}
+              onClick={() => document.getElementById('choose-your-path')?.scrollIntoView({ behavior: 'smooth' })}
               className="inline-flex cursor-pointer items-center gap-2 rounded-[10px] border border-fd-border-2 bg-transparent px-5 py-2.5 text-sm font-medium text-fd-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-[#fb923c]/65 active:translate-y-0 active:scale-[0.98]"
             >
-              <span>Architecture</span>
+              <span>Which path is for me?</span>
             </button>
           </div>
         </div>
       </section>
+
+      <Heading id="what-is-openoxide">What is OpenOxide?</Heading>
+      <p>
+        <strong>OpenOxide</strong> is a control panel for running your own apps on the internet.
+        Instead of typing server commands by hand, you click through a web dashboard: connect a
+        computer you control, point OpenOxide at your code, and it builds and starts your app.
+        Because you run it on <em>your</em> servers, your data and costs stay in your hands.
+      </p>
+      <p>
+        Technically, it is a self-hosted Platform-as-a-Service (PaaS), similar in spirit to Heroku
+        or Vercel, but running on machines you own.
+      </p>
+
+      <Glossary
+        title="Four words worth knowing"
+        terms={[
+          { term: 'Self-hosted', meaning: 'You install and run it yourself on your own machine. There is no OpenOxide cloud account to sign up for.' },
+          { term: 'Server', meaning: 'A Linux computer, in a data centre or at home, where your apps actually run.' },
+          { term: 'Deploy', meaning: 'Take your code, build it, and start it so people can use it.' },
+          { term: 'Panel', meaning: 'The OpenOxide web dashboard you log in to.' },
+        ]}
+      />
+
+      <Callout type="warn" title="Pre-1.0 software">
+        OpenOxide is currently <code>0.x</code> ({DOCS_VERSION}). It is under active development,
+        so test carefully and keep backups before relying on it for critical workloads. The 50 MB
+        idle-RAM and 1 GB minimum-server figures are indicative numbers from the project&rsquo;s
+        benchmark, not guarantees.
+      </Callout>
+
+      <Callout type="info" title="Open Source &amp; Self-Hosted">
+        OpenOxide is released under the <strong>Apache License 2.0</strong>. Releases are built
+        locally and signed offline with Ed25519 keys &mdash; no hosted SaaS dependency required.
+      </Callout>
+
+      <Heading id="choose-your-path">Choose your path</Heading>
+      <p>Not sure where to begin? Pick the description that sounds most like you.</p>
+      <PathCards>
+        <PathCard
+          primary
+          eyebrow="New to servers"
+          title="I just want it running"
+          description="Follow the shortest route from nothing to a working dashboard, one step at a time."
+          points={[
+            'No prior server experience needed',
+            'Three steps: install, sign in, connect a server',
+            'Every technical word is explained as it appears',
+          ]}
+          cta="Start with the install guide"
+          href="/installation"
+          onNavigate={onNavigate}
+        />
+        <PathCard
+          eyebrow="Developer or sysadmin"
+          title="I want to know how it works"
+          description="See the moving parts before you trust it with real workloads."
+          points={[
+            'How the panel talks to your servers',
+            'Security model, ports, and transports',
+            'Configuration and API reference',
+          ]}
+          cta="Read the architecture"
+          href="/architecture"
+          onNavigate={onNavigate}
+        />
+      </PathCards>
+
+      <Cards cols={2} stagger>
+        <Card
+          title="Servers"
+          href="/servers"
+          onNavigate={onNavigate}
+          icon={<Terminal className="h-4 w-4" />}
+          description="Connect a machine so OpenOxide can run things on it."
+        />
+        <Card
+          title="Projects"
+          href="/projects"
+          onNavigate={onNavigate}
+          icon={<Boxes className="h-4 w-4" />}
+          description="Organise your work into projects and environments like production and staging."
+        />
+        <Card
+          title="Applications"
+          href="/applications"
+          onNavigate={onNavigate}
+          icon={<Cpu className="h-4 w-4" />}
+          description="Deploy from 6 source types (including Drop archive uploads) with 6 builders and Git webhooks."
+        />
+        <Card
+          title="Databases"
+          href="/stacks-databases"
+          onNavigate={onNavigate}
+          icon={<Database className="h-4 w-4" />}
+          description="Run PostgreSQL 18, MySQL 8, MariaDB 11, MongoDB 8, Redis 8, libSQL, Compose/Swarm stacks, and templates."
+        />
+      </Cards>
+
+      <Heading id="core-workflow">How it fits together</Heading>
+      <p>From nothing to a running app, in the order you will do it.</p>
+      <Steps>
+        <Step title="Install the Panel">
+          Run <code>install.sh</code> (Docker Swarm by default, or <code>--docker</code> /{' '}
+          <code>--binary</code>). Open port <code>8000</code> and register the first admin
+          account.
+        </Step>
+        <Step title="Connect &amp; Setup a Server">
+          The installer already registers the panel machine as the local Host. For others, add an
+          SSH key in <code>/ssh-keys</code>, register a server in <code>/servers</code>, and
+          click <strong>Setup Server</strong> to install Docker, the SHA-256 verified{' '}
+          <code>openoxide-host</code> agent, and Traefik.
+        </Step>
+        <Step title="Configure Integrations (optional)">
+          Connect Git providers (<code>/git-providers</code>), container registries (
+          <code>/registries</code>), 7 DNS providers, Vault secrets (<code>/vault-providers</code>
+          ), and 12 notification channels.
+        </Step>
+        <Step title="Create Projects &amp; Deploy Services">
+          Group workloads in Projects and Environments (<code>/projects</code>), then deploy
+          Applications, Compose/Swarm Stacks, Databases, or one-click Templates.
+        </Step>
+        <Step title="Operate on the Live Topology Canvas">
+          Manage services, domains, volume backups, and schedules visually with{' '}
+          <code>@xyflow/react</code>. Right-click any node to open it, stream logs, or launch a
+          terminal.
+        </Step>
+      </Steps>
+
+      <Divider label="For technical readers">
+        The sections below describe how OpenOxide is built. You do not need them to get started.
+      </Divider>
 
       {/* Open borderless hairline stats strip */}
       <div className="oxide-stats mb-10">
@@ -114,36 +246,7 @@ export function WelcomePage({ onNavigate }: PageProps) {
       {/* Animated 4-stage SignalPipeline matching Landing's #s-arch */}
       <SignalPipeline />
 
-      <Heading id="what-is-openoxide">What is OpenOxide?</Heading>
-      <p>
-        <strong>OpenOxide</strong> is a self-hosted Platform-as-a-Service (PaaS) written in{' '}
-        <strong>Rust</strong>. Built on{' '}
-        <a
-          href="https://laravel.com/rust/docs"
-          target="_blank"
-          rel="noreferrer"
-          className="doc-link"
-        >
-          laravel-rust 0.4
-        </a>{' '}
-        and <strong>Axum 0.8</strong>, it runs SQLite in WAL mode alongside an Inertia + React 19
-        + TypeScript + Tailwind UI. On every managed Linux server, OpenOxide deploys a static{' '}
-        <code>musl</code> agent (<code>openoxide-host</code>) next to Docker/Swarm and Traefik.
-      </p>
-
-      <Callout type="warn" title="Pre-1.0 software">
-        OpenOxide is currently <code>0.x</code> ({DOCS_VERSION}). It is under active development,
-        so test carefully and keep backups before relying on it for critical workloads. The 50 MB
-        idle-RAM and 1 GB minimum-server figures are indicative numbers from the project&rsquo;s
-        benchmark, not guarantees.
-      </Callout>
-
-      <Callout type="info" title="Open Source &amp; Self-Hosted">
-        OpenOxide is released under the <strong>Apache License 2.0</strong>. Releases are built
-        locally and signed offline with Ed25519 keys &mdash; no hosted SaaS dependency required.
-      </Callout>
-
-      <Heading id="key-pillars">Key Architectural Pillars</Heading>
+      <Heading id="key-pillars">For technical readers: design</Heading>
       <Cards cols={2} stagger>
         <Card
           title="Single panel process"
@@ -204,68 +307,6 @@ export function WelcomePage({ onNavigate }: PageProps) {
           ],
         ]}
       />
-
-      <Heading id="choose-your-path">Choose Your Path</Heading>
-      <Cards cols={2} stagger>
-        <Card
-          title="Quick Start"
-          href="/installation"
-          onNavigate={onNavigate}
-          icon={<Terminal className="h-4 w-4" />}
-          badge="Start here"
-          description="Install on Docker Swarm, Docker Compose, systemd binary, or run compose.dev.yml locally."
-        />
-        <Card
-          title="Architecture"
-          href="/architecture"
-          onNavigate={onNavigate}
-          icon={<Cpu className="h-4 w-4" />}
-          description="Inspect serve:all, ServerExecutor, mTLS gRPC direct & dial-out tunnels, and the workspace crate map."
-        />
-        <Card
-          title="Applications"
-          href="/applications"
-          onNavigate={onNavigate}
-          icon={<Boxes className="h-4 w-4" />}
-          description="Deploy from 6 source types (including Drop archive uploads) with 6 builders and Git webhooks."
-        />
-        <Card
-          title="Databases"
-          href="/stacks-databases"
-          onNavigate={onNavigate}
-          icon={<Database className="h-4 w-4" />}
-          description="Run PostgreSQL 18, MySQL 8, MariaDB 11, MongoDB 8, Redis 8, libSQL, Compose/Swarm stacks, and templates."
-        />
-      </Cards>
-
-      <Heading id="core-workflow">End-to-End Workflow</Heading>
-      <Steps>
-        <Step title="Install the Panel">
-          Run <code>install.sh</code> (Docker Swarm by default, or <code>--docker</code> /{' '}
-          <code>--binary</code>). Open port <code>8000</code> and register the first admin
-          account.
-        </Step>
-        <Step title="Connect &amp; Setup a Server">
-          The installer already registers the panel machine as the local Host. For others, add an
-          SSH key in <code>/ssh-keys</code>, register a server in <code>/servers</code>, and
-          click <strong>Setup Server</strong> to install Docker, the SHA-256 verified{' '}
-          <code>openoxide-host</code> agent, and Traefik.
-        </Step>
-        <Step title="Configure Integrations (optional)">
-          Connect Git providers (<code>/git-providers</code>), container registries (
-          <code>/registries</code>), 7 DNS providers, Vault secrets (<code>/vault-providers</code>
-          ), and 12 notification channels.
-        </Step>
-        <Step title="Create Projects &amp; Deploy Services">
-          Group workloads in Projects and Environments (<code>/projects</code>), then deploy
-          Applications, Compose/Swarm Stacks, Databases, or one-click Templates.
-        </Step>
-        <Step title="Operate on the Live Topology Canvas">
-          Manage services, domains, volume backups, and schedules visually with{' '}
-          <code>@xyflow/react</code>. Right-click any node to open it, stream logs, or launch a
-          terminal.
-        </Step>
-      </Steps>
 
       <Heading id="project-comparison">How It Compares</Heading>
       <ComparisonTable

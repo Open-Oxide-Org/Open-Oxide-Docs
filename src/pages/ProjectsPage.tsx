@@ -1,11 +1,34 @@
 import { Callout } from '../components/ui/Callout';
 import { ComparisonTable } from '../components/ui/ComparisonTable';
+import { Glossary, Lead } from '../components/ui/Guide';
 import { Heading } from '../components/ui/Heading';
 import { Step, Steps } from '../components/ui/Steps';
 
 export function ProjectsPage() {
   return (
     <div className="docs-prose">
+      <Lead
+        what={
+          <>
+            A <strong>project</strong> is a folder for everything that belongs to one product,
+            such as its website, its database and its background jobs. Inside a project, an{' '}
+            <strong>environment</strong> is one version of it, like <code>production</code> (the
+            live one) or <code>staging</code> (a practice copy).
+          </>
+        }
+        why="Keeping things in projects and environments stops a test change from touching your live app, and keeps each version's settings separate."
+      />
+
+      <Glossary
+        terms={[
+          { term: 'Workspace', meaning: 'The top-level space for you or your team. Projects, servers and integrations live inside one workspace.' },
+          { term: 'Project', meaning: 'A group of related things, usually one product.' },
+          { term: 'Environment', meaning: <>One version of a project, for example <code>production</code> or <code>staging</code>.</> },
+          { term: 'Service', meaning: 'One thing you run: an application, a stack or a database.' },
+          { term: 'Environment variable', meaning: 'A named setting (like an address or a key) handed to your app when it starts, so you do not hard-code it.' },
+        ]}
+      />
+
       <Heading id="hierarchy">Resource Hierarchy</Heading>
       <p>
         OpenOxide organizes every workload into a clean four-level hierarchy so teams can

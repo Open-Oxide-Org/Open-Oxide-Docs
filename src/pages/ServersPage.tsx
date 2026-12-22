@@ -2,12 +2,65 @@ import { Accordion, Accordions } from '../components/ui/Accordion';
 import { Callout } from '../components/ui/Callout';
 import { CodeBlock } from '../components/ui/CodeBlock';
 import { ComparisonTable } from '../components/ui/ComparisonTable';
+import { Glossary, Lead } from '../components/ui/Guide';
 import { Heading } from '../components/ui/Heading';
 import { Step, Steps } from '../components/ui/Steps';
 
 export function ServersPage() {
   return (
     <div className="docs-prose">
+      <Lead
+        what={
+          <>
+            A <strong>server</strong> is a Linux computer where your apps run. Connecting it to
+            OpenOxide lets the panel start, stop and watch things on that computer for you.
+          </>
+        }
+        why="You can add as many servers as you like and manage all of them from one dashboard, without logging in to each one."
+        needs={
+          <>
+            A Linux machine with <code>systemd</code> that you can reach over SSH, and a running
+            panel (see <a href="/installation" className="doc-link">Installation</a>).
+          </>
+        }
+      />
+
+      <Glossary
+        terms={[
+          { term: 'SSH', meaning: 'A secure way to log in to another computer from yours. OpenOxide uses it once to set the server up.' },
+          { term: 'SSH key', meaning: 'A pair of files that act like a password. You keep the private half; the server gets the public half.' },
+          { term: 'Agent', meaning: <>A small program (<code>openoxide-host</code>) OpenOxide installs on each server so the panel can control it.</> },
+          { term: 'Traefik', meaning: 'The traffic director that sends visitors from your domain name to the right app.' },
+          { term: 'Docker Swarm', meaning: 'A mode that lets several servers work together as one group (a cluster).' },
+        ]}
+      />
+
+      <Heading id="connect-first-server">Connect your first server</Heading>
+      <Steps>
+        <Step
+          title="Add an SSH key"
+          done="the key appears in your SSH keys list."
+        >
+          Open <code>/ssh-keys</code> in the panel and generate a key (or import one you already
+          have). Copy the public key into the server&rsquo;s <code>~/.ssh/authorized_keys</code>.
+        </Step>
+        <Step
+          title="Register the server"
+          done="Test connection reports success."
+        >
+          Open <code>/servers</code> and fill in the form: a <strong>Name</strong>, the server&rsquo;s{' '}
+          <strong>Host</strong> (its IP address or hostname), <strong>User</strong>,{' '}
+          <strong>Port</strong> and your <strong>SSH Key</strong>. Then use <strong>Test connection</strong>.
+        </Step>
+        <Step
+          title="Click Setup Server"
+          done="the live setup stream finishes and the server shows as connected."
+        >
+          OpenOxide installs everything it needs on the machine. What happens is listed under{' '}
+          <a href="#setup-server" className="doc-link">One-Click Setup Server</a>.
+        </Step>
+      </Steps>
+
       <Heading id="add-ssh-keys">Adding SSH Keys</Heading>
       <p>
         Before onboarding a remote Linux server, register or generate an SSH key under{' '}

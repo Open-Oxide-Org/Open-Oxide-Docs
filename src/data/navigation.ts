@@ -64,7 +64,7 @@ export const DOC_PAGES: DocNavItem[] = [
     tab: 'core',
     category: 'Introduction',
     description:
-      'Self-hosted PaaS written in Rust. Deploy apps, Compose/Swarm stacks, and databases to your own servers from a single panel.',
+      'OpenOxide lets you put apps and databases online on your own servers from one web dashboard. Start here to learn what it is and where to begin.',
     icon: Compass,
     keywords: [
       'openoxide',
@@ -83,10 +83,10 @@ export const DOC_PAGES: DocNavItem[] = [
     ],
     headings: [
       { id: 'what-is-openoxide', title: 'What is OpenOxide?', depth: 2 },
-      { id: 'key-pillars', title: 'Key Architectural Pillars', depth: 2 },
+      { id: 'choose-your-path', title: 'Choose your path', depth: 2 },
+      { id: 'core-workflow', title: 'How it fits together', depth: 2 },
+      { id: 'key-pillars', title: 'For technical readers: design', depth: 2 },
       { id: 'technology-stack', title: 'Technology Stack', depth: 2 },
-      { id: 'choose-your-path', title: 'Choose Your Path', depth: 2 },
-      { id: 'core-workflow', title: 'End-to-End Workflow', depth: 2 },
       { id: 'project-comparison', title: 'How It Compares', depth: 2 },
     ],
   },
@@ -132,7 +132,7 @@ export const DOC_PAGES: DocNavItem[] = [
     tab: 'core',
     category: 'Getting Started',
     description:
-      'Install OpenOxide via Docker Swarm (default), Docker Compose, static binary/systemd, or run locally from source.',
+      'Get OpenOxide running on your own Linux machine with one command, then create your first account. Covers Docker Swarm (default), Docker Compose, and systemd binary installs.',
     icon: Terminal,
     keywords: [
       'install.sh',
@@ -154,6 +154,7 @@ export const DOC_PAGES: DocNavItem[] = [
       'release.sh',
     ],
     headings: [
+      { id: 'quick-install', title: 'Install in three steps', depth: 2 },
       { id: 'prerequisites', title: 'Prerequisites', depth: 2 },
       { id: 'install-methods', title: 'Choose an Install Method', depth: 2 },
       { id: 'first-run', title: 'First-Run Setup', depth: 2 },
@@ -174,7 +175,7 @@ export const DOC_PAGES: DocNavItem[] = [
     tab: 'deploy',
     category: 'Infrastructure',
     description:
-      'Connect servers with SSH keys, run one-click Setup Server, manage openoxide-host upgrades/rollbacks, rotate tokens, and use the browser terminal.',
+      'Connect a computer you control so OpenOxide can run your apps on it: add an SSH key, click Setup Server, and manage the agent that runs there.',
     icon: Server,
     keywords: [
       'ssh keys',
@@ -193,6 +194,7 @@ export const DOC_PAGES: DocNavItem[] = [
       'systemd',
     ],
     headings: [
+      { id: 'connect-first-server', title: 'Connect your first server', depth: 2 },
       { id: 'add-ssh-keys', title: 'Adding SSH Keys', depth: 2 },
       { id: 'setup-server', title: 'One-Click Setup Server', depth: 2 },
       { id: 'agent-upgrades', title: 'Upgrades & Automatic Rollback', depth: 2 },
@@ -208,7 +210,7 @@ export const DOC_PAGES: DocNavItem[] = [
     tab: 'deploy',
     category: 'Workloads',
     description:
-      'Organize services into Projects and isolated Environments (production, staging, preview) with scoped environment variables.',
+      'Keep your apps organised: Projects group related work, Environments (like production and staging) keep versions apart, and settings stay in the right place.',
     icon: FolderKanban,
     keywords: [
       'projects',
@@ -236,7 +238,7 @@ export const DOC_PAGES: DocNavItem[] = [
     tab: 'deploy',
     category: 'Workloads',
     description:
-      'Deploy applications from 6 source types and 6 builders with automated logs, rollbacks, and signed Git webhooks.',
+      'Put your code online: pick where the code comes from, pick how it is built, then deploy, watch the logs, roll back, and auto-deploy on every Git push.',
     icon: Boxes,
     keywords: [
       'applications',
@@ -260,6 +262,7 @@ export const DOC_PAGES: DocNavItem[] = [
       'rollback',
     ],
     headings: [
+      { id: 'first-deploy', title: 'Which option should I pick?', depth: 2 },
       { id: 'source-types', title: '6 Source Types', depth: 2 },
       { id: 'builders', title: '6 Builders', depth: 2 },
       { id: 'drop-deploy', title: 'Deploying via Drop Archive', depth: 2 },

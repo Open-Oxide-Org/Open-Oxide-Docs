@@ -8,8 +8,11 @@ const HEADING_SNIPPETS: Record<string, string> = {
     'Single panel process (serve:all, ~50 MB idle RAM), static musl Rust agent (openoxide-host, 5.8 MB), NAT-friendly mTLS gRPC (rcgen 0.14.12), and typed crate builders.',
   'technology-stack':
     'Rust 1.99 edition 2024, Axum 0.8, SQLite WAL, wasmi 2.0.5, rcgen 0.14.12, React 19, TypeScript, Tailwind CSS, @xyflow/react, CodeMirror, xterm.js, Traefik.',
+  'quick-install': 'Run one command, open the panel on port 8000, and create the first account.',
+  'connect-first-server': 'Add an SSH key, register the server, and click Setup Server to connect a machine.',
+  'first-deploy': 'A beginner recommendation: Git repository or Drop upload as source, Nixpacks or Dockerfile as builder.',
   'choose-your-path':
-    'Jump straight into Quick Start, Architecture & Transports, Applications, or Stacks & Databases.',
+    'Pick a beginner route (install guide) or a technical route (architecture), then jump to Servers, Projects, Applications or Databases.',
   'core-workflow':
     'Install panel, connect & setup server, configure optional integrations, create projects/environments, deploy services, operate on the canvas.',
   'project-comparison':

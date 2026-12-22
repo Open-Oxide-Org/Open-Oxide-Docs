@@ -2,6 +2,7 @@ import { Accordion, Accordions } from '../components/ui/Accordion';
 import { Callout } from '../components/ui/Callout';
 import { CodeBlock } from '../components/ui/CodeBlock';
 import { ComparisonTable } from '../components/ui/ComparisonTable';
+import { Glossary, Lead } from '../components/ui/Guide';
 import { Heading } from '../components/ui/Heading';
 import { Step, Steps } from '../components/ui/Steps';
 import { Tab, Tabs } from '../components/ui/Tabs';
@@ -9,6 +10,64 @@ import { Tab, Tabs } from '../components/ui/Tabs';
 export function InstallationPage() {
   return (
     <div className="docs-prose">
+      <Lead
+        what={
+          <>
+            Installing means putting the OpenOxide <strong>panel</strong> (the web dashboard) onto
+            a Linux computer you control. One command does it for you.
+          </>
+        }
+        why="Once it is installed you can manage servers, apps and databases by clicking, instead of typing commands on each machine."
+        needs={
+          <>
+            A Linux machine you can log in to with root or <code>sudo</code>, and a web browser.
+            Nothing else: the installer sets up Docker for you if it is missing.
+          </>
+        }
+      />
+
+      <Heading id="quick-install">Install in three steps</Heading>
+      <Steps>
+        <Step
+          title="Run the install command"
+          done="the installer finishes and prints the panel address."
+        >
+          Log in to your Linux machine, open a terminal, and paste this command. The exact
+          variants for other install modes are in{' '}
+          <a href="#install-methods" className="doc-link">Choose an Install Method</a>.
+          <CodeBlock
+            lang="bash"
+            title="Install OpenOxide"
+            prompt="$"
+            code={`curl -sSL https://raw.githubusercontent.com/Open-Oxide-Org/openoxide/master/install.sh | bash`}
+          />
+        </Step>
+        <Step
+          title="Open the panel in your browser"
+          done="you see the OpenOxide sign-up page."
+        >
+          Visit <code>http://&lt;your-ip&gt;:8000</code> (or your custom <code>PORT</code>). Replace{' '}
+          <code>&lt;your-ip&gt;</code> with your machine&rsquo;s address.
+        </Step>
+        <Step
+          title="Create your account"
+          done="you are signed in to the dashboard."
+        >
+          Register the first account. It automatically becomes the panel admin. Next, follow{' '}
+          <a href="/servers" className="doc-link">Servers</a> to connect a machine.
+        </Step>
+      </Steps>
+
+      <Glossary
+        terms={[
+          { term: 'Docker', meaning: 'A tool that packages an app and everything it needs into a self-contained unit (a container) so it runs the same anywhere.' },
+          { term: 'Docker Swarm', meaning: 'Docker’s built-in way of running containers, and the default install mode here. It also lets you add more machines later.' },
+          { term: 'Port', meaning: 'A numbered door on a computer. The panel listens on port 8000 by default.' },
+          { term: 'systemd', meaning: 'The part of Linux that starts services and restarts them if they stop.' },
+          { term: '.env file', meaning: 'A plain text file of settings the panel reads when it starts.' },
+        ]}
+      />
+
       <Heading id="prerequisites">Prerequisites</Heading>
       <ul>
         <li>

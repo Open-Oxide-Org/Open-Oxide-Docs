@@ -1,6 +1,7 @@
 import { Callout } from '../components/ui/Callout';
 import { CodeBlock } from '../components/ui/CodeBlock';
 import { ComparisonTable } from '../components/ui/ComparisonTable';
+import { Glossary, Lead } from '../components/ui/Guide';
 import { Heading } from '../components/ui/Heading';
 import { MethodBadge } from '../components/ui/Badge';
 import { Step, Steps } from '../components/ui/Steps';
@@ -8,6 +9,49 @@ import { Step, Steps } from '../components/ui/Steps';
 export function ApplicationsPage() {
   return (
     <div className="docs-prose">
+      <Lead
+        what={
+          <>
+            An <strong>application</strong> is your own code, a website or an API, that you want
+            running online. <strong>Deploying</strong> means OpenOxide fetches the code, builds
+            it, and starts it on one of your servers.
+          </>
+        }
+        why="You get one place to deploy, watch logs, roll back a bad release, and deploy automatically whenever you push to Git."
+        needs={
+          <>
+            A connected <a href="/servers" className="doc-link">server</a> and a{' '}
+            <a href="/projects" className="doc-link">project</a> with an environment.
+          </>
+        }
+      />
+
+      <Heading id="first-deploy">Which option should I pick?</Heading>
+      <p>
+        Every application needs two choices: <strong>where the code comes from</strong> (the
+        source) and <strong>how it is turned into a running app</strong> (the builder). If you are
+        unsure, these are sensible starting points based on the tables below:
+      </p>
+      <ComparisonTable
+        headers={['If you have...', 'Source', 'Builder']}
+        rows={[
+          ['Code on GitHub, GitLab, Gitea or Bitbucket', 'The matching Git source', 'Nixpacks (automatic detection) or Dockerfile if you wrote one'],
+          ['Code only on your computer', 'Drop (upload a .zip or .tar.gz)', 'Nixpacks or Dockerfile'],
+          ['A plain website (HTML, Vite, React, Astro, Hugo)', 'Git or Drop', 'Static Sites'],
+          ['An app already published as a Docker image', 'Docker Image', 'A prebuilt image is pulled from the registry'],
+        ]}
+      />
+
+      <Glossary
+        terms={[
+          { term: 'Source', meaning: 'Where your code lives: a Git repository, a Docker image, or an uploaded archive.' },
+          { term: 'Builder', meaning: 'The tool that turns your code into something runnable.' },
+          { term: 'Git', meaning: 'The version-control system most developers use to store code (GitHub, GitLab and others host it).' },
+          { term: 'Webhook', meaning: 'An automatic message from GitHub (or similar) telling OpenOxide that you pushed new code.' },
+          { term: 'Rollback', meaning: 'Go back to an earlier working version of your app.' },
+        ]}
+      />
+
       <Heading id="source-types">6 Source Types</Heading>
       <p>
         Application services (<code>kind: app</code>) support <strong>6 source types</strong> for
