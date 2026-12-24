@@ -7,7 +7,7 @@ import { SearchModal } from './components/layout/SearchModal';
 import { Sidebar } from './components/layout/Sidebar';
 import { TableOfContents } from './components/layout/TableOfContents';
 import { TabsProvider } from './contexts/TabsContext';
-import { DISCORD_URL, DOC_TABS, DOCS_URL, DOCS_VERSION, findPageByPath, getNeighbors, REPO_URL, SITE_URL } from './data/navigation';
+import { DISCORD_URL, DOC_TABS, DOCS_URL, DOCS_VERSION, canonicalFor, findPageByPath, getNeighbors, REPO_URL, seoDescription, seoKeywords, seoTitle, SITE_URL } from './data/navigation';
 import { WelcomePage } from './pages/WelcomePage';
 import { ArchitecturePage } from './pages/ArchitecturePage';
 import { InstallationPage } from './pages/InstallationPage';
@@ -152,13 +152,26 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  // Update document title on page change
+  // Keep title, description, canonical, OG/Twitter and robots in sync with the page (same values the build prerenders)
   useEffect(() => {
-    document.title =
-      activePage.path === '/'
-        ? 'OpenOxide Docs — Self-hosted PaaS written in Rust'
-        : `${activePage.title} — OpenOxide Docs`;
-  }, [activePage]);
+    const known = activePage.path === (pathname.replace(/\/+$/, '') || '/');
+    const title = seoTitle(activePage);
+    const canonical = canonicalFor(activePage.path);
+    const description = seoDescription(activePage);
+    const set = (selector: string, attr: string, value: string) =>
+      document.head.querySelector(selector)?.setAttribute(attr, value);
+    document.title = title;
+    set('meta[name="description"]', 'content', description);
+    set('meta[name="keywords"]', 'content', seoKeywords(activePage));
+    // Unknown paths fall back to Welcome; keep them out of the index
+    set('meta[name="robots"]', 'content', known ? 'index, follow' : 'noindex, follow');
+    set('link[rel="canonical"]', 'href', canonical);
+    set('meta[property="og:title"]', 'content', title);
+    set('meta[property="og:description"]', 'content', description);
+    set('meta[property="og:url"]', 'content', canonical);
+    set('meta[name="twitter:title"]', 'content', title);
+    set('meta[name="twitter:description"]', 'content', description);
+  }, [activePage, pathname]);
 
   // Global Cmd+K / Ctrl+K shortcut for search
   useEffect(() => {

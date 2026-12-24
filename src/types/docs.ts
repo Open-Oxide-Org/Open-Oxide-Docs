@@ -23,6 +23,10 @@ export interface DocNavItem {
   tab: DocTabId;
   category: string;
   description: string;
+  /** Search-result title (before " | OpenOxide Docs"); falls back to title. */
+  metaTitle?: string;
+  /** Search-result description, max ~155 chars; falls back to description. */
+  metaDescription?: string;
   badge?: string;
   icon: LucideIcon;
   keywords: string[];

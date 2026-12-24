@@ -21,7 +21,7 @@ import type { DocNavGroup, DocNavItem, DocTab, DocTabId } from '../types/docs';
 export const REPO_URL = 'https://github.com/Open-Oxide-Org/OpenOxide';
 export const DISCORD_URL = 'https://discord.gg/33h8jPuuS';
 export const DOCS_URL = 'https://docs.openoxide.in';
-export const SITE_URL = 'https://openoxide.in';
+export const SITE_URL = 'https://www.openoxide.in';
 export const DOCS_VERSION = 'v0.1.20';
 
 export const DOC_TABS: DocTab[] = [
@@ -98,6 +98,7 @@ export const DOC_PAGES: DocNavItem[] = [
     category: 'Introduction',
     description:
       'How the single-container serve:all panel communicates with openoxide-host agents over mTLS gRPC, dial-out tunnels, and SSH fallback.',
+    metaTitle: "OpenOxide Architecture: Agent, mTLS & SSH",
     icon: Cpu,
     keywords: [
       'serve:all',
@@ -133,6 +134,9 @@ export const DOC_PAGES: DocNavItem[] = [
     category: 'Getting Started',
     description:
       'Get OpenOxide running on your own Linux machine with one command, then create your first account. Covers Docker Swarm (default), Docker Compose, and systemd binary installs.',
+    metaTitle: "How to Install OpenOxide on Linux (Docker)",
+    metaDescription:
+      "Install OpenOxide on Linux with one command: Docker Swarm (default), Docker Compose or a systemd binary, then create your admin account.",
     icon: Terminal,
     keywords: [
       'install.sh',
@@ -176,6 +180,7 @@ export const DOC_PAGES: DocNavItem[] = [
     category: 'Infrastructure',
     description:
       'Connect a computer you control so OpenOxide can run your apps on it: add an SSH key, click Setup Server, and manage the agent that runs there.',
+    metaTitle: "Connect Servers via SSH & the Host Agent",
     icon: Server,
     keywords: [
       'ssh keys',
@@ -211,6 +216,7 @@ export const DOC_PAGES: DocNavItem[] = [
     category: 'Workloads',
     description:
       'Keep your apps organised: Projects group related work, Environments (like production and staging) keep versions apart, and settings stay in the right place.',
+    metaTitle: "Projects, Environments & Env Variables",
     icon: FolderKanban,
     keywords: [
       'projects',
@@ -239,6 +245,7 @@ export const DOC_PAGES: DocNavItem[] = [
     category: 'Workloads',
     description:
       'Put your code online: pick where the code comes from, pick how it is built, then deploy, watch the logs, roll back, and auto-deploy on every Git push.',
+    metaTitle: "Deploy Apps from Git, Docker or Dockerfile",
     icon: Boxes,
     keywords: [
       'applications',
@@ -278,6 +285,7 @@ export const DOC_PAGES: DocNavItem[] = [
     category: 'Workloads',
     description:
       'Run multi-service Docker Compose and Swarm stacks, six managed database engines, and one-click service templates.',
+    metaTitle: "Docker Compose Stacks & Managed Databases",
     icon: Database,
     keywords: [
       'stacks',
@@ -313,6 +321,9 @@ export const DOC_PAGES: DocNavItem[] = [
     category: 'Day-2 Ops',
     description:
       'Operate stacks visually on the live @xyflow/react topology canvas, edit Traefik configs in /infra, manage domains and TLS, run S3 and panel backups, and schedule jobs.',
+    metaTitle: "Traefik, TLS, Backups & Topology Canvas",
+    metaDescription:
+      "Run day-2 ops on the live topology canvas: edit Traefik in /infra, manage domains and TLS, take S3 and panel backups, and schedule jobs.",
     icon: Activity,
     keywords: [
       'topology',
@@ -354,6 +365,7 @@ export const DOC_PAGES: DocNavItem[] = [
     category: 'Day-2 Ops',
     description:
       'Connect 7 DNS providers, 8 Vault secret providers, container registries, Git OAuth providers, and 12 notification channels.',
+    metaTitle: "DNS, Vault, Registries & Notifications",
     icon: Plug,
     keywords: [
       'dns',
@@ -399,6 +411,7 @@ export const DOC_PAGES: DocNavItem[] = [
     category: 'Security & API',
     description:
       'Ed25519-signed self-updates, mTLS CA & exec allow-list security model, CLI commands, and the /api/v1 bearer-token REST API reference.',
+    metaTitle: "REST API, Security & Signed Self-Updates",
     icon: Layers,
     keywords: [
       'ed25519',
@@ -442,6 +455,7 @@ export const DOC_PAGES: DocNavItem[] = [
     category: 'Security & API',
     description:
       'Every panel and host-agent environment variable with defaults: URLs, ports, tunnel, mTLS, retention, timeouts and the updater.',
+    metaTitle: "Environment Variables Reference",
     icon: Settings2,
     keywords: ['env', 'environment variables', '.env', 'app_url', 'port', 'tunnel_port', 'reverb', 'retention', 'timeout', 'agent.env', 'sqlite', 'openoxide_agent_allow_shell'],
     headings: [
@@ -461,6 +475,7 @@ export const DOC_PAGES: DocNavItem[] = [
     category: 'Help',
     description:
       'Health checks, logs, agent connectivity, certificates, updater problems, password reset and frequently asked questions.',
+    metaTitle: "Troubleshooting OpenOxide: FAQ & Fixes",
     icon: LifeBuoy,
     keywords: ['troubleshooting', 'faq', 'logs', '/up', 'health', 'disconnected', 'password reset', 'discord', 'help', 'letsencrypt'],
     headings: [
@@ -521,3 +536,10 @@ export function getNeighbors(page: DocNavItem): {
     next: idx >= 0 && idx < DOC_PAGES.length - 1 ? DOC_PAGES[idx + 1] : null,
   };
 }
+
+// Shared by the runtime meta sync (App.tsx) and the build-time prerender (vite.config.ts).
+export const seoTitle = (page: DocNavItem) =>
+  page.path === '/' ? 'OpenOxide Docs: Self-Hosted PaaS Written in Rust' : `${page.metaTitle ?? page.title} | OpenOxide Docs`;
+export const seoDescription = (page: DocNavItem) => page.metaDescription ?? page.description;
+export const seoKeywords = (page: DocNavItem) => ['OpenOxide docs', 'self-hosted PaaS', ...page.keywords].join(', ');
+export const canonicalFor = (path: string) => DOCS_URL + path;
