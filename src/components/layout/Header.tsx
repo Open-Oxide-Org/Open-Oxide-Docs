@@ -134,11 +134,14 @@ export function Header({
             {DOC_TABS.map((tab) => {
               const isActive = tab.id === activeTab;
               return (
-                <button
+                <a
                   key={tab.id}
-                  type="button"
+                  href={tab.defaultPath}
                   aria-current={isActive ? 'page' : undefined}
-                  onClick={() => onSelectTab(tab.id)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onSelectTab(tab.id);
+                  }}
                   className={`group/tab relative cursor-pointer whitespace-nowrap py-1.5 text-[13px] transition-colors duration-200 lg:text-[13.5px] ${
                     isActive
                       ? 'font-bold text-fd-foreground'
@@ -150,7 +153,7 @@ export function Header({
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 rounded-full bg-fd-foreground/55 transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/tab:scale-x-100 group-focus-visible/tab:scale-x-100"
                   />
-                </button>
+                </a>
               );
             })}
           </nav>

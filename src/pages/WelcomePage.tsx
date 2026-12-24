@@ -57,14 +57,17 @@ export function WelcomePage({ onNavigate }: PageProps) {
           />
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <button
-              type="button"
-              onClick={() => onNavigate('/installation')}
+            <a
+              href="/installation"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/installation');
+              }}
               className="group inline-flex cursor-pointer items-center gap-2 rounded-[10px] bg-gradient-to-br from-[#f97316] to-[#fb923c] px-5 py-2.5 text-sm font-semibold text-[#1a0d03] shadow-[0_8px_28px_-8px_rgba(249,115,22,0.58)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-8px_rgba(249,115,22,0.75)] active:translate-y-0 active:scale-[0.98]"
             >
               <span>Install OpenOxide</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </button>
+            </a>
             <button
               type="button"
               onClick={() => document.getElementById('choose-your-path')?.scrollIntoView({ behavior: 'smooth' })}
